@@ -18,10 +18,8 @@
   var DIM_DIVISOR = 166;
   var LIGHT_LB = 2, LIGHT_VOL = 332;
   var MAX_LB = 150, MAX_SIDE = 108;
-  // The published per-unit rate card on this site runs to 16 lb; heavier units
-  // fall under the extended heavy/bulky tiers (up to 150 lb) priced on a
-  // separate schedule we do not model.
-  var CARD_MAX_LB = 16;
+  // The rate table on this site covers tiers from <=4 oz up to 150 lb (expanded Nov 1, 2026).
+  var CARD_MAX_LB = 150;
 
   var get = function (s) { return document.getElementById(s); };
 
@@ -50,7 +48,8 @@
   var TIER_KEYS = ['le4oz', '4to8oz', '8to12oz', '12to16oz', '1to2lb', '2to3lb',
                    '3to4lb', '4to5lb', '5to6lb', '6to7lb', '7to8lb', '8to9lb',
                    '9to10lb', '10to11lb', '11to12lb', '12to13lb', '13to14lb',
-                   '14to15lb', '15to16lb'];
+                   '14to15lb', '15to16lb', '16to20lb', '20to30lb', '30to50lb',
+                   '50to70lb', '70to150lb'];
   function tierName(i) {
     if (i >= 0 && i < TIER_KEYS.length && TIERS[i]) {
       return T('fbt.tier.' + TIER_KEYS[i], TIERS[i].label);
@@ -99,7 +98,7 @@
     if (maxSide > MAX_SIDE) warns.push(T('fbt.warn.side', 'Longest side {0} in exceeds the 108 in FBT eligibility limit.').replace('{0}', maxSide.toFixed(0)));
     var tier = tierIndex(chargeable);
     var beyondCard = tier === -1;
-    if (beyondCard) warns.push(T('fbt.warn.beyond', 'Chargeable weight {0} is above the published per-unit rate card (to 16 lb). Items up to 150 lb are served by the extended heavy/bulky tiers priced on a separate schedule - this calculator does not model them.').replace('{0}', fmtW(chargeable)));
+    if (beyondCard) warns.push(T('fbt.warn.beyond', 'Chargeable weight {0} exceeds the 150 lb maximum of TTCalc\'s FBT rate card (<=4 oz to 150 lb).').replace('{0}', fmtW(chargeable)));
 
     var warnBox = get('fbt_warn');
     if (warnBox) {

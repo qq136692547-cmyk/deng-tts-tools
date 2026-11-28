@@ -71,12 +71,13 @@
     el.id = 'consent-bar';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Cookie consent');
-    // Wording has to match what actually happened. In opt-out regions the ads
-    // are already on the page by the time this is read, so reusing the opt-in
-    // sentence there would put a false statement in a consent notice.
+    // Wording has to match what actually happened: in opt-out ('row') regions,
+    // anonymous GA4 starts on initial load with notice and reject reloads to stop it.
     var row = region() === 'row';
     var textKey = row ? 'consent.textRow' : 'consent.text';
-    var text = 'We use cookies strictly for anonymous traffic analytics to improve calculator reliability. 100% ad-free, 100% in-browser calculation — your product pricing & margins never leave your device.';
+    var text = row
+      ? 'We use cookies strictly for anonymous GA4 traffic analytics (active with opt-out in your region; Cloudflare Web Analytics is cookie-less & zero-PII). 100% ad-free, 100% in-browser calculation — your product pricing & margins never leave your device.'
+      : 'We use cookies strictly for anonymous GA4 traffic analytics (opt-in only in your region; Cloudflare Web Analytics is cookie-less & zero-PII). 100% ad-free, 100% in-browser calculation — your product pricing & margins never leave your device.';
     el.innerHTML =
       '<div class="consent-inner">' +
         '<p class="consent-text">' +
@@ -94,14 +95,14 @@
 
   function choose(value) {
     var accept = value === 'accept';
-    var hadAnalytics = !!(state && state.analytics === true);
+    var hadAnalytics = !!(window.__ttcalcGAReady || (state && state.analytics === true));
     var rec = { ads: false, analytics: accept, ts: Date.now(), v: 2 };
     persist(rec);
     apply(rec);
     state = rec;
     hide();
     // GA4 cannot be un-loaded once its script has run, so switching from accept
-    // to reject needs a reload to actually stop collection.
+    // (or initial row-region auto-start) to reject needs a reload to actually stop collection.
     if (!accept && hadAnalytics) window.location.reload();
   }
 
@@ -112,12 +113,16 @@
       if (btn) choose(btn.getAttribute('data-consent'));
     });
 
-    // Footer "Cookie settings" reopens the banner with the current choice intact.
+    // Footer / Privacy "Cookie settings" reopens the banner with the current choice intact.
     document.addEventListener('click', function (event) {
       var trigger = event.target.closest('[data-consent-open]');
       if (!trigger) return;
       event.preventDefault();
-      show();
+      if (window.ttcalcConsent && typeof window.ttcalcConsent.open === 'function') {
+        window.ttcalcConsent.open();
+      } else {
+        show();
+      }
     });
 
     state = read();

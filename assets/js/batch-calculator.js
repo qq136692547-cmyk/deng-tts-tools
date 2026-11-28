@@ -159,7 +159,7 @@
     if (!tbody) return;
 
     if (currentCatalog.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="12" class="empty-state">No products loaded. Click "Load 10 Demo SKUs" or upload your CSV catalog.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="13" class="empty-state">No products loaded. Click "Load 10 Demo SKUs" or upload your CSV catalog.</td></tr>';
       updateSummaryMetrics([]);
       return;
     }

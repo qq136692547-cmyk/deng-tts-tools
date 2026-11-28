@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>About TTCalc — Who Builds It and How the Rates Are Verified</title>
 <script>window.__ttcalcGA='G-GZBDCFNMTN';</script>
-<meta name="description" content="TTCalc is an independent, free tool site for TikTok Shop sellers. Who builds it, how the 2026 fee rates are verified against Seller Center, what we refuse to publish, and how the site is funded." />
+<meta name="description" content="TTCalc is an independent, free tool site for TikTok Shop sellers. Who builds it, how 2026 fee rates are verified, and how the site is funded." />
 <link rel="canonical" href="https://ttcalc.shop/about/" />
 <meta name="robots" content="index, follow" />
 <meta property="og:title" content="About TTCalc — Who Builds It and How the Rates Are Verified" />
@@ -44,11 +44,12 @@
     "width": 1200,
     "height": 630
   },
-  "description": "Free TikTok Shop seller tools — fee calculator, profit calculator, ROAS calculator, platform comparison, and AI product photos.",
+  "description": "Free TikTok Shop seller tools — fee, profit, creator commission, FBT, storage, ROAS, landed cost, multi-SKU batch, and Amazon FBA comparison.",
   "founder": {"@id": "https://ttcalc.shop/about/#person"},
   "sameAs": [
     "https://github.com/qq136692547-cmyk/deng-tts-tools",
-    "https://github.com/qq136692547-cmyk"
+    "https://github.com/qq136692547-cmyk",
+    "https://chromewebstore.google.com/detail/kgjmleonecndbgdebgdfkjjdeacjncip"
   ],
   "contactPoint": {
     "@type": "ContactPoint",
@@ -115,13 +116,15 @@
   <div class="container header-inner">
     <a href="/" class="logo"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
     <nav class="main-nav" aria-label="Primary">
+      <a href="/tools/" data-i18n="nav.tools">All Tools</a>
       <a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a>
-      <a href="/tools/tiktok-profit-calculator/" data-i18n="footer.profit">Profit</a>
-      <a href="/tools/tiktok-roas-calculator/" data-i18n="footer.roas">ROAS</a>
-      <a href="/tools/tiktok-vs-amazon/" data-i18n="footer.vsAmazon">vs Amazon FBA</a>
+      <a href="/tools/tiktok-profit-calculator/" data-i18n="nav.profit">Profit</a>
+      <a href="/tools/tiktok-roas-calculator/" data-i18n="nav.roas">ROAS</a>
+      <a href="/tools/tiktok-batch-calculator/" data-i18n="nav.batch">Batch Mode</a>
+      <a href="/tools/tiktok-landed-cost-calculator/" data-i18n="nav.landed">Landed Cost</a>
+      <a href="/tools/tiktok-vs-amazon/" data-i18n="nav.vsAmazon">vs Amazon FBA</a>
       <a href="/blog/" data-i18n="nav.blog">Blog</a>
-
-      <button id="lang-toggle" class="lang-toggle" aria-label="切换到中文">中文</button>
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="切换到中文">中文</button>
     </nav>
   </div>
 </header>
@@ -129,7 +132,7 @@
   <span data-i18n="eyebrow.about" class="eyebrow">About</span>
   <h1 data-i18n="about.h1">Why this site exists</h1>
   <p class="post-lede" style="font-size:1.15rem; color:var(--c-text-secondary); margin-bottom:var(--s-5);" data-i18n="about.lede">TikTok Shop is one of the fastest-growing marketplaces of 2024&ndash;2026, and most new sellers only know the 6% referral rate shown in Seller Center. The real cost of an order usually includes FBT fulfillment, return handling and, on creator-driven volume, a commission that the seller sets. Added together on a $20 product, that stack reaches 28.6% &mdash; and the first time most sellers see that number is after they have already paid for inventory.</p>
-  <p data-i18n="about.p1">TTCalc exists to put that number in front of you before you source. Five tools: a fee calculator that breaks the platform stack out line by line, a profit calculator that adds COGS, shipping, ad spend, creator commission and returns, a break-even ROAS calculator that converts a margin into an ad floor, a side-by-side TikTok vs Amazon FBA comparison, a post-de-minimis landed cost & tariff radar, and a multi-SKU CSV batch profit engine.</p>
+  <p data-i18n="about.p1">TTCalc exists to put that number in front of you before you source. Nine tools: a fee calculator that breaks the platform stack out line by line, a profit calculator that adds COGS, shipping, ad spend, creator commission and returns, a creator commission ceiling calculator, an FBT fulfillment calculator, an FBT storage fee calculator, a break-even ROAS calculator, a post-de-minimis landed cost &amp; tariff calculator, a multi-SKU CSV batch profit engine, and a side-by-side TikTok vs Amazon FBA comparison.</p>
 
   <h2 id="who" data-i18n="about.h.who">Who builds this</h2>
   <p data-i18n="about.who.p1">TTCalc is built and maintained by L.D. Studio &mdash; an independent developer who sells on TikTok Shop. The site started in 2025 after a product that looked clearly profitable in Seller Center turned out not to be once FBT fulfillment, inbound freight and creator commission were counted properly. The gap was not fraud and not a hidden fee. It was that the dashboard reports what settled, while the decision had been made on a 6% assumption.</p>
@@ -142,7 +145,7 @@
   </div>
 
   <h2 id="verification" data-i18n="about.h.verify">How the rates are verified</h2>
-  <p data-i18n="about.verify.p1">Every fee number on this site comes from the same place: a single shared rate file that all four calculators read from. That file records three things &mdash; the effective date of the rate card, the date it was last checked, and the source. When a rate changes, it changes once, and every calculator and article that depends on it follows.</p>
+  <p data-i18n="about.verify.p1">Every fee number on this site comes from the same place: a single shared rate file that all calculators read from. That file records three things &mdash; the effective date of the rate card, the date it was last checked, and the source. When a rate changes, it changes once, and every calculator and article that depends on it follows.</p>
   <p data-i18n="about.verify.p2">The verification routine behind each update:</p>
   <ul>
     <li data-i18n-html="about.verify.li1"><strong>Start from the platform.</strong> TikTok Shop's own Seller Center fee documentation is the primary source for referral rates, fulfillment tiers, and refund handling.</li>
@@ -162,7 +165,7 @@
   </div>
 
   <h2 id="funding" data-i18n="about.h.funded">How this site is funded</h2>
-  <p data-i18n-html="about.funded.p1">This matters for trust, so it is stated plainly. TTCalc is completely ad-free, free to use, and requires no account. The site is maintained independently and supported through transparent affiliate partnerships with tools we actively test and use in TikTok Shop workflows (such as FastMoss and Wise, as detailed on our <a href="/affiliate-disclosure/">affiliate disclosure page</a>). Affiliate links are always marked with <code>rel=&quot;sponsored&quot;</code> and ★, they never change the price you pay, and they never influence our fee math.</p>
+  <p data-i18n-html="about.funded.p1">This matters for trust, so it is stated plainly. TTCalc is completely ad-free, free to use, and requires no account. The site is maintained independently and supported through transparent affiliate partnerships with tools we actively test and use in TikTok Shop workflows (currently FastMoss as our active analytics partner, alongside applied/upcoming payout partner routes Wise and Payoneer, as detailed on our <a href="/affiliate-disclosure/">affiliate disclosure page</a>). Affiliate links are always marked with <code>rel=&quot;sponsored&quot;</code> and ★, they never change the price you pay, and they never influence our fee math.</p>
   <p data-i18n="about.funded.p2">Two core principles we strictly uphold:</p>
   <ul class="principles">
     <li data-i18n-html="about.funded.li1"><strong>100% Zero Ads.</strong> No third-party ad networks, no banner ads, no popups. We refuse to compromise the speed, security, or professional integrity of our financial tools.</li>
@@ -174,7 +177,7 @@
   <p data-i18n="about.corrections.p2">When a correction changes a published figure, the page it appeared on is updated and the change is added to the rate update log rather than being quietly overwritten.</p>
 
   <h2 id="method" data-i18n="about.h.built">How the calculators are built</h2>
-  <p data-i18n="about.built.p1">All five tools are static pages. There is no application server behind them, which is why they load quickly and work on a phone with a poor connection. The trade-off is deliberate: a calculator that shows its formula and its rate dates is easier to argue with, and disagreement with a number is how the number gets better.</p>
+  <p data-i18n="about.built.p1">All nine calculators are static pages. There is no application server behind them, which is why they load quickly and work on a phone with a poor connection. The trade-off is deliberate: a calculator that shows its formula and its rate dates is easier to argue with, and disagreement with a number is how the number gets better.</p>
   <p data-i18n-html="about.built.p2">Each calculator exposes its method rather than hiding it inside a single output. The <a href="/tools/tiktok-fee-calculator/">fee calculator</a> separates referral fee from fulfillment and from fixed costs. The <a href="/tools/tiktok-profit-calculator/">profit calculator</a> distinguishes net profit per unit from effective profit per unit, because those differ once returns are averaged in. The <a href="/tools/tiktok-roas-calculator/">ROAS calculator</a> reports both the break-even floor and a return-corrected ROAS, since the number in Ads Manager counts orders that later get refunded.</p>
   <p data-i18n="about.built.p3">That structure is the point. A single "profit" number invites trust it has not earned. A breakdown invites you to check the line you disagree with.</p>
 
@@ -188,39 +191,43 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div>
+      <div class="footer-brand">
         <a class="logo" href="/"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
-        <p class="dim" data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
-      <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+        <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
+        <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
       </div>
-      <div>
-        <h4 data-i18n="footer.tools">tools</h4>
+      <div class="footer-col">
+        <h4 data-i18n="footer.tools">Tools</h4>
         <ul>
           <li><a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a></li>
           <li><a href="/tools/tiktok-profit-calculator/" data-i18n="footer.profit">Profit Calculator</a></li>
+          <li><a href="/tools/tiktok-creator-commission-calculator/" data-i18n="tools.cc.h1">Creator Commission</a></li>
+          <li><a href="/tools/tiktok-fbt-calculator/" data-i18n="tools.fbt.h1">FBT Calculator</a></li>
+          <li><a href="/tools/tiktok-fbt-storage-calculator/" data-i18n="tools.sto.h1">FBT Storage</a></li>
           <li><a href="/tools/tiktok-roas-calculator/" data-i18n="footer.roas">ROAS Calculator</a></li>
+          <li><a href="/tools/tiktok-batch-calculator/" data-i18n="footer.batch">Multi-SKU Batch</a></li>
+          <li><a href="/tools/tiktok-landed-cost-calculator/" data-i18n="footer.landed">Landed Cost</a></li>
           <li><a href="/tools/tiktok-vs-amazon/" data-i18n="footer.vsAmazon">TikTok vs Amazon</a></li>
-          <li><a href="/tools/tiktok-batch-calculator/" data-i18n="nav.batch">Batch Mode</a></li>
         </ul>
       </div>
-      <div>
-        <h4 data-i18n="footer.learn">learn</h4>
+      <div class="footer-col">
+        <h4 data-i18n="footer.learn">Learn</h4>
         <ul>
           <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
           <li><a href="/blog/tiktok-shop-fees-2026/" data-i18n="footer.feeGuide">2026 Fee Guide</a></li>
+          <li><a href="/fee-schedule/" data-i18n="footer.feeSchedule">Fee schedule</a></li>
           <li><a href="/rate-updates/" data-i18n="footer.rateUpdates">Rate Updates</a></li>
-          <li><a href="/embed/" data-i18n="about.embedLink">Embed a calculator</a></li>
+          <li><a href="/embed/" data-i18n="footer.embed">Embed a Calculator</a></li>
+          <li><a href="/fastmoss-discount/">FastMoss Discount</a></li>
           <li><a href="/about/" data-i18n="footer.about">About</a></li>
-    <li><a href="/fee-schedule/" data-i18n="footer.feeSchedule">Fee schedule</a></li>
-    <li><a href="mailto:qq136692547@gmail.com" data-i18n="footer.email">Email</a></li>
-    <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
-<li><a href="/sponsor/" data-i18n="footer.sponsor">Sponsor / Media Kit</a></li>
-    <li><a href="/affiliate-disclosure/" data-i18n="footer.affiliate">Affiliate disclosure</a></li>
         </ul>
       </div>
-      <div>
-        <h4 data-i18n="footer.site">site</h4>
+      <div class="footer-col">
+        <h4 data-i18n="footer.site">Site</h4>
         <ul>
+          <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
+          <li><a href="/sponsor/" data-i18n="footer.sponsor">Sponsor / Media Kit</a></li>
+          <li><a href="/affiliate-disclosure/" data-i18n="footer.affiliate">Affiliate disclosure</a></li>
           <li><a href="/terms/" data-i18n="footer.terms">Terms</a></li>
           <li><a href="/privacy/" data-i18n="footer.privacy">Privacy</a></li>
           <li><a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a></li>
@@ -229,7 +236,10 @@
         </ul>
       </div>
     </div>
-    <p class="copyright" data-i18n="footer.copyrightLegacy">&copy; 2026 TTCalc &middot; Independent tool, not affiliated with TikTok or ByteDance.</p>
+    <p class="copyright">
+      <span data-i18n="footer.copyright">&copy; 2026 TTCalc. Independent tool, not affiliated with TikTok or ByteDance.</span>
+      <span class="links"><a href="/terms/" data-i18n="footer.terms">Terms</a> <a href="/privacy/" data-i18n="footer.privacy">Privacy</a> <a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a> <a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></span>
+    </p>
   </div>
 </footer>
 <script defer src="/assets/js/consent.js"></script>

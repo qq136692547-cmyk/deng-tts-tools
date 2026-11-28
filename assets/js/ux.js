@@ -155,7 +155,7 @@
   // ---- Field names that mean the same thing on different tool pages ----
   // Shared with workspace.js so saved products expand the same way links do.
   // Allow-list only: anything not listed here is dropped, which keeps utm_*
-  // (used by crossSource) and the product-photo API key out of the next URL.
+  // (used by crossSource) out of the next URL.
   window.TTCALC_CARRY_GROUPS = [
     ['salePrice', 'sale'],
     ['creatorRate', 'creator'],
@@ -410,12 +410,12 @@
       'TTS-LAMP-02,Sunset Projection Lamp,19.99,3.80,14,15%,8%,1.20,5.10,6.72,33.6%,2.97x',
       'TTS-GUASHA-03,Natural Jade Gua Sha Tool,14.99,1.80,4,20%,5%,0.90,4.28,4.96,33.1%,3.02x',
       'TTS-OIL-04,Rosemary Hair Growth Oil 2oz,18.50,2.50,5,20%,6%,1.11,4.52,6.58,35.6%,2.81x',
-      'TTS-UTENSIL-05,Silicone Kitchen Utensils 12Pcs,34.99,8.20,32,10%,7%,2.10,5.71,15.19,43.4%,2.30x',
-      'TTS-YOGA-06,Seamless High-Waist Leggings,24.99,4.80,9,15%,18%,1.50,4.70,9.98,39.9%,2.50x',
-      'TTS-TUMBLER-07,Stainless Insulated Tumbler 40oz,27.99,6.90,22,10%,9%,1.68,5.71,10.60,37.9%,2.64x',
-      'TTS-LED-08,RGB Smart LED Light Strip 32ft,16.99,3.20,11,15%,12%,1.02,4.70,5.32,31.3%,3.19x',
-      'TTS-TEETH-09,Activated Charcoal Powder,15.99,1.90,4,20%,6%,0.96,4.28,5.49,34.3%,2.91x',
-      'TTS-PET-10,Reusable Pet Hair Lint Roller,12.99,2.10,7,15%,8%,0.78,4.52,3.56,27.4%,3.65x'
+      'TTS-UTENSIL-05,Silicone Kitchen Utensils 12Pcs,34.99,8.20,32,10%,7%,2.10,5.71,15.17,43.3%,2.31x',
+      'TTS-YOGA-06,Seamless High-Waist Leggings,24.99,4.80,9,15%,18%,1.50,4.70,9.76,39.0%,2.56x',
+      'TTS-TUMBLER-07,Stainless Insulated Tumbler 40oz,27.99,6.90,22,10%,9%,1.68,5.71,10.56,37.7%,2.65x',
+      'TTS-LED-08,RGB Smart LED Light Strip 32ft,16.99,3.20,11,15%,12%,1.02,4.70,5.31,31.2%,3.20x',
+      'TTS-TEETH-09,Activated Coconut Charcoal Powder,15.99,1.90,4,20%,6%,0.96,4.28,5.58,34.9%,2.86x',
+      'TTS-PET-10,Reusable Pet Hair Lint Roller,12.99,2.10,7,15%,8%,0.78,4.52,3.55,27.3%,3.66x'
     ];
     return rows.join('\r\n');
   }
@@ -527,6 +527,65 @@
     }
   }
 
+  // ---- Chrome Side Panel Extension Site-Wide Funnel ----
+  function initChromeExtensionFunnel() {
+    if (/[?&]embed=1/.test(window.location.search)) return;
+    if (window.location.pathname.indexOf('/extension-welcome') === 0) return;
+
+    function isZh() {
+      var lang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+      if (lang.indexOf('zh') === 0) return true;
+      try { return localStorage.getItem('ttcalc_lang') === 'zh'; } catch (e) { return false; }
+    }
+
+    // 1. Calculator page callout strip placed right AFTER .calc-window to guarantee 0.000 above-the-fold CLS
+    var calcWin = document.querySelector('.calc-window');
+    if (calcWin && !document.getElementById('ttcalcExtStrip')) {
+      var strip = document.createElement('div');
+      strip.id = 'ttcalcExtStrip';
+      strip.style.cssText = 'background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.28);border-radius:8px;padding:10px 14px;margin:14px 0 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;';
+      var copySpan = document.createElement('span');
+      copySpan.style.cssText = 'font-size:0.85rem;color:var(--c-text,#f8fafc);';
+      var ctaLink = document.createElement('a');
+      ctaLink.href = '/go/extension';
+      ctaLink.target = '_blank';
+      ctaLink.rel = 'nofollow noopener';
+      ctaLink.style.cssText = 'font-size:0.82rem;font-weight:700;color:#34d399;text-decoration:none;padding:4px 10px;background:rgba(16,185,129,0.14);border-radius:6px;border:1px solid rgba(16,185,129,0.35);white-space:nowrap;';
+
+      function syncStripText() {
+        if (isZh()) {
+          copySpan.innerHTML = '🧩 <strong>逛选品页或后台时不想切标签页？</strong>安装免费 TTCalc Chrome 侧边栏插件（美/英区 2026 费率，0 网页权限）。';
+          ctaLink.textContent = '添加至 Chrome ↗';
+        } else {
+          copySpan.innerHTML = '🧩 <strong>Sourcing across tabs?</strong> Pin our free Chrome Side Panel extension to calculate US &amp; UK margins alongside any page.';
+          ctaLink.textContent = 'Add to Chrome — Free ↗';
+        }
+      }
+      syncStripText();
+      strip.appendChild(copySpan);
+      strip.appendChild(ctaLink);
+      calcWin.parentNode.insertBefore(strip, calcWin.nextSibling);
+      document.addEventListener('ttcalc:langchange', syncStripText);
+    }
+
+    // 2. Footer Tools list entry
+    var footerToolsList = document.querySelector('.site-footer .footer-col ul');
+    if (footerToolsList && !footerToolsList.querySelector('a[href="/go/extension"]')) {
+      var li = document.createElement('li');
+      var fa = document.createElement('a');
+      fa.href = '/go/extension';
+      fa.target = '_blank';
+      fa.rel = 'nofollow noopener';
+      function syncFooterLink() {
+        fa.textContent = isZh() ? 'Chrome 侧边栏插件 ↗' : 'Chrome Side Panel Extension ↗';
+      }
+      syncFooterLink();
+      li.appendChild(fa);
+      footerToolsList.appendChild(li);
+      document.addEventListener('ttcalc:langchange', syncFooterLink);
+    }
+  }
+
   function init() {
     initCountUp();
     initScrollReveal();
@@ -535,6 +594,7 @@
     initStickyResult();
     initPrintAndLeadModal();
     initEmbedMode();
+    initChromeExtensionFunnel();
     // Next frame: workspace.js loads after ux.js and fills inputs from the
     // URL, so reading values synchronously here would capture the defaults.
     requestAnimationFrame(syncNextstepLinks);

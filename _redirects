@@ -55,15 +55,21 @@
 /blog/tiktok-shop-vs-amazon-fba/               /blog/tiktok-shop-vs-amazon-fba-2026/           301
 /blog/tiktok-shop-vs-amazon-fba                /blog/tiktok-shop-vs-amazon-fba-2026/           301
 
+# Section 301 关税豁免延期：旧版“到期”文章合并到主证据文，消除内部竞争与索引分散
+/blog/tiktok-shop-section-301-tariff-exclusions-expiring-2026/  /blog/section-301-exclusions-extended-january-2027/  301
+/blog/tiktok-shop-section-301-tariff-exclusions-expiring-2026   /blog/section-301-exclusions-extended-january-2027/  301
+
 # Affiliate & Partner Forwarding (TTCalc 2.0 Centralized Routes)
 /go/fastmoss   https://www.fastmoss.com/dashboard?refCode=PC0491  302
 /go/kalodata   https://www.kalodata.com/                          302
 /go/discount   /fastmoss-discount/                                301
-/go/wise       https://wise.com/                                  302
+/go/wise       https://wise.prf.hn/click/camref:1100l6zHVV      302
 /go/payoneer   https://www.payoneer.com/                          302
 /go/worldfirst https://www.worldfirst.com/                        302
 /go/workbook      https://dengli.gumroad.com/l/yzwdfsv?referrer=ttcalc  302
 /go/sheets-master https://dengli.gumroad.com/l/yzwdfsv?referrer=ttcalc  302
+/go/extension     https://chromewebstore.google.com/detail/kgjmleonecndbgdebgdfkjjdeacjncip  302
+/go/chrome        https://chromewebstore.google.com/detail/kgjmleonecndbgdebgdfkjjdeacjncip  302
 
 # 动态规则放最后（Pages 要求 static 在前、dynamic 在后）
 /worker/*           /404  301

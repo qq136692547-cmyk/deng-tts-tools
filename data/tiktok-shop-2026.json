@@ -1,7 +1,7 @@
 {
-    "version": "2026.09",
-    "source": "TikTok Shop Seller Center FBT rate card (effective Jul 13 2026), rechecked 2026-09-29. Fees evolve frequently - verify before pricing decisions.",
-    "lastUpdated": "2026-09-29",
+    "version": "2026.11",
+    "source": "TikTok Shop Seller Center FBT rate card (effective Nov 1 2026), rechecked 2026-11-21. Fees evolve frequently - verify before pricing decisions.",
+    "lastUpdated": "2026-11-21",
     "baseCommission": {
         "default": 0.06,
         "byCategory": {
@@ -91,11 +91,31 @@
             {
                 "weight": "15-16 lb",
                 "rate": 12.67
+            },
+            {
+                "weight": "16-20 lb (Large)",
+                "rate": 14.5
+            },
+            {
+                "weight": "20-30 lb (Large)",
+                "rate": 18.5
+            },
+            {
+                "weight": "30-50 lb (Large)",
+                "rate": 26.5
+            },
+            {
+                "weight": "50-70 lb (Large)",
+                "rate": 34.5
+            },
+            {
+                "weight": "70-150 lb (Heavy & Bulky)",
+                "rate": 55.0
             }
         ],
         "defaultSingle": 4.52,
-        "multiItemNote": "Multi-item orders cost less per unit; see multiUnits.tiers for per-unit rates by order size.",
-        "note": "Weight-based FBT rates from the Jul 13 2026 Seller Center rate card (verified 2026-08-21), tiers through 16 lb; heavier 50-150 lb bulky tiers not yet included. The mandatory FBT rollout was paused in Feb 2026; FBT remains the default, lowest-risk fulfillment option for US sellers.",
+        "multiItemNote": "Multi-item orders cost less per unit for tiers up to 16 lb; see multiUnits.tiers for per-unit rates by order size.",
+        "note": "Weight-based FBT rates through 16 lb from the Jul 13 2026 Seller Center rate card, plus the 5 expanded 16-150 lb large/oversize baseline tiers modeled in TTCalc effective Nov 1, 2026 (verified 2026-11-21). Always confirm large-tier rates against your Seller Center settlement lines.",
         "multiUnits": {
             "effective": "2026-07-13",
             "note": "Per-unit FBT rate by order size. rates array order: [single, 2 units, 3 units, 4+ units].",
@@ -323,10 +343,10 @@
         "note": "Optional fees, applied only when the seller requests the service."
     },
     "heavyBulky": {
-        "effective": "2026-07-13",
-        "supportedWeight": "50-150 lb",
+        "effective": "2026-11-01",
+        "supportedWeight": "16-150 lb",
         "maxSideInches": 108,
-        "note": "Official rate card extended beyond 50 lb. Calculators currently cover 4 oz-16 lb tiers."
+        "note": "TTCalc calculators model the 5 expanded 16-150 lb baseline tiers ($14.50, $18.50, $26.50, $34.50, $55.00) alongside the 4 oz-16 lb rate card."
     },
     "crossBorderAdditionalFee": 0.01,
     "creatorCommission": {

@@ -7,6 +7,7 @@
 <script>window.__ttcalcGA='G-GZBDCFNMTN';</script>
 <meta name="description" content="TTCalc privacy policy: 100% ad-free and local-calculation by design. What stays in your browser and what anonymous analytics send." />
 <link rel="canonical" href="https://ttcalc.shop/privacy/" />
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
 <meta property="og:title" content="Privacy Policy — TTCalc" />
 <meta property="og:description" content="TTCalc privacy policy: 100% ad-free and local-calculation by design. What stays in your browser and what anonymous analytics send." />
 <meta property="og:url" content="https://ttcalc.shop/privacy/" />
@@ -28,7 +29,7 @@
   "url": "https://ttcalc.shop/privacy/",
   "inLanguage": "en",
   "isPartOf": { "@type": "WebSite", "name": "TTCalc", "url": "https://ttcalc.shop/" },
-  "dateModified": "2026-11-21"
+  "dateModified": "2026-11-25"
 }
 </script>
 
@@ -61,34 +62,46 @@
   <div class="container header-inner">
     <a href="/" class="logo"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
     <nav class="main-nav" aria-label="Primary">
+      <a href="/tools/" data-i18n="nav.tools">All Tools</a>
       <a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a>
-      <a href="/tools/tiktok-profit-calculator/" data-i18n="footer.profit">Profit</a>
-      <a href="/tools/tiktok-vs-amazon/" data-i18n="footer.vsAmazon">vs Amazon FBA</a>
+      <a href="/tools/tiktok-profit-calculator/" data-i18n="nav.profit">Profit</a>
+      <a href="/tools/tiktok-roas-calculator/" data-i18n="nav.roas">ROAS</a>
+      <a href="/tools/tiktok-batch-calculator/" data-i18n="nav.batch">Batch Mode</a>
+      <a href="/tools/tiktok-landed-cost-calculator/" data-i18n="nav.landed">Landed Cost</a>
+      <a href="/tools/tiktok-vs-amazon/" data-i18n="nav.vsAmazon">vs Amazon FBA</a>
       <a href="/blog/" data-i18n="nav.blog">Blog</a>
-    
-      <button id="lang-toggle" class="lang-toggle" aria-label="切换到中文">中文</button>
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="切换到中文">中文</button>
     </nav>
   </div>
 </header>
 <main id="main" class="container" style="padding:var(--s-7) 0; max-width:780px;">
   <span data-i18n="eyebrow.privacy" class="eyebrow">Privacy</span>
   <h1 data-i18n="privacy.h1">Privacy Policy</h1>
-  <p><em data-i18n="privacy.updated">Last updated: 2026-11-21.</em></p>
+  <p><em data-i18n="privacy.updated">Last updated: 2026-11-25.</em></p>
 
   <h2 data-i18n="privacy.h.summary">Summary</h2>
-  <p data-i18n="privacy.summary.p">TTCalc calculators process the financial data you enter locally in your browser with no account required. Optional features — such as submitting your email to download our free 10-SKU starter CSV or opting into anonymous analytics — use Cloudflare Workers KV and Google Analytics 4 as described below.</p>
+  <p data-i18n="privacy.summary.p">TTCalc calculators process the financial data you enter locally in your browser with no account required. We measure aggregate site traffic using cookie-less, zero-PII Cloudflare Web Analytics; optional features — such as submitting your email to download our free 10-SKU starter CSV or opting into Google Analytics 4 — use Cloudflare Workers KV and Google LLC as described below.</p>
 
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.h.local">Local calculators</h2>
   <p data-i18n="privacy.local.p">Financial inputs such as sale price, COGS, fees, weights, ad spend, and expected returns are processed in your browser. TTCalc does not require an account or send calculator inputs to its backend.</p>
+
+  <h2 id="chrome-extension" style="margin-top:var(--s-5);">TTCalc Chrome Extension</h2>
+  <p>The <strong>TTCalc: Profit &amp; Margin Calculator for TikTok Shop</strong> Chrome extension is built to operate 100% locally inside your browser side panel:</p>
+  <ul>
+    <li><strong>Zero personal data collection:</strong> The extension does not collect, track, log, or transmit your pricing, COGS, margin inputs, browsing history, or webpage content to any external server.</li>
+    <li><strong>Local-only storage:</strong> Your preferred marketplace region (US or UK) and default fee assumptions are stored strictly on your device using <code>chrome.storage.local</code> (not synced to external servers). Uninstalling the extension or clearing extension storage deletes them immediately.</li>
+    <li><strong>Minimal permissions &amp; zero remote code:</strong> The extension requests only <code>sidePanel</code> and <code>storage</code> permissions, requests zero website <code>host_permissions</code>, injects no scripts into webpages, and bundles all calculation code locally with no remote code execution.</li>
+    <li><strong>User-initiated external links &amp; one-time welcome guide:</strong> On initial installation only, the extension opens our static welcome guide at <code>https://ttcalc.shop/extension-welcome/</code> with no personal or device identifiers (subject to standard web server request logs described below). All links inside the side panel to <code>ttcalc.shop</code> tools or clearly labeled partner discount guides open only when you explicitly click them, never append your pricing or margin inputs to URL query strings, and are governed by the destination website's privacy policy.</li>
+  </ul>
 
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.h.leads">Optional email template downloads (Cloudflare KV)</h2>
   <p data-i18n-html="privacy.leads.p">All calculators work without submitting an email address. Only when you voluntarily submit your email in the free 10-SKU starter CSV download modal does TTCalc send your email and source tool page path to our <code>/api/lead</code> endpoint and store it in Cloudflare Workers KV along with request metadata (IP address, country/city from Cloudflare headers, user agent, referer, and timestamp). We never send your email address or financial inputs to Google Analytics 4. You may request deletion of your stored email at any time by contacting <a href="mailto:qq136692547@gmail.com">qq136692547@gmail.com</a> or opening an issue in our GitHub repository.</p>
 
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.h.analytics">Analytics</h2>
-  <p data-i18n="privacy.analytics.p">TTCalc uses opt-in Google Analytics 4 to measure aggregate page views, tool usage, referrers, and outbound link events. We do not send calculator financial inputs or email addresses to GA4.</p>
+  <p data-i18n-html="privacy.analytics.p">TTCalc uses two measurement layers, neither of which receives your calculator inputs or email address: (1) <strong>Cloudflare Web Analytics</strong> &mdash; a privacy-first, cookie-less, zero-PII script that records aggregate page views and web performance metrics everywhere without setting cookies or storing personal identifiers; and (2) <strong>Google Analytics 4 (GA4)</strong> &mdash; used to measure aggregate page views, tool usage, referrers, and outbound link events. In strict GDPR/UK/EEA regions (<code>strict</code>), GA4 is strictly opt-in and loads only after you select <em>Accept all</em>; in other opt-out regions (<code>row</code>), anonymous GA4 measurement starts with notice and you can opt out at any time.</p>
 
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.affH">Affiliate links</h2>
-  <p data-i18n-html="privacy.affP">Affiliate links</p>
+  <p data-i18n-html="privacy.affP">Some links on this site are affiliate links. When you subscribe to a partner tool through them, the partner may pay TTCalc a commission at <strong>no extra cost to you</strong>. FastMoss is currently our active analytics affiliate partner, and Wise and Payoneer are included as applied/upcoming payout partner routes. Partners never pay us to alter our fee tables or verdicts. See our <a href="/affiliate-disclosure/">affiliate disclosure</a> for full details.</p>
 
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.h.ads">Zero-Ad Policy</h2>
   <p data-i18n-html="privacy.ads.p2">TTCalc operates 100% ad-free. We do not use third-party display advertising networks, do not show pop-ups or interstitial banners, and do not sell or monetize your browsing behavior with ad brokers. All financial calculations occur strictly in your local browser without transmitting product or margin data.</p>
@@ -100,8 +113,8 @@
       <tr><th data-i18n="privacy.th.provider">Provider</th><th data-i18n="privacy.th.role">Role</th><th data-i18n="privacy.th.data">Data it processes</th></tr>
     </thead>
     <tbody>
-      <tr><td data-i18n="privacy.t1.name">Cloudflare, Inc.</td><td data-i18n="privacy.t1.role">Hosting, CDN, and Cloudflare Workers KV lead storage</td><td data-i18n="privacy.t1.data">Request metadata (IP address, country/city, user agent, referer, requested URL) and, only if you submit the optional starter CSV form, the email address and source tool path you provide.</td></tr>
-      <tr><td data-i18n="privacy.t2.name">Google LLC</td><td data-i18n="privacy.t2.role">Opt-in Google Analytics 4</td><td data-i18n="privacy.t2.data">Aggregate page views, referrers, and anonymized interaction events (loaded only after consent). No PII, email addresses, or calculator inputs.</td></tr>
+      <tr><td data-i18n="privacy.t1.name">Cloudflare, Inc.</td><td data-i18n="privacy.t1.role">Hosting, CDN, cookie-less Web Analytics, and Workers KV lead storage</td><td data-i18n="privacy.t1.data">Standard request metadata, cookie-less zero-PII aggregate page-view telemetry (Cloudflare Web Analytics), and &mdash; only if you submit the optional starter CSV form &mdash; the email address and source tool path you provide.</td></tr>
+      <tr><td data-i18n="privacy.t2.name">Google LLC</td><td data-i18n="privacy.t2.role">Google Analytics 4 (opt-in in strict GDPR/UK/EEA regions; opt-out available in other regions)</td><td data-i18n="privacy.t2.data">Aggregate page views, referrers, and anonymized interaction events (opt-in only in strict GDPR/UK/EEA regions; opt-out available at any time via the Cookie settings button in other regions). No PII, email addresses, or calculator inputs.</td></tr>
     </tbody>
   </table>
   <p data-i18n="privacy.third.p2">TTCalc does not sell your personal data, does not share calculator inputs with any of the parties above, and does not run an advertising profile of its own.</p>
@@ -120,7 +133,7 @@
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.h.rights">Your rights</h2>
   <p data-i18n="privacy.rights.p1">Depending on where you live, you may have the right to access, correct, delete, or export personal data about you, and to object to or restrict certain processing (for example, rights under the GDPR in the EU/UK, or the CCPA/CPRA in California). TTCalc holds no user accounts or stored calculator inputs; if you submitted an email in the optional starter CSV modal, you can request access or deletion at any time. Clearing site data in your browser also removes your local language and consent preferences.</p>
   <p data-i18n-html="privacy.rights.p2">To make a deletion or data request, email <a href="mailto:qq136692547@gmail.com">qq136692547@gmail.com</a> or open an issue at the <a href="https://github.com/qq136692547-cmyk/deng-tts-tools/issues" target="_blank" rel="noopener">project repository</a>. TTCalc does not knowingly discriminate against users who exercise privacy rights.</p>
-  <p data-i18n-html="privacy.rights.p3">Withdrawing consent is not a request you have to send us: the <a href="/privacy/#cookies">Cookie settings</a> control in the footer withdraws it directly, and the effect is immediate.</p>
+  <p data-i18n-html="privacy.rights.p3">Withdrawing consent is not a request you have to send us: the <a href="#" data-consent-open>Cookie settings</a> control withdraws it directly, and the effect is immediate.</p>
 
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.h.complain">How to complain</h2>
   <p data-i18n="privacy.complain.p1">If you believe TTCalc has mishandled your data, please raise it through the repository issue tracker first — at this scale it is the fastest route to a real answer, and we will respond.</p>
@@ -130,10 +143,11 @@
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.h.children">Children's privacy</h2>
   <p data-i18n="privacy.children.p">TTCalc is a business tool intended for sellers aged 18 and over. It is not directed at children, and TTCalc does not knowingly collect personal data from anyone under 16. If you believe a child has submitted an email or other data through our site, contact us via email or the repository above and we will remove it.</p>
 
-  <h2 style="margin-top:var(--s-5);" data-i18n="privacy.h.cookies">Cookies and your consent choice</h2>
-  <p data-i18n="privacy.cookies.p1">Cookies and similar technologies on TTCalc come from two places: the site's own stored preferences (your language choice and your consent record, both kept strictly in your browser only) and Google Analytics anonymous measurement.</p>
-  <p data-i18n-html="privacy.cookies.p2"><strong>100% Ad-Free. Analytics is strictly opt-in.</strong> Google Analytics is loaded only after you explicitly select <em>Accept all</em>, and is used solely to monitor calculation reliability and error rates. No advertising trackers or cross-site profiling cookies are ever set. All calculators, blog posts, and tools remain 100% functional regardless of your preference.</p>
-  <p data-i18n-html="privacy.cookies.p3">You can change your mind at any time through the <a href="/privacy/#cookies">Cookie settings</a> link in the footer of every page. Switching from accepted to rejected reloads the page, which is what stops Google Analytics from continuing to run. Clearing site data in your browser also clears the stored choice, and the banner will ask again on your next visit.</p>
+  <h2 id="cookies" style="margin-top:var(--s-5);" data-i18n="privacy.h.cookies">Cookies and your consent choice</h2>
+  <p style="margin:var(--s-3) 0;"><button type="button" class="consent-btn consent-btn-accept consent-btn--solid" data-consent-open data-i18n="privacy.cookies.btn">Manage Cookie Settings</button></p>
+  <p data-i18n="privacy.cookies.p1">Cloudflare Web Analytics sets no cookies and uses no browser storage everywhere on TTCalc. Cookies and local storage on TTCalc come from two places: the site's own stored preferences (your language choice and your consent record, kept strictly in your browser) and Google Analytics 4 anonymous measurement.</p>
+  <p data-i18n-html="privacy.cookies.p2"><strong>100% Ad-Free. Regional GA4 consent &amp; instant opt-out.</strong> Cloudflare Web Analytics is cookie-less and zero-PII everywhere. For Google Analytics 4, visitors in strict GDPR/UK/EEA regions are strictly opt-in (GA4 loads only after you explicitly select <em>Accept all</em>); visitors in other regions start under an opt-out notice and can reject or withdraw at any time using the banner or the <em>Manage Cookie Settings</em> button above. No advertising trackers or cross-site profiling cookies are ever set. All calculators, blog posts, and tools remain 100% functional regardless of your preference.</p>
+  <p data-i18n-html="privacy.cookies.p3">You can change your mind at any time using the <a href="#" data-consent-open>Cookie settings</a> trigger here or via the footer link on any page. Switching from active or accepted to rejected reloads the page, which is what stops Google Analytics from continuing to run. Clearing site data in your browser also clears the stored choice, and the banner will ask again on your next visit.</p>
   <p data-i18n="privacy.cookies.p4">Blocking or deleting cookies through your browser settings still works as well, and will not affect any calculator.</p>
 
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.h.noAdvice">No financial advice</h2>
@@ -147,55 +161,62 @@
   <p data-i18n-html="privacy.cross">This page covers data. The rules for using the site and the calculators &mdash; including what you may do with the output &mdash; are in the <a href="/terms/">Terms of Service</a>.</p>
 </main>
 <footer class="site-footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a class="logo" href="/">
-        <img src="/assets/images/logo.svg" alt="" />
-        <span>TTCalc</span>
-      </a>
-      <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
-      <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="/"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
+        <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
+        <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.tools">Tools</h4>
+        <ul>
+          <li><a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a></li>
+          <li><a href="/tools/tiktok-profit-calculator/" data-i18n="footer.profit">Profit Calculator</a></li>
+          <li><a href="/tools/tiktok-creator-commission-calculator/" data-i18n="tools.cc.h1">Creator Commission</a></li>
+          <li><a href="/tools/tiktok-fbt-calculator/" data-i18n="tools.fbt.h1">FBT Calculator</a></li>
+          <li><a href="/tools/tiktok-fbt-storage-calculator/" data-i18n="tools.sto.h1">FBT Storage</a></li>
+          <li><a href="/tools/tiktok-roas-calculator/" data-i18n="footer.roas">ROAS Calculator</a></li>
+          <li><a href="/tools/tiktok-batch-calculator/" data-i18n="footer.batch">Multi-SKU Batch</a></li>
+          <li><a href="/tools/tiktok-landed-cost-calculator/" data-i18n="footer.landed">Landed Cost</a></li>
+          <li><a href="/tools/tiktok-vs-amazon/" data-i18n="footer.vsAmazon">TikTok vs Amazon</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.learn">Learn</h4>
+        <ul>
+          <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="/blog/tiktok-shop-fees-2026/" data-i18n="footer.feeGuide">2026 Fee Guide</a></li>
+          <li><a href="/fee-schedule/" data-i18n="footer.feeSchedule">Fee schedule</a></li>
+          <li><a href="/rate-updates/" data-i18n="footer.rateUpdates">Rate Updates</a></li>
+          <li><a href="/embed/" data-i18n="footer.embed">Embed a Calculator</a></li>
+          <li><a href="/fastmoss-discount/">FastMoss Discount</a></li>
+          <li><a href="/about/" data-i18n="footer.about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.site">Site</h4>
+        <ul>
+          <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
+          <li><a href="/sponsor/" data-i18n="footer.sponsor">Sponsor / Media Kit</a></li>
+          <li><a href="/affiliate-disclosure/" data-i18n="footer.affiliate">Affiliate disclosure</a></li>
+          <li><a href="/terms/" data-i18n="footer.terms">Terms</a></li>
+          <li><a href="/privacy/" data-i18n="footer.privacy">Privacy</a></li>
+          <li><a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a></li>
+          <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></li>
+          <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools/issues" data-i18n="footer.feedback">Feedback</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.tools">Tools</h4>
-      <ul>
-        <li><a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a></li>
-        <li><a href="/tools/tiktok-profit-calculator/" data-i18n="footer.profit">Profit Calculator</a></li>
-        <li><a href="/tools/tiktok-vs-amazon/" data-i18n="footer.vsAmazon">TikTok vs Amazon</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.learn">Learn</h4>
-      <ul>
-        <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
-        <li><a href="/blog/tiktok-shop-fees-2026/" data-i18n="footer.feeGuide">2026 Fee Guide</a></li>
-        <li><a href="/about/" data-i18n="footer.about">About</a></li>
-    <li><a href="/fee-schedule/" data-i18n="footer.feeSchedule">Fee schedule</a></li>
-    <li><a href="mailto:qq136692547@gmail.com" data-i18n="footer.email">Email</a></li>
-    <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
-    <li><a href="/sponsor/" data-i18n="footer.sponsor">Sponsor / Media Kit</a></li>
-    <li><a href="/affiliate-disclosure/" data-i18n="footer.affiliate">Affiliate disclosure</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.site">Site</h4>
-      <ul>
-        <li><a href="/terms/" data-i18n="footer.terms">Terms</a></li>
-        <li><a href="/privacy/" data-i18n="footer.privacy">Privacy</a></li>
-        <li><a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a></li>
-        <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></li>
-        <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools/issues" data-i18n="footer.feedback">Feedback</a></li>
-      </ul>
-    </div>
+    <p class="copyright">
+      <span data-i18n="footer.copyright">&copy; 2026 TTCalc. Independent tool, not affiliated with TikTok or ByteDance.</span>
+      <span class="links"><a href="/terms/" data-i18n="footer.terms">Terms</a> <a href="/privacy/" data-i18n="footer.privacy">Privacy</a> <a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a> <a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></span>
+    </p>
   </div>
-  <p class="copyright">
-    <span data-i18n="footer.copyright">&copy; 2026 TTCalc. Independent tool, not affiliated with TikTok or ByteDance.</span>
-    <span class="links"><a href="/terms/" data-i18n="footer.terms">Terms</a> <a href="/privacy/" data-i18n="footer.privacy">Privacy</a> <a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a><a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></span>
-  </p>
 </footer>
-<script defer src="/assets/js/consent.js?v=20261121e"></script>
-<script defer src="/assets/js/translations.js?v=20261121e"></script>
+<script defer src="/assets/js/consent.js?v=20261125"></script>
+<script defer src="/assets/js/translations.js?v=20261125"></script>
 <script defer src="/assets/js/i18n.js?v=20261121e"></script>
-<script defer src="/assets/js/ux.js?v=20261121e"></script>
+<script defer src="/assets/js/ux.js?v=20261125"></script>
 </body>
 </html>

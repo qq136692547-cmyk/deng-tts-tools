@@ -128,6 +128,7 @@
   <div class="container header-inner">
     <a href="/" class="logo"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
     <nav class="main-nav" aria-label="Primary">
+      <a href="/tools/" data-i18n="nav.tools">All Tools</a>
       <a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a>
       <a href="/tools/tiktok-profit-calculator/" data-i18n="nav.profit">Profit</a>
       <a href="/tools/tiktok-roas-calculator/" data-i18n="nav.roas">ROAS</a>
@@ -135,8 +136,7 @@
       <a href="/tools/tiktok-landed-cost-calculator/" data-i18n="nav.landed">Landed Cost</a>
       <a href="/tools/tiktok-vs-amazon/" class="active" aria-current="page" data-i18n="nav.vsAmazon">vs Amazon FBA</a>
       <a href="/blog/" data-i18n="nav.blog">Blog</a>
-
-      <button id="lang-toggle" class="lang-toggle" aria-label="切换到中文">中文</button>
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="切换到中文">中文</button>
     </nav>
   </div>
 </header>
@@ -159,6 +159,7 @@
         <span class="calc-badge" data-i18n="calc.shell.badge">November 2026 Verified</span>
       </div>
 
+      <div class="calc-body">
         <section class="calc-inputs">
           <h2 data-i18n="tools.va.h.inputs">Product inputs</h2>
 
@@ -335,7 +336,7 @@
             <span class="calc-affiliate-disc" data-i18n="calc.aff.disclosure">★ Partner disclosure: Free trial with code PC0491. We may earn a commission if you subscribe.</span>
           </div>
 
-          <p class="source-note rate-version" data-i18n-html="tools.fee.sourceLine">Referral fee effective 2024-04-01 &middot; FBT rate card effective 2026-07-13 &middot; last checked by hand 2026-09-29 &middot; Sources: <a href="https://seller.tiktokglobalshop.com/university/essay?knowledge_id=140687984494338&amp;role=1&amp;shop_region=US" target="_blank" rel="noopener">US commission policy</a>, <a href="https://seller-us.tiktok.com/university/essay?knowledge_id=3507056320268087" target="_blank" rel="noopener">FBT rate card</a></p>
+          <p class="source-note rate-version" data-i18n-html="tools.fee.sourceLine">Referral fee effective 2024-04-01 &middot; FBT rate card effective 2026-11-01 &middot; last checked by hand 2026-11-21 &middot; Sources: <a href="https://seller.tiktokglobalshop.com/university/essay?knowledge_id=140687984494338&amp;role=1&amp;shop_region=US" target="_blank" rel="noopener">US commission policy</a>, <a href="https://seller-us.tiktok.com/university/essay?knowledge_id=3507056320268087" target="_blank" rel="noopener">FBT rate card</a></p>
         </section>
         <p class="sr-only" role="status" aria-live="polite" id="calcSummary"></p>
       </div>
@@ -558,74 +559,77 @@
         <h2 data-i18n="tools.fee.h.embed">Embed this calculator</h2>
         <span class="section-tag" data-i18n="seclabel.08embed">08 / embed</span>
       </div>
-      <p class="section-lede" data-i18n="tools.fee.embed">Free to place on your own site, no attribution required. The snippet loads the calculator without our header, footer, ads or article text.</p>
+      <p class="section-lede" data-i18n="tools.fee.embed">Free to place on your own site, no attribution required. The snippet loads the calculator without our header, footer, or article text.</p>
       <div class="embed-box">
         <textarea readonly rows="4" onclick="this.select(); if(window.ttcalcTrackEvent)ttcalcTrackEvent('embed_code_copy')">&lt;iframe src="https://ttcalc.shop/tools/tiktok-vs-amazon/?embed=1" width="100%" height="1150" loading="lazy" style="border:1px solid #ddd;border-radius:8px" title="TikTok Shop vs Amazon FBA Comparison"&gt;&lt;/iframe&gt;</textarea>
-        <p class="embed-code-note" data-i18n-html="tools.fee.embedNote">Adjust the <code>height</code> to suit your column width. All five embeddable calculators are listed at <a href="/embed/">ttcalc.shop/embed/</a>.</p>
+        <p class="embed-code-note" data-i18n-html="tools.fee.embedNote">Adjust the <code>height</code> to suit your column width. All nine embeddable calculators are listed at <a href="/embed/">ttcalc.shop/embed/</a>.</p>
       </div>
     </section>
   </div>
 </main>
 
 <footer class="site-footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a class="logo" href="/">
-        <img src="/assets/images/logo.svg" alt="" />
-        <span>TTCalc</span>
-      </a>
-      <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
-      <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="/"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
+        <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
+        <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.tools">Tools</h4>
+        <ul>
+          <li><a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a></li>
+          <li><a href="/tools/tiktok-profit-calculator/" data-i18n="footer.profit">Profit Calculator</a></li>
+          <li><a href="/tools/tiktok-creator-commission-calculator/" data-i18n="tools.cc.h1">Creator Commission</a></li>
+          <li><a href="/tools/tiktok-fbt-calculator/" data-i18n="tools.fbt.h1">FBT Calculator</a></li>
+          <li><a href="/tools/tiktok-fbt-storage-calculator/" data-i18n="tools.sto.h1">FBT Storage</a></li>
+          <li><a href="/tools/tiktok-roas-calculator/" data-i18n="footer.roas">ROAS Calculator</a></li>
+          <li><a href="/tools/tiktok-batch-calculator/" data-i18n="footer.batch">Multi-SKU Batch</a></li>
+          <li><a href="/tools/tiktok-landed-cost-calculator/" data-i18n="footer.landed">Landed Cost</a></li>
+          <li><a href="/tools/tiktok-vs-amazon/" data-i18n="footer.vsAmazon">TikTok vs Amazon</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.learn">Learn</h4>
+        <ul>
+          <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="/blog/tiktok-shop-fees-2026/" data-i18n="footer.feeGuide">2026 Fee Guide</a></li>
+          <li><a href="/fee-schedule/" data-i18n="footer.feeSchedule">Fee schedule</a></li>
+          <li><a href="/rate-updates/" data-i18n="footer.rateUpdates">Rate Updates</a></li>
+          <li><a href="/embed/" data-i18n="footer.embed">Embed a Calculator</a></li>
+          <li><a href="/fastmoss-discount/">FastMoss Discount</a></li>
+          <li><a href="/about/" data-i18n="footer.about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.site">Site</h4>
+        <ul>
+          <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
+          <li><a href="/sponsor/" data-i18n="footer.sponsor">Sponsor / Media Kit</a></li>
+          <li><a href="/affiliate-disclosure/" data-i18n="footer.affiliate">Affiliate disclosure</a></li>
+          <li><a href="/terms/" data-i18n="footer.terms">Terms</a></li>
+          <li><a href="/privacy/" data-i18n="footer.privacy">Privacy</a></li>
+          <li><a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a></li>
+          <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></li>
+          <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools/issues" data-i18n="footer.feedback">Feedback</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.tools">Tools</h4>
-      <ul>
-        <li><a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a></li>
-        <li><a href="/tools/tiktok-profit-calculator/" data-i18n="footer.profit">Profit Calculator</a></li>
-        <li><a href="/tools/tiktok-roas-calculator/" data-i18n="footer.roas">ROAS Calculator</a></li>
-        <li><a href="/tools/tiktok-vs-amazon/" data-i18n="footer.vsAmazon">TikTok vs Amazon</a></li>
-        <li><a href="/tools/tiktok-landed-cost-calculator/" data-i18n="footer.landed">Landed Cost Calculator</a></li>
-        <li><a href="/tools/tiktok-batch-calculator/" data-i18n="footer.batch">Multi-SKU Batch Calculator</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.learn">Learn</h4>
-      <ul>
-        <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
-        <li><a href="/blog/tiktok-shop-fees-2026/" data-i18n="footer.feeGuide">2026 Fee Guide</a></li>
-        <li><a href="/rate-updates/" data-i18n="footer.rateUpdates">Rate Updates</a></li>
-        <li><a href="/about/" data-i18n="footer.about">About</a></li>
-    <li><a href="/fee-schedule/" data-i18n="footer.feeSchedule">Fee schedule</a></li>
-    <li><a href="mailto:qq136692547@gmail.com" data-i18n="footer.email">Email</a></li>
-    <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
-    <li><a href="/sponsor/" data-i18n="footer.sponsor">Sponsor / Media Kit</a></li>
-    <li><a href="/affiliate-disclosure/" data-i18n="footer.affiliate">Affiliate disclosure</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.site">Site</h4>
-      <ul>
-        <li><a href="/terms/" data-i18n="footer.terms">Terms</a></li>
-        <li><a href="/privacy/" data-i18n="footer.privacy">Privacy</a></li>
-        <li><a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a></li>
-        <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></li>
-        <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools/issues" data-i18n="footer.feedback">Feedback</a></li>
-      </ul>
-    </div>
+    <p class="copyright">
+      <span data-i18n="footer.copyright">&copy; 2026 TTCalc. Independent tool, not affiliated with TikTok or ByteDance.</span>
+      <span class="links"><a href="/terms/" data-i18n="footer.terms">Terms</a> <a href="/privacy/" data-i18n="footer.privacy">Privacy</a> <a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a> <a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></span>
+    </p>
   </div>
-  <p class="copyright">
-    <span data-i18n="footer.copyright">&copy; 2026 TTCalc. Independent tool, not affiliated with TikTok or ByteDance.</span>
-    <span class="links"><a href="/terms/" data-i18n="footer.terms">Terms</a> <a href="/privacy/" data-i18n="footer.privacy">Privacy</a> <a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a><a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></span>
-  </p>
 </footer>
 
 <script defer src="/assets/js/fbt-rates.js?v=20261121d"></script>
 <script defer src="/assets/js/rates.js?v=20261121d"></script>
 <script defer src="/assets/js/tiktok-vs-amazon.js"></script>
-<script defer src="/assets/js/consent.js"></script>
-<script defer src="/assets/js/translations.js?v=20261121d"></script>
+<script defer src="/assets/js/consent.js?v=20261125"></script>
+<script defer src="/assets/js/translations.js?v=20261125"></script>
 <script defer src="/assets/js/i18n.js?v=20261120b"></script>
-<script defer src="/assets/js/ux.js?v=20261121e"></script>
+<script defer src="/assets/js/ux.js?v=20261125"></script>
 <script defer src="/assets/js/workspace.js"></script>
 </body>
 </html>

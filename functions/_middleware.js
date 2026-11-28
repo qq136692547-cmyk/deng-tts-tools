@@ -10,17 +10,18 @@
 //    Why server-side: the region has to be derived from the request IP, and it
 //    must be known before consent.js runs. Inferring it in the browser (timezone,
 //    language) fails in the direction that carries legal risk — a European
-//    visitor misread as American would get ad frames loaded without consent.
+//    visitor misread as non-EEA would get GA4 loaded without explicit opt-in.
+//    (TTCalc is 100% ad-free; Cloudflare Web Analytics is cookie-less & zero-PII
+//    everywhere.)
 //
 //    Region values:
-//      "strict" — opt-in. No third-party request until the visitor accepts.
-//      "row"    — told-first (opt-out). Ad frames load by default; rejecting
-//                 removes them immediately. Analytics stays opt-in in both.
+//      "strict" — opt-in. GA4 stays off until the visitor clicks Accept all.
+//      "row"    — told-first (opt-out). Anonymous GA4 starts with notice;
+//                 rejecting / withdrawing stops collection and reloads cleanly.
 //
-// Opt-out is a WHITELIST, deliberately. Leaving a country out costs a little ad
-// revenue; wrongly including one costs a GDPR violation. So everything unlisted
-// defaults to "strict": the whole EEA (27 + IS/LI/NO), the UK, Switzerland, and
-// every case where the country cannot be determined at all.
+// Opt-out is a WHITELIST, deliberately. Everything unlisted defaults to
+// "strict": the whole EEA (27 + IS/LI/NO), the UK, Switzerland, and every
+// case where the country cannot be determined at all.
 // GB is absent on purpose — UK GDPR still requires opt-in.
 
 const OPTOUT_COUNTRIES = new Set([
@@ -45,10 +46,19 @@ export async function onRequest(context) {
 
   const res = await context.next();
 
-  // Only HTML is rewritten. CSS, JS, fonts, images, ads.txt and the ad frames
-  // are returned the moment they arrive, so the middleware costs nothing there.
+  // Only rewrite body-bearing 200/4xx/5xx HTML GET/non-HEAD responses.
+  // Redirects (3xx), null-body statuses (204/205/304), and HEAD requests must pass through untouched.
   const ct = res.headers.get('content-type') || '';
-  if (!ct.includes('text/html')) return res;
+  if (
+    !ct.includes('text/html') ||
+    context.request.method === 'HEAD' ||
+    res.status === 204 ||
+    res.status === 205 ||
+    res.status === 304 ||
+    (res.status >= 300 && res.status < 400)
+  ) {
+    return res;
+  }
 
   let country = '';
   try {
@@ -63,13 +73,44 @@ export async function onRequest(context) {
   // project (ttcalc.shop is not a Cloudflare zone, so it is worth checking rather
   // than assuming). It tells the caller nothing they do not already send.
   const probe = url.searchParams.get('__consent_probe') === '1';
+  const cfBeaconToken = context.env?.CF_WEB_ANALYTICS_TOKEN?.trim() || 'ed2db13b373047feb2557546d33ae13e';
+  const isEmbed = url.searchParams.get('embed') === '1';
 
-  return new HTMLRewriter()
+  let alreadyHasBeacon = false;
+  let targetRes = res;
+  if (cfBeaconToken && !isEmbed) {
+    const html = await res.text();
+    alreadyHasBeacon = /<script\b[^>]*\bsrc\s*=\s*(?:["'][^"']*beacon\.min\.js|[^\s>]*beacon\.min\.js)/i.test(html)
+      || html.includes('static.cloudflareinsights.com/beacon.min.js');
+    const headers = new Headers(res.headers);
+    headers.delete('content-length');
+    headers.delete('content-encoding');
+    targetRes = new Response(html, {
+      status: res.status,
+      statusText: res.statusText,
+      headers,
+    });
+  }
+
+  let rewriter = new HTMLRewriter()
     .on('html', {
       element(el) {
         el.setAttribute('data-consent-region', region);
         if (probe) el.setAttribute('data-cf-country', country || 'unknown');
       },
-    })
-    .transform(res);
+    });
+
+  if (cfBeaconToken && !isEmbed && !alreadyHasBeacon) {
+    const beaconCfg = JSON.stringify({ token: cfBeaconToken });
+    rewriter = rewriter.on('body', {
+      element(el) {
+        el.append(
+          `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${beaconCfg}'></script>`,
+          { html: true }
+        );
+      },
+    });
+  }
+
+  return rewriter.transform(targetRes);
 }

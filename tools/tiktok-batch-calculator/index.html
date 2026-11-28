@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>TikTok Shop Multi-SKU Batch Profit Calculator (CSV Batch Analysis) | TTCalc</title>
+<title>TikTok Shop Multi-SKU Batch Profit Calculator | TTCalc</title>
 <script>window.__ttcalcGA='G-GZBDCFNMTN';</script>
-<meta name="description" content="Free multi-SKU batch profit calculator for TikTok Shop sellers. Upload a catalog CSV to calculate net profit, net margins, and GMV Max break-even ROAS across 100+ SKUs. 100% in-browser." />
+<meta name="description" content="Free multi-SKU batch profit calculator for TikTok Shop. Upload a catalog CSV to compute net profit, margins, and GMV Max break-even ROAS locally." />
 <meta name="keywords" content="tiktok shop batch profit calculator, multi sku tiktok shop calculator, tiktok shop csv profit margin, gmv max break even batch" />
 <link rel="canonical" href="https://ttcalc.shop/tools/tiktok-batch-calculator/" />
 <meta property="og:title" content="TikTok Shop Multi-SKU Batch Profit Calculator" />
@@ -50,25 +50,55 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What columns does the CSV need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Download CSV Template for a ready-to-edit file. The parser detects SKU, Product Name, Sale Price, COGS, Weight in oz, Creator Commission %, and Return Rate % automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my product pricing data confidential?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. TTCalc's batch engine runs 100% client-side in your browser using JavaScript FileReader. No SKU names, COGS, or margins are ever uploaded to a server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export the calculated breakdown back to Excel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Export Enriched CSV to download a spreadsheet with every fee line, net profit per unit, net margin percentage, and GMV Max break-even ROAS."
+      }
+    }
+  ]
+}
+</script>
 <meta name="theme-color" content="#08090a" />
 </head>
 <body class="tool-calc">
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a href="/" class="logo">
-      <img src="/assets/images/logo.svg" alt="" />
-      <span>TTCalc</span>
-    </a>
+    <a href="/" class="logo"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
     <nav class="main-nav" aria-label="Primary">
+      <a href="/tools/" data-i18n="nav.tools">All Tools</a>
       <a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a>
       <a href="/tools/tiktok-profit-calculator/" data-i18n="nav.profit">Profit</a>
       <a href="/tools/tiktok-roas-calculator/" data-i18n="nav.roas">ROAS</a>
       <a href="/tools/tiktok-batch-calculator/" class="active" aria-current="page" data-i18n="nav.batch">Batch Mode</a>
+      <a href="/tools/tiktok-landed-cost-calculator/" data-i18n="nav.landed">Landed Cost</a>
       <a href="/tools/tiktok-vs-amazon/" data-i18n="nav.vsAmazon">vs Amazon FBA</a>
       <a href="/blog/" data-i18n="nav.blog">Blog</a>
-
-      <button id="lang-toggle" class="lang-toggle" aria-label="切换到中文">中文</button>
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="切换到中文">中文</button>
     </nav>
   </div>
 </header>
@@ -89,15 +119,15 @@
       </div>
       <div class="batch-kpi-card">
         <span class="kpi-label" data-i18n="batch.kpi.revenue">Projected Revenue (50 units)</span>
-        <span class="kpi-val" id="kpiGrossRev">$11,847.00</span>
+        <span class="kpi-val" id="kpiGrossRev">$10,870.50</span>
       </div>
       <div class="batch-kpi-card">
         <span class="kpi-label" data-i18n="batch.kpi.profit">Projected Net Profit</span>
-        <span class="kpi-val text-green" id="kpiNetProfit">+$3,412.50</span>
+        <span class="kpi-val text-green" id="kpiNetProfit">+$4,076.99</span>
       </div>
       <div class="batch-kpi-card">
         <span class="kpi-label" data-i18n="batch.kpi.margin">Blended Net Margin</span>
-        <span class="kpi-val text-green" id="kpiBlendedMargin">28.8%</span>
+        <span class="kpi-val text-green" id="kpiBlendedMargin">37.5%</span>
       </div>
       <div class="batch-kpi-card">
         <span class="kpi-label" data-i18n="batch.kpi.health">Catalog Health Ratio</span>
@@ -113,7 +143,7 @@
         <p class="batch-aff-desc" data-i18n="batch.aff.desc">Found SKUs in Deficit or Fragile margins? Source verified 35%+ net margin products, analyze real-time sales curves, and vet top creators on FastMoss.</p>
       </div>
       <div class="batch-aff-action">
-        <a href="/go/fastmoss" target="_blank" rel="sponsored noopener" class="batch-aff-btn">
+        <a href="/go/fastmoss" target="_blank" rel="sponsored nofollow noopener" class="batch-aff-btn">
           <span data-i18n="batch.aff.btn">Explore High-Margin SKUs on FastMoss (10% Off: PC0491)</span>
           <span class="btn-arrow">&#8594;</span>
         </a>
@@ -188,7 +218,9 @@
               </tr>
             </thead>
             <tbody id="batchTableBody">
-              <!-- Rendered via batch-calculator.js -->
+              <tr><td class="col-center">1</td><td>TTS-MIC-01</td><td>Wireless Lavalier Microphone</td><td class="col-num">$29.99</td><td class="col-num">$5.50</td><td class="col-num">6.0</td><td class="col-num">15%</td><td class="col-num">10%</td><td class="col-num">$11.13</td><td class="col-num profit-pos">$13.36</td><td class="col-num">44.6%</td><td class="col-center">2.24x</td><td class="col-center">&times;</td></tr>
+              <tr><td class="col-center">2</td><td>TTS-LAMP-02</td><td>Sunset Projection Lamp</td><td class="col-num">$19.99</td><td class="col-num">$3.80</td><td class="col-num">14.0</td><td class="col-num">15%</td><td class="col-num">8%</td><td class="col-num">$9.47</td><td class="col-num profit-pos">$6.72</td><td class="col-num">33.6%</td><td class="col-center">2.97x</td><td class="col-center">&times;</td></tr>
+              <tr><td class="col-center">3</td><td>TTS-YOGA-06</td><td>Seamless High-Waist Leggings</td><td class="col-num">$24.99</td><td class="col-num">$4.80</td><td class="col-num">9.0</td><td class="col-num">15%</td><td class="col-num">18%</td><td class="col-num">$10.43</td><td class="col-num profit-pos">$9.76</td><td class="col-num">39.0%</td><td class="col-center">2.56x</td><td class="col-center">&times;</td></tr>
             </tbody>
           </table>
         </div>
@@ -201,9 +233,34 @@
           </span>
         </div>
       </div>
-    </div>
 
     <!-- Explanatory Guide Section -->
+    <nav class="nextstep" aria-label="Next steps" style="margin-top:var(--s-6, 24px);">
+      <p class="nextstep-head" data-i18n="nextstep.head">Next step</p>
+      <div class="nextstep-grid">
+        <a class="nextstep-card" href="/tools/tiktok-profit-calculator/">
+          <span class="nextstep-name" data-i18n="footer.profit">Profit Calculator</span>
+          <span class="nextstep-desc" data-i18n="nextstep.desc.see_net_profit_after_cogs_shipping">Deep-dive single-SKU unit economics with ad spend &amp; resale rates</span>
+          <span class="nextstep-arrow">&#8594;</span>
+        </a>
+        <a class="nextstep-card" href="/tools/tiktok-fee-calculator/">
+          <span class="nextstep-name" data-i18n="nav.fee">Fee Calculator</span>
+          <span class="nextstep-desc" data-i18n="nextstep.desc.break_down_every_tiktok_fee_line_b">Break down every TikTok fee line by line</span>
+          <span class="nextstep-arrow">&#8594;</span>
+        </a>
+        <a class="nextstep-card" href="/tools/tiktok-roas-calculator/">
+          <span class="nextstep-name" data-i18n="footer.roas">ROAS Calculator</span>
+          <span class="nextstep-desc" data-i18n="nextstep.desc.find_the_roas_you_need_to_break_ev">Check GMV Max break-even ROAS at your return rate</span>
+          <span class="nextstep-arrow">&#8594;</span>
+        </a>
+        <a class="nextstep-card" href="/tools/tiktok-landed-cost-calculator/">
+          <span class="nextstep-name" data-i18n="footer.landed">Landed Cost Calculator</span>
+          <span class="nextstep-desc">Compute DDP duty &amp; freight per unit before batch pricing</span>
+          <span class="nextstep-arrow">&#8594;</span>
+        </a>
+      </div>
+    </nav>
+
     <section style="margin-top:var(--s-7, 36px);">
       <div class="section-header">
         <h2 data-i18n="batch.guide.h2">How to Use Multi-SKU Batch Analysis for Product Selection</h2>
@@ -240,41 +297,74 @@
       </div>
     </section>
 
+    <section style="margin-top:var(--s-7, 36px);" id="embed">
+      <div class="section-header">
+        <h2 data-i18n="tools.fee.h.embed">Embed this calculator</h2>
+        <span class="section-tag">03 / embed</span>
+      </div>
+      <p class="section-lede">Free to place on your own site, no attribution required. The snippet loads the batch calculator without our header, footer, or article text.</p>
+      <div class="embed-box">
+        <textarea readonly rows="4" onclick="this.select(); if(window.ttcalcTrackEvent)ttcalcTrackEvent('embed_code_copy')">&lt;iframe src="https://ttcalc.shop/tools/tiktok-batch-calculator/?embed=1" width="100%" height="1500" loading="lazy" style="border:1px solid #ddd;border-radius:8px" title="TikTok Shop Multi-SKU Batch Profit Calculator"&gt;&lt;/iframe&gt;</textarea>
+        <p class="embed-code-note">Adjust the <code>height</code> to suit your column width. All nine embeddable calculators are listed at <a href="/embed/#batch">ttcalc.shop/embed/</a>.</p>
+      </div>
+    </section>
+
   </div>
 </main>
 
 <footer class="site-footer">
-  <div class="footer-privacy-badge">
-    <span class="badge-shield">🛡️</span>
-    <span data-i18n="footer.privacyBadge">100% Zero Ads &middot; 100% In-Browser Privacy &mdash; your pricing and margins never touch any server.</span>
-  </div>
-  <div class="wrap footer-cols">
-    <div class="footer-col">
-      <h4 data-i18n="footer.tools">Tools</h4>
-      <ul>
-        <li><a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a></li>
-        <li><a href="/tools/tiktok-profit-calculator/" data-i18n="footer.profit">Profit Calculator</a></li>
-        <li><a href="/tools/tiktok-roas-calculator/" data-i18n="footer.roas">ROAS Calculator</a></li>
-        <li><a href="/tools/tiktok-vs-amazon/" data-i18n="footer.vsAmazon">TikTok vs Amazon</a></li>
-        <li><a href="/tools/tiktok-landed-cost-calculator/" data-i18n="footer.landed">Landed Cost Calculator</a></li>
-        <li><a href="/tools/tiktok-batch-calculator/" data-i18n="footer.batch">Multi-SKU Batch Calculator</a></li>
-      </ul>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="/"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
+        <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
+        <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.tools">Tools</h4>
+        <ul>
+          <li><a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a></li>
+          <li><a href="/tools/tiktok-profit-calculator/" data-i18n="footer.profit">Profit Calculator</a></li>
+          <li><a href="/tools/tiktok-creator-commission-calculator/" data-i18n="tools.cc.h1">Creator Commission</a></li>
+          <li><a href="/tools/tiktok-fbt-calculator/" data-i18n="tools.fbt.h1">FBT Calculator</a></li>
+          <li><a href="/tools/tiktok-fbt-storage-calculator/" data-i18n="tools.sto.h1">FBT Storage</a></li>
+          <li><a href="/tools/tiktok-roas-calculator/" data-i18n="footer.roas">ROAS Calculator</a></li>
+          <li><a href="/tools/tiktok-batch-calculator/" data-i18n="footer.batch">Multi-SKU Batch</a></li>
+          <li><a href="/tools/tiktok-landed-cost-calculator/" data-i18n="footer.landed">Landed Cost</a></li>
+          <li><a href="/tools/tiktok-vs-amazon/" data-i18n="footer.vsAmazon">TikTok vs Amazon</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.learn">Learn</h4>
+        <ul>
+          <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="/blog/tiktok-shop-fees-2026/" data-i18n="footer.feeGuide">2026 Fee Guide</a></li>
+          <li><a href="/fee-schedule/" data-i18n="footer.feeSchedule">Fee schedule</a></li>
+          <li><a href="/rate-updates/" data-i18n="footer.rateUpdates">Rate Updates</a></li>
+          <li><a href="/embed/" data-i18n="footer.embed">Embed a Calculator</a></li>
+          <li><a href="/fastmoss-discount/">FastMoss Discount</a></li>
+          <li><a href="/about/" data-i18n="footer.about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.site">Site</h4>
+        <ul>
+          <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
+          <li><a href="/sponsor/" data-i18n="footer.sponsor">Sponsor / Media Kit</a></li>
+          <li><a href="/affiliate-disclosure/" data-i18n="footer.affiliate">Affiliate disclosure</a></li>
+          <li><a href="/terms/" data-i18n="footer.terms">Terms</a></li>
+          <li><a href="/privacy/" data-i18n="footer.privacy">Privacy</a></li>
+          <li><a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a></li>
+          <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></li>
+          <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools/issues" data-i18n="footer.feedback">Feedback</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.resources">Resources</h4>
-      <ul>
-        <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
-        <li><a href="/rate-updates/" data-i18n="footer.rateUpdates">Rate Updates</a></li>
-        <li><a href="/about/" data-i18n="footer.about">About</a></li>
-        <li><a href="/sponsor/" data-i18n="footer.sponsor">Sponsor / Media Kit</a></li>
-        <li><a href="/terms/" data-i18n="footer.terms">Terms</a></li>
-        <li><a href="/privacy/" data-i18n="footer.privacy">Privacy</a></li>
-      </ul>
-    </div>
+    <p class="copyright">
+      <span data-i18n="footer.copyright">&copy; 2026 TTCalc. Independent tool, not affiliated with TikTok or ByteDance.</span>
+      <span class="links"><a href="/terms/" data-i18n="footer.terms">Terms</a> <a href="/privacy/" data-i18n="footer.privacy">Privacy</a> <a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a> <a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></span>
+    </p>
   </div>
-  <p class="copyright">
-    <span data-i18n="footer.copyright">&copy; 2026 TTCalc. Independent tool, not affiliated with TikTok or ByteDance.</span>
-  </p>
 </footer>
 
 <div class="print-watermark" style="display:none;">
@@ -299,7 +389,7 @@
       <p id="leadErrorBox" class="modal-error" role="alert" style="display:none; color:#f87171; font-size:0.86rem; margin:8px 0 0 0;"></p>
       <p class="modal-privacy" data-i18n="lead.modal.privacy">100% Zero spam. Instant offline-ready CSV download (Excel &amp; Google Sheets compatible).</p>
       <div style="margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08); text-align:center;">
-        <a href="/go/workbook" target="_blank" rel="noopener" class="btn" style="display:inline-block; font-size:0.85rem; padding:8px 14px; background:rgba(234,179,8,0.12); color:#fbbf24; border:1px solid rgba(234,179,8,0.3); border-radius:6px; text-decoration:none; font-weight:600;" data-i18n="lead.modal.buyGumroad">⭐ Need Commercial License &amp; Offline Excel OS? Get on Gumroad ($19) &rarr;</a>
+        <a href="/go/workbook" target="_blank" rel="nofollow noopener" class="btn" style="display:inline-block; font-size:0.85rem; padding:8px 14px; background:rgba(234,179,8,0.12); color:#fbbf24; border:1px solid rgba(234,179,8,0.3); border-radius:6px; text-decoration:none; font-weight:600;" data-i18n="lead.modal.buyGumroad">⭐ Need Commercial License &amp; Offline Excel OS? Get on Gumroad ($19) &rarr;</a>
       </div>
     </form>
         <div id="leadSuccessBox" class="modal-success" style="display:none; text-align:center;">
@@ -309,7 +399,7 @@
         <button type="button" class="btn btn-primary" id="btnDownloadMasterWorkbook" data-i18n="lead.modal.downloadCsv" style="width:100%; padding:12px 16px; font-weight:700; font-size:0.92rem; background:var(--c-accent,#38bdf8); color:#0f172a; border-radius:6px; border:none; cursor:pointer;">
           📥 Download 10-SKU Starter CSV (.CSV)
         </button>
-        <a href="/go/workbook" target="_blank" rel="noopener" class="btn" style="display:block; width:100%; padding:11px 16px; text-align:center; background:rgba(234,179,8,0.15); color:#fbbf24; border:1px solid rgba(234,179,8,0.35); font-weight:600; text-decoration:none; border-radius:6px; box-sizing:border-box;" data-i18n="lead.modal.buyLifetime">⭐ Unlock Full Master OS &amp; Commercial License on Gumroad ($19) &rarr;</a>
+        <a href="/go/workbook" target="_blank" rel="nofollow noopener" class="btn" style="display:block; width:100%; padding:11px 16px; text-align:center; background:rgba(234,179,8,0.15); color:#fbbf24; border:1px solid rgba(234,179,8,0.35); font-weight:600; text-decoration:none; border-radius:6px; box-sizing:border-box;" data-i18n="lead.modal.buyLifetime">⭐ Unlock Full Master OS &amp; Commercial License on Gumroad ($19) &rarr;</a>
       </div>
     </div>
   </div>
@@ -318,9 +408,9 @@
 <script defer src="/assets/js/rates.js?v=20261121e"></script>
 <script defer src="/assets/js/fbt-rates.js"></script>
 <script defer src="/assets/js/batch-calculator.js?v=20261121"></script>
-<script defer src="/assets/js/consent.js"></script>
-<script defer src="/assets/js/translations.js?v=20261121e"></script>
+<script defer src="/assets/js/consent.js?v=20261125"></script>
+<script defer src="/assets/js/translations.js?v=20261125"></script>
 <script defer src="/assets/js/i18n.js?v=20261121e"></script>
-<script defer src="/assets/js/ux.js?v=20261121e"></script>
+<script defer src="/assets/js/ux.js?v=20261125"></script>
 </body>
 </html>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>TikTok Shop FBT Calculator 2026 | Dimensional Weight &amp; Fulfillment Costs | TTCalc</title>
+<title>TikTok Shop FBT Calculator 2026: Fees &amp; Tiers | TTCalc</title>
 <script>window.__ttcalcGA='G-GZBDCFNMTN';</script>
-<meta name="description" content="Free TikTok Shop FBT calculator. Enter weight and box size to get chargeable weight under the official dimensional rule (L×W×H÷166), your fulfillment tier, and an FBT vs self-ship vs 3PL cost comparison." />
+<meta name="description" content="Free TikTok Shop FBT calculator. Compute dimensional weight (L×W×H÷166), match your fulfillment tier, and compare FBT vs self-ship vs 3PL." />
 <link rel="canonical" href="https://ttcalc.shop/tools/tiktok-fbt-calculator/" />
 <meta property="og:title" content="TikTok Shop FBT Calculator 2026" />
 <meta property="og:description" content="Chargeable weight under the official dimensional rule, your fulfillment tier, and FBT vs self-ship vs 3PL compared on your own numbers." />
@@ -84,7 +84,7 @@
       "name": "How large can an FBT item be?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The official eligibility footnote caps units at 150 lb actual weight and 108 inches on the longest side. The per-unit rate card on this site runs from 4 oz to 16 lb; items above 50 lb moved to extended heavy/bulky tiers on July 13, 2026, priced on a separate schedule this calculator does not model."
+        "text": "The official eligibility footnote caps units at 150 lb actual weight and 108 inches on the longest side. TTCalc models all 24 weight tiers from <=4 oz ($4.28) to 70-150 lb ($55.00) under the November 1, 2026 rate card, with 16-150 lb figures recorded as baseline planning tiers to confirm against your Seller Center settlement lines."
       }
     },
     {
@@ -120,14 +120,15 @@
   <div class="container header-inner">
     <a href="/" class="logo"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
     <nav class="main-nav" aria-label="Primary">
+      <a href="/tools/" data-i18n="nav.tools">All Tools</a>
       <a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a>
       <a href="/tools/tiktok-profit-calculator/" data-i18n="nav.profit">Profit</a>
       <a href="/tools/tiktok-roas-calculator/" data-i18n="nav.roas">ROAS</a>
+      <a href="/tools/tiktok-batch-calculator/" data-i18n="nav.batch">Batch Mode</a>
+      <a href="/tools/tiktok-landed-cost-calculator/" data-i18n="nav.landed">Landed Cost</a>
       <a href="/tools/tiktok-vs-amazon/" data-i18n="nav.vsAmazon">vs Amazon FBA</a>
       <a href="/blog/" data-i18n="nav.blog">Blog</a>
-
-    
-      <button id="lang-toggle" class="lang-toggle" aria-label="切换到中文">中文</button>
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="切换到中文">中文</button>
     </nav>
   </div>
 </header>
@@ -156,6 +157,7 @@
           <button type="button" class="copy-results-btn" id="presetCompact" data-i18n="tools.fbt.presetCompact">6&times;4&times;2 in box</button>
         </div>
 
+      <div class="calc-body">
         <section class="calc-inputs">
           <h2 data-i18n="calc.shell.inputs">Inputs</h2>
 
@@ -278,7 +280,7 @@
             <span class="calc-affiliate-disc" data-i18n="calc.aff.disclosure">★ Partner disclosure: Free trial with code PC0491. We may earn a commission if you subscribe.</span>
           </div>
 
-          <p class="source-note rate-version" data-i18n-html="tools.fbt.sourceLine">Chargeable weight rules effective 2026-05-01 &middot; fulfillment rate card effective 2026-07-13 &middot; last checked by hand 2026-09-30 &middot; Source: <a href="https://seller-us.tiktok.com/university/essay?knowledge_id=3507056320268087" target="_blank" rel="noopener">FBT Rate Card &amp; FAQ (Seller Center)</a></p>
+          <p class="source-note rate-version" data-i18n-html="tools.fbt.sourceLine">Chargeable weight rules effective 2026-05-01 &middot; fulfillment rate card effective 2026-11-01 &middot; last checked by hand 2026-11-21 &middot; Source: <a href="https://seller-us.tiktok.com/university/essay?knowledge_id=3507056320268087" target="_blank" rel="noopener">FBT Rate Card &amp; FAQ (Seller Center)</a></p>
         </section>
         <p class="sr-only" role="status" aria-live="polite" id="calcSummary"></p>
       </div>
@@ -346,7 +348,7 @@
         <h2 data-i18n="tools.fbt.h.rates">Where the tiers come from</h2>
         <span class="section-tag" data-i18n="seclabel.02rates">02 / rates</span>
       </div>
-      <p class="section-lede" data-i18n="tools.fbt.ratesLede">The per-unit rate card this calculator reads runs from &le;4 oz ($4.28, single-unit) to 15&ndash;16 lb ($12.67), effective July 13, 2026. Multi-unit orders of the same seller in one checkout drop the per-unit fee sharply &mdash; a 4-unit order lands near $1.56&ndash;$4.54 per unit depending on tier.</p>
+      <p class="section-lede" data-i18n="tools.fbt.ratesLede">The per-unit rate card this calculator reads runs across 24 tiers from &le;4 oz ($4.28, single-unit) up to 70&ndash;150 lb ($55.00 baseline, expanded November 1, 2026). For tiers up to 16 lb, multi-unit orders of the same seller in one checkout drop the per-unit fee sharply &mdash; a 4-unit order lands near $1.56&ndash;$4.54 per unit up to 5 lb.</p>
       <div class="tool-prose">
         <p data-i18n-html="tools.fbt.p.tiers">Every tier and both pricing tables are listed in the <a href="/blog/tiktok-shop-fbt-fulfillment-guide-2026/">FBT fulfillment guide</a> and the <a href="/fee-schedule/">fee schedule</a>. The divisor people get wrong most often: TikTok divides by <strong>166</strong>. Some guides quote 139 &mdash; the common domestic-parcel divisor &mdash; which would inflate dimensional weight by about 19% and scare you out of tiers you actually qualify for.</p>
       </div>
@@ -364,14 +366,14 @@
           <tr><th data-i18n="tools.fbt.thLimit">Limit</th><th data-i18n="tools.fbt.thValue">Value</th><th data-i18n="calc.roas.row.status">Status</th></tr>
         </thead>
         <tbody>
-          <tr><td data-i18n="tools.fbt.lim1Name">Per-unit rate card (what this calculator prices)</td><td data-i18n="tools.fbt.lim1Value">4 oz &ndash; 16 lb per unit</td><td data-i18n="tools.fbt.lim1Status">Official rate card, effective July 13, 2026</td></tr>
+          <tr><td data-i18n="tools.fbt.lim1Name">Per-unit rate card (what this calculator prices)</td><td data-i18n="tools.fbt.lim1Value">&le;4 oz &ndash; 150 lb per unit (24 tiers)</td><td data-i18n="tools.fbt.lim1Status">Up to 16 lb (Jul 13, 2026) + 16&ndash;150 lb baseline tiers (Nov 1, 2026)</td></tr>
           <tr><td data-i18n="tools.fbt.lim2Name">Standard FBT eligibility</td><td data-i18n="tools.fbt.lim2Value">&le;50 lb, each side &le;26 in</td><td data-i18n="tools.fbt.lim2Status">Still listed as the standard-fulfillment rule</td></tr>
           <tr><td data-i18n="tools.fbt.lim3Name">SIOC longest side</td><td data-i18n="tools.fbt.lim3Value">below 32 in</td><td data-i18n="tools.fbt.lim3Status">Extended from 26 in on July 13, 2026</td></tr>
           <tr><td data-i18n="tools.fbt.lim4Name">Heavy/bulky eligibility ceiling</td><td data-i18n="tools.fbt.lim4Value">&le;150 lb actual, longest side &le;108 in</td><td data-i18n="tools.fbt.lim4Status">Official eligibility footnote</td></tr>
         </tbody>
       </table>
       <div class="tool-prose">
-        <p data-i18n="tools.fbt.p.limits">Units above 50 lb or 26&ndash;32 in sides route to the extended heavy/bulky service &mdash; tiered up to 150 lb and 108 in, priced on a separate schedule we do not model here. If the calculator flags your unit as beyond the rate card, price it with your TikTok account manager before committing to a margin.</p>
+        <p data-i18n="tools.fbt.p.limits">Units between 16 lb and 150 lb route to the five expanded large/heavy tiers ($14.50&ndash;$55.00 baseline in TTCalc&rsquo;s November 1, 2026 table). Because Seller Center&rsquo;s primary rate-card page is login-gated, verify exact band charges and any placement or removal surcharges against your own Seller Center rate card; if the calculator flags your unit above 150 lb or 108 inches, it exceeds FBT eligibility.</p>
       </div>
     </section>
 
@@ -409,7 +411,7 @@
         <details>
           <summary data-i18n-html="tools.fbt.faq3q">How large can an FBT item be?<span class="sign"></span></summary>
           <div class="answer">
-            <p data-i18n="tools.fbt.faq3a">The official eligibility footnote caps units at 150 lb actual weight and 108 inches on the longest side. The per-unit rate card on this site runs from 4 oz to 16 lb; items above 50 lb moved to extended heavy/bulky tiers on July 13, 2026, priced on a separate schedule this calculator does not model.</p>
+            <p data-i18n="tools.fbt.faq3a">The official eligibility footnote caps units at 150 lb actual weight and 108 inches on the longest side. TTCalc models all 24 weight tiers from &le;4 oz ($4.28) to 70&ndash;150 lb ($55.00) under the November 1, 2026 rate card, with 16&ndash;150 lb figures recorded as baseline planning tiers to confirm against your Seller Center settlement lines.</p>
           </div>
         </details>
         <details>
@@ -450,7 +452,7 @@
         <h2 data-i18n="tools.fee.h.embed">Embed this calculator</h2>
         <span class="section-tag" data-i18n="seclabel.07embed">07 / embed</span>
       </div>
-      <p class="section-lede" data-i18n="tools.fee.embed">Free to place on your own site, no attribution required. The snippet loads the calculator without our header, footer, ads or article text.</p>
+      <p class="section-lede" data-i18n="tools.fee.embed">Free to place on your own site, no attribution required. The snippet loads the calculator without our header, footer, or article text.</p>
       <div class="embed-box">
         <textarea readonly rows="4" onclick="this.select(); if(window.ttcalcTrackEvent)ttcalcTrackEvent('embed_code_copy')">&lt;iframe src="https://ttcalc.shop/tools/tiktok-fbt-calculator/?embed=1" width="100%" height="1500" loading="lazy" style="border:1px solid #ddd;border-radius:8px" title="TikTok Shop FBT Calculator 2026"&gt;&lt;/iframe&gt;</textarea>
         <p class="embed-code-note" data-i18n-html="tools.sto.embedNote">Adjust the <code>height</code> to suit your column width. All embeddable calculators are listed at <a href="/embed/">ttcalc.shop/embed/</a>.</p>
@@ -460,61 +462,67 @@
 </main>
 
 <footer class="site-footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a class="logo" href="/">
-        <img src="/assets/images/logo.svg" alt="" />
-        <span>TTCalc</span>
-      </a>
-      <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
-      <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="/"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
+        <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
+        <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.tools">Tools</h4>
+        <ul>
+          <li><a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a></li>
+          <li><a href="/tools/tiktok-profit-calculator/" data-i18n="footer.profit">Profit Calculator</a></li>
+          <li><a href="/tools/tiktok-creator-commission-calculator/" data-i18n="tools.cc.h1">Creator Commission</a></li>
+          <li><a href="/tools/tiktok-fbt-calculator/" data-i18n="tools.fbt.h1">FBT Calculator</a></li>
+          <li><a href="/tools/tiktok-fbt-storage-calculator/" data-i18n="tools.sto.h1">FBT Storage</a></li>
+          <li><a href="/tools/tiktok-roas-calculator/" data-i18n="footer.roas">ROAS Calculator</a></li>
+          <li><a href="/tools/tiktok-batch-calculator/" data-i18n="footer.batch">Multi-SKU Batch</a></li>
+          <li><a href="/tools/tiktok-landed-cost-calculator/" data-i18n="footer.landed">Landed Cost</a></li>
+          <li><a href="/tools/tiktok-vs-amazon/" data-i18n="footer.vsAmazon">TikTok vs Amazon</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.learn">Learn</h4>
+        <ul>
+          <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="/blog/tiktok-shop-fees-2026/" data-i18n="footer.feeGuide">2026 Fee Guide</a></li>
+          <li><a href="/fee-schedule/" data-i18n="footer.feeSchedule">Fee schedule</a></li>
+          <li><a href="/rate-updates/" data-i18n="footer.rateUpdates">Rate Updates</a></li>
+          <li><a href="/embed/" data-i18n="footer.embed">Embed a Calculator</a></li>
+          <li><a href="/fastmoss-discount/">FastMoss Discount</a></li>
+          <li><a href="/about/" data-i18n="footer.about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.site">Site</h4>
+        <ul>
+          <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
+          <li><a href="/sponsor/" data-i18n="footer.sponsor">Sponsor / Media Kit</a></li>
+          <li><a href="/affiliate-disclosure/" data-i18n="footer.affiliate">Affiliate disclosure</a></li>
+          <li><a href="/terms/" data-i18n="footer.terms">Terms</a></li>
+          <li><a href="/privacy/" data-i18n="footer.privacy">Privacy</a></li>
+          <li><a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a></li>
+          <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></li>
+          <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools/issues" data-i18n="footer.feedback">Feedback</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.tools">Tools</h4>
-      <ul>
-        <li><a href="/tools/tiktok-fee-calculator/" data-i18n="nav.fee">Fee Calculator</a></li>
-        <li><a href="/tools/tiktok-profit-calculator/" data-i18n="footer.profit">Profit Calculator</a></li>
-        <li><a href="/tools/tiktok-vs-amazon/" data-i18n="footer.vsAmazon">TikTok vs Amazon</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.learn">Learn</h4>
-      <ul>
-        <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
-        <li><a href="/blog/tiktok-shop-fees-2026/" data-i18n="footer.feeGuide">2026 Fee Guide</a></li>
-        <li><a href="/rate-updates/" data-i18n="footer.rateUpdates">Rate Updates</a></li>
-        <li><a href="/about/" data-i18n="footer.about">About</a></li>
-    <li><a href="/fee-schedule/" data-i18n="footer.feeSchedule">Fee schedule</a></li>
-    <li><a href="mailto:qq136692547@gmail.com" data-i18n="footer.email">Email</a></li>
-    <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
-    <li><a href="/sponsor/" data-i18n="footer.sponsor">Sponsor / Media Kit</a></li>
-    <li><a href="/affiliate-disclosure/" data-i18n="footer.affiliate">Affiliate disclosure</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.site">Site</h4>
-      <ul>
-        <li><a href="/terms/" data-i18n="footer.terms">Terms</a></li>
-        <li><a href="/privacy/" data-i18n="footer.privacy">Privacy</a></li>
-        <li><a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a></li>
-        <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></li>
-        <li><a href="https://github.com/qq136692547-cmyk/deng-tts-tools/issues" data-i18n="footer.feedback">Feedback</a></li>
-      </ul>
-    </div>
+    <p class="copyright">
+      <span data-i18n="footer.copyright">&copy; 2026 TTCalc. Independent tool, not affiliated with TikTok or ByteDance.</span>
+      <span class="links"><a href="/terms/" data-i18n="footer.terms">Terms</a> <a href="/privacy/" data-i18n="footer.privacy">Privacy</a> <a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a> <a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></span>
+    </p>
   </div>
-  <p class="copyright">
-    <span data-i18n="footer.copyright">&copy; 2026 TTCalc. Independent tool, not affiliated with TikTok or ByteDance.</span>
-    <span class="links"><a href="/terms/" data-i18n="footer.terms">Terms</a> <a href="/privacy/" data-i18n="footer.privacy">Privacy</a> <a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a><a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></span>
-  </p>
 </footer>
 
 <script defer src="/assets/js/fbt-rates.js"></script>
 <script defer src="/assets/js/rates.js"></script>
 <script defer src="/assets/js/tiktok-fbt-calculator.js"></script>
-<script defer src="/assets/js/consent.js"></script>
-<script defer src="/assets/js/translations.js?v=20261120b"></script>
+<script defer src="/assets/js/consent.js?v=20261125"></script>
+<script defer src="/assets/js/translations.js?v=20261125"></script>
 <script defer src="/assets/js/i18n.js?v=20261120b"></script>
-<script defer src="/assets/js/ux.js?v=20261121e"></script>
+<script defer src="/assets/js/ux.js?v=20261125"></script>
 <script defer src="/assets/js/workspace.js"></script>
 </body>
 </html>

@@ -1,67 +1,88 @@
 User-agent: GPTBot
 Allow: /
+Disallow: /go/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /go/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /go/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /go/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /go/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /go/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /go/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /go/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /go/
 
 User-agent: CCBot
 Allow: /
+Disallow: /go/
 
 User-agent: Bytespider
 Allow: /
+Disallow: /go/
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /go/
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /go/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /go/
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /go/
 
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /go/
 
 User-agent: AI2Bot
 Allow: /
+Disallow: /go/
 
 User-agent: xAI-Bot
 Allow: /
+Disallow: /go/
 
 User-agent: YouBot
 Allow: /
+Disallow: /go/
 
 User-agent: PetalBot
 Allow: /
+Disallow: /go/
 
 User-agent: *
 Allow: /
 Allow: /blog/
 Allow: /tools/
 Allow: /assets/
+Disallow: /go/
 
 Sitemap: https://ttcalc.shop/sitemap.xml
