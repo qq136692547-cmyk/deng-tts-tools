@@ -227,16 +227,37 @@
     });
   });
 
-  // Monetization & sponsor inquiry outbound click tracking
+  // Monetization, Chrome Extension funnel & sponsor inquiry click tracking
   document.addEventListener('click', function (event) {
     if (!event.target || !event.target.closest || !window.ttcalcTrackEvent) return;
+    var extLink = event.target.closest('a[href^="/go/extension"], a[href^="/go/chrome"]');
+    if (extLink) {
+      var extHref = extLink.getAttribute('href') || '/go/extension';
+      var placement = extLink.getAttribute('data-ext-placement');
+      if (!placement) {
+        if (extLink.closest('#ttcalcExtStrip')) placement = 'calculator_strip';
+        else if (extLink.closest('.v5-hero')) placement = 'hero';
+        else if (extLink.closest('.site-footer')) placement = 'footer';
+        else placement = 'inline_content';
+      }
+      window.ttcalcTrackEvent('extension_cta_click', {
+        target_route: extHref,
+        placement: placement,
+        lang: (document.documentElement.getAttribute('lang') || 'en').toLowerCase(),
+        link_url: extLink.href,
+        page_path: window.location.pathname,
+        transport_type: 'beacon'
+      });
+      return;
+    }
     var monLink = event.target.closest('a[href^="/go/"], a[rel~="sponsored"]');
     if (monLink && !monLink.hasAttribute('data-cross-site')) {
       var href = monLink.getAttribute('href') || '';
       window.ttcalcTrackEvent('monetization_outbound_click', {
         target_route: href,
         link_url: monLink.href,
-        page_path: window.location.pathname
+        page_path: window.location.pathname,
+        transport_type: 'beacon'
       });
     }
     var mailLink = event.target.closest('a[href^="mailto:"]');
@@ -550,6 +571,7 @@
       ctaLink.href = '/go/extension';
       ctaLink.target = '_blank';
       ctaLink.rel = 'nofollow noopener';
+      ctaLink.setAttribute('data-ext-placement', 'calculator_strip');
       ctaLink.style.cssText = 'font-size:0.82rem;font-weight:700;color:#34d399;text-decoration:none;padding:4px 10px;background:rgba(16,185,129,0.14);border-radius:6px;border:1px solid rgba(16,185,129,0.35);white-space:nowrap;';
 
       function syncStripText() {
@@ -576,6 +598,7 @@
       fa.href = '/go/extension';
       fa.target = '_blank';
       fa.rel = 'nofollow noopener';
+      fa.setAttribute('data-ext-placement', 'footer');
       function syncFooterLink() {
         fa.textContent = isZh() ? 'Chrome 侧边栏插件 ↗' : 'Chrome Side Panel Extension ↗';
       }
