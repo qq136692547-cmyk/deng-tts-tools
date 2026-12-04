@@ -21,6 +21,7 @@
 
 ## Guides
 
+- [TikTok Shop Fees & Seller Statistics 2026](https://ttcalc.shop/blog/tiktok-shop-fees-statistics-2026/): Primary-source 2026 US benchmark dataset with 10 copyable stat cards, 6%/5%/3% referral table ($0 separate transaction fee + 8% rumor check), all 24 FBT weight tiers (<=4 oz to 150 lb, $4.28–$55.00), 8 daily storage tiers (60 days free, $0.03–$0.27/cu ft/day), June 1 return handling ($0.70/$1.00), refund admin (20% capped at $5.00/SKU), TX placement ($0.20), exit shipping ($0.70), creator commission range (1%–80% official, ~13% third-party avg), and USTR 178 Section 301 exclusions extended through Jan 9, 2027.
 - [TikTok Shop Fees on a $20 Product](https://ttcalc.shop/blog/tiktok-shop-fee-calculator-20-dollar-product-2026/): A $19.99 product carries $5.72 of platform fees, 28.6% of the sale price, because the referral fee scales with price and FBT does not. Line-by-line worked example.
 - [FBT Fee Per Unit 2026](https://ttcalc.shop/blog/tiktok-shop-fbt-fee-per-unit-2026/): All 24 FBT weight tiers we track from $4.28 to $55.00 per unit (<=4 oz to 150 lb, Nov 1, 2026 rate card; 16-150 lb recorded baseline), why the tier matters more than the price, and how multi-item orders price per order instead of per unit.
 - [Break-Even ROAS Formula](https://ttcalc.shop/blog/tiktok-shop-break-even-roas-formula-2026/): Break-even ROAS = revenue (item price + any buyer-paid shipping) ÷ profit before ad spend. Worked on a $29.99 product, with creator-commission and return sensitivity up to 4.50×.
@@ -99,6 +100,7 @@
 - [如何一次性测算几十个或上百个选品 SKU 的利润与保本 ROAS？](https://ttcalc.shop/tools/tiktok-batch-calculator/)：使用 Multi-SKU 批量计算器，直接上传 CSV 或加载示例，浏览器本地毫秒级跑出每个 SKU 的净利润、毛利率与 GMV Max 保本 ROAS，并支持一键导出包含全部费率明细的完整表格。
 - [2026 最佳 TikTok 广告谍报与投流素材工具评测](https://ttcalc.shop/blog/best-tiktok-shop-ad-spy-tools-2026/)：横向评测 5 大 TikTok 广告间谍工具（Pipiads、Anstrex InStream、Minea、Foreplay.co、BigSpy），详解 GMV Max 素材衰退周期，以及月销 300、1000、3000 单时摊薄软件成本的单件财务回本模型。
 - [2026 最佳 TikTok Shop 达人与分销 CRM 工具对比](https://ttcalc.shop/blog/best-tiktok-shop-creator-crm-tools-2026/)：横向评测 5 大 TikTok Shop 达人 CRM 工具（FastMoss、Kalodata、EchoTik、Modash、InsTrack），详解官方后台在周跟进超 20 人时的私信崩溃点、样品流转履约率提升秘诀，以及每月 $99 软件费的 8~12 倍真实财务回本模型。
+- [2026 TikTok Shop 费用与卖家统计基准数据集](https://ttcalc.shop/blog/tiktok-shop-fees-statistics-2026/)：2026 美区一手核验费率基准全表（6%/5%/3% 推荐费、$0 独立交易费及 8% 传闻核查、24 档 FBT 履约费 $4.28–$55.00、60 天免费后每日仓储费、6 月 1 日退货处理费、1–80% 达人佣金区间及 178 项 301 条款关税豁免延至 2027-01-09），附 10 张一键复制引用卡片。
 
 ### 商业合作与赞助刊例
 
