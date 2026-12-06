@@ -9,7 +9,7 @@
  *   - never touched: cross-origin requests (cross-origin frames, analytics),
  */
 
-var VERSION = 'v2026-12-07-ttcalc5';
+var VERSION = 'v2026-12-07-ttcalc6';
 var RUNTIME = 'ttcalc-rt-' + VERSION;
 
 self.addEventListener('install', function (e) {
@@ -17,10 +17,10 @@ self.addEventListener('install', function (e) {
     // Tolerant precache: one missing asset must not fail the install.
     // translations.js is intentionally absent (~682 KB, network-first anyway).
     return Promise.allSettled([
-      '/assets/css/site.css?v=20261206',
-      '/assets/css/design-tokens.css?v=20261206',
-      '/assets/js/rates.js?v=20261206',
-      '/assets/js/fbt-rates.js?v=20261206'
+      '/assets/css/site.css?v=20261207',
+      '/assets/css/design-tokens.css?v=20261207',
+      '/assets/js/rates.js?v=20261207',
+      '/assets/js/fbt-rates.js?v=20261207'
     ].map(function (u) { return cache.add(u); }));
   }));
 });

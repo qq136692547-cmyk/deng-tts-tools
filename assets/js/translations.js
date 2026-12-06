@@ -4327,7 +4327,7 @@ window.TTCALC_I18N = {
     'ru.td.q4.verdict': '[未确认] 截至 2026-11-21 未确认。与 8 月 4 日传闻同一模式。最终权威是你自己的 Seller Center 结算单。',
 
     /* Tool affiliate recommendation boxes */
-    'calc.aff.disclosure': '合作伙伴披露：凭码 PC0491 享试用，若您订阅我们可能获得佣金。',
+    'calc.aff.disclosure': '合作伙伴披露：符合条件方案凭码 PC0491 享 9 折；若您订阅我们可能获得佣金。',
     'tools.fee.affBadge': '市场实测',
     'tools.fee.affText': '查看同类目头部卖家如何定价以覆盖佣金与履约成本。',
     'tools.fee.affBtn': '在 FastMoss 查看类目头部利润与定价（优惠码 PC0491）',
@@ -4589,7 +4589,7 @@ window.TTCALC_I18N = {
     'crm.td.instrackFor': '预算极度有限、希望避开头部竞争、专注深挖高黏性腰尾部草根达人的卖家',
     'crm.widget.badge': '官方核验专属合作',
     'crm.widget.title': '立享 FastMoss 全版本 9 折专属优惠',
-    'crm.widget.desc': '结账时输入专属折扣码 <strong>PC0491</strong>，即可在 FastMoss 月付或年付方案上立享 9 折终身优惠，解锁达人分销 CRM 与样品追踪全套功能。',
+    'crm.widget.desc': '结账时输入专属折扣码 <strong>PC0491</strong>，即可在 FastMoss 符合条件的月付或年付方案上立享 9 折优惠，解锁达人分销 CRM 与样品追踪全套功能。',
     'crm.widget.codeLabel': '专属折扣码：',
     'crm.widget.copyBtn': '复制折扣码',
     'crm.widget.copiedMsg': '折扣码 PC0491 已复制到剪贴板！',
@@ -5110,7 +5110,7 @@ window.TTCALC_I18N = {
     'fesched.st.7': '超过 365 天',
     'fesched.storageRangeFmt': '前 60 天免费，之后 ${0} - ${1}',
     'ru.h2.nov9': '2026 年 11 月 9 日 —— 证据更正：301 条款关税豁免状态（非 TikTok 平台费用变更）',
-    'ru.p.nov9a': '2026 年 11 月 6 日，美国贸易代表办公室（USTR）发布公告，将全部 178 项现行 301 条款对华商品关税豁免延长至美东时间 2027 年 1 月 9 日 23:59，自 2026 年 11 月 10 日 00:01 起生效。我们于 2026 年 10 月 29 日发布的早期文章曾将 2026 年 11 月 9 日视为到期日，该前提现已更正并单独刊发一手核查说明。本次更新未改变任何 TikTok Shop 费率，计算器内所有关税税率均由卖家自行输入。',
+    'ru.p.nov9a': '2026 年 11 月 6 日，美国贸易代表办公室（USTR）发布公告，将全部 178 项现行 301 条款对华商品关税豁免延长至美东时间 2027 年 1 月 9 日 23:59，自 2026 年 11 月 10 日 00:01 起生效（截至 2026 年 11 月 9 日，该公告的《联邦公报》刊发记录尚未能独立核实，故不引用 FR 编号）。我们于 2026 年 10 月 29 日发布的早期文章曾将 2026 年 11 月 9 日视为到期日，该前提现已更正并单独刊发一手核查说明。本次更新未改变任何 TikTok Shop 费率，计算器内所有关税税率均由卖家自行输入。',
     'ru.p.nov9b': '完整证据与来源清单：<a href="/blog/section-301-exclusions-extended-january-2027/">178 项 301 条款关税豁免延至 2027 年 1 月 9 日</a>。一手官方公告：<a href="https://ustr.gov/sites/default/files/files/Issue_Areas/Enforcement/Section%20301/USTR%20FRN%20Extending%20Section%20301%20China%20FTT%20Exclusions%20to%20Jan%202027.pdf" target="_blank" rel="noopener">USTR 官方公告 PDF（2026 年 11 月 6 日）</a>。',
     'privacy.ext.h': 'TTCalc Chrome 侧边栏扩展',
     'privacy.ext.p': '<strong>TTCalc: Profit &amp; Margin Calculator for TikTok Shop</strong> Chrome 扩展坚持 100% 浏览器侧边栏本地运行：',
