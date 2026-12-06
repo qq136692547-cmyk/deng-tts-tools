@@ -81,7 +81,7 @@
     }
 
     if (discEffProfit <= 0) {
-      surgeEl.textContent = '∞ (Loss)';
+      surgeEl.textContent = T('bfcm.sim.infLoss', '∞ (Loss)');
       surgeEl.style.color = 'var(--loss)';
       if (verdictEl && verdictTextEl) {
         verdictEl.className = 'bfcm-verdict verdict-danger';
@@ -263,10 +263,11 @@
     var wiseLoss = monthlyRevenue * 0.0045;
     var saved = stdLoss - wiseLoss;
     var stdEl = get('simStdLoss'), wiseEl = get('simWiseLoss'), savedEl = get('simSaved');
-    if (stdEl) stdEl.textContent = '-' + fmt(stdLoss) + ' / mo';
-    if (wiseEl) wiseEl.textContent = '-' + fmt(wiseLoss) + ' / mo';
+    var perMo = T('calc.js.perMo', ' / mo');
+    if (stdEl) stdEl.textContent = '-' + fmt(stdLoss) + perMo;
+    if (wiseEl) wiseEl.textContent = '-' + fmt(wiseLoss) + perMo;
     if (savedEl) {
-      savedEl.textContent = '+' + fmt(saved) + ' / mo';
+      savedEl.textContent = '+' + fmt(saved) + perMo;
       rollIfChanged(savedEl, 'simSaved', saved);
     }
 

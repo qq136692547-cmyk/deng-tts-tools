@@ -43,6 +43,12 @@ export async function onRequest(context) {
     url.hostname = 'ttcalc.shop';
     return Response.redirect(url.href, 301);
   }
+  if (/^\/(?:site\.md|design\.md|readme\.md|\.assetsignore|\.gitignore|\.nojekyll)$/i.test(url.pathname)) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' }
+    });
+  }
 
   const res = await context.next();
 

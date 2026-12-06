@@ -14,6 +14,7 @@
   var FBT_RETURN_HANDLING = 0.70;
 
   function $(id) { return document.getElementById(id); }
+  function T(key, fallback) { return window.ttcalcT ? window.ttcalcT(key, fallback) : fallback; }
 
   function money(val) {
     var v = parseFloat(val);
@@ -110,16 +111,16 @@
     var statusClass, statusLabel;
     if (netProfit <= 0 || breakEvenROAS > 5.0) {
       statusClass = 'badge-risk';
-      statusLabel = 'Loss / High Risk';
+      statusLabel = T('batch.js.risk', 'Loss / High Risk');
     } else if (netMargin < 12 || breakEvenROAS > 3.5) {
       statusClass = 'badge-caution';
-      statusLabel = 'Slim Margin';
+      statusLabel = T('batch.js.caution', 'Slim Margin');
     } else if (netMargin < 22) {
       statusClass = 'badge-moderate';
-      statusLabel = 'Healthy';
+      statusLabel = T('batch.js.moderate', 'Healthy');
     } else {
       statusClass = 'badge-safe';
-      statusLabel = 'Prime Margin';
+      statusLabel = T('batch.js.safe', 'Prime Margin');
     }
 
     return {
@@ -151,7 +152,7 @@
     if (!tbody) return;
 
     if (currentCatalog.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="13" class="empty-state">No products loaded. Click "Load 10 Demo SKUs" or upload your CSV catalog.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="13" class="empty-state">' + escapeHtml(T('batch.js.empty', 'No products loaded. Click "Load 10 Demo SKUs" or upload your CSV catalog.')) + '</td></tr>';
       updateSummaryMetrics([]);
       return;
     }
@@ -177,7 +178,7 @@
       html += '<td class="col-num ' + (calc.netProfit >= 0 ? 'profit-pos' : 'profit-neg') + '">' + money(calc.netProfit) + '</td>';
       html += '<td class="col-num"><span class="margin-badge ' + calc.statusClass + '">' + pct(calc.netMargin) + '</span></td>';
       html += '<td class="col-center"><span class="roas-tag">' + (calc.breakEvenROAS >= 99 ? '>10x' : calc.breakEvenROAS.toFixed(2) + 'x') + '</span></td>';
-      html += '<td class="col-center"><button type="button" class="btn-del-row" title="Delete SKU">&times;</button></td>';
+      html += '<td class="col-center"><button type="button" class="btn-del-row" title="' + escapeHtml(T('batch.js.delTitle', 'Delete SKU')) + '">&times;</button></td>';
       html += '</tr>';
     });
 
@@ -194,11 +195,11 @@
     var healthEl = $('kpiHealthRatio');
 
     if (!list || list.length === 0) {
-      if (countEl) countEl.textContent = '0 SKUs';
+      if (countEl) countEl.textContent = T('batch.js.skuCountFmt', '{0} SKUs').replace('{0}', 0);
       if (revEl) revEl.textContent = '$0.00';
       if (profitEl) profitEl.textContent = '$0.00';
       if (marginEl) marginEl.textContent = '0.0%';
-      if (healthEl) healthEl.textContent = '0 Safe / 0 At Risk';
+      if (healthEl) healthEl.textContent = T('batch.js.healthEmpty', '0 Safe / 0 At Risk');
       return;
     }
 
@@ -225,7 +226,7 @@
 
     var blendedMargin = totalRev > 0 ? (totalProfit / totalRev) * 100 : 0;
 
-    if (countEl) countEl.textContent = list.length + ' SKUs';
+    if (countEl) countEl.textContent = T('batch.js.skuCountFmt', '{0} SKUs').replace('{0}', list.length);
     if (revEl) revEl.textContent = money(totalRev);
     if (profitEl) {
       profitEl.textContent = (totalProfit >= 0 ? '+' : '') + money(totalProfit);
@@ -237,9 +238,13 @@
     }
     if (healthEl) {
       if (bfcmStressPct > 0) {
-        healthEl.innerHTML = '<span class="text-red">Alert: ' + bfcmLossCount + ' SKUs Lose Money at -' + bfcmStressPct + '%</span>';
+        var stressCls = bfcmLossCount > 0 ? 'text-red' : 'text-green';
+        var stressMsg = bfcmLossCount > 0
+          ? T('batch.js.bfcmLosing', '{0} Losing (-{1}%)').replace('{0}', bfcmLossCount).replace('{1}', bfcmStressPct)
+          : T('batch.js.bfcmSafe', '0 Losing (-{0}%)').replace('{0}', bfcmStressPct);
+        healthEl.innerHTML = '<span class="' + stressCls + '">' + stressMsg + '</span>';
       } else {
-        healthEl.innerHTML = '<span class="text-green">' + safeCount + ' Safe</span> / <span class="text-red">' + riskCount + ' At Risk</span>';
+        healthEl.innerHTML = '<span class="text-green">' + T('batch.js.safeCnt', '{0} Safe').replace('{0}', safeCount) + '</span> / <span class="text-red">' + T('batch.js.riskCnt', '{0} At Risk').replace('{0}', riskCount) + '</span>';
       }
     }
   }
@@ -373,7 +378,7 @@
   // Export analyzed table to enriched CSV
   function exportEnrichedCSV() {
     if (currentCatalog.length === 0) {
-      alert('No catalog data to export. Please load or upload products first.');
+      alert(T('batch.js.noExport', 'No catalog data to export. Please load or upload products first.'));
       return;
     }
 
@@ -467,7 +472,7 @@
     var btnClear = $('btnClearBatch');
     if (btnClear) {
       btnClear.addEventListener('click', function () {
-        if (currentCatalog.length > 0 && confirm('Clear all SKUs from the table?')) {
+        if (currentCatalog.length > 0 && confirm(T('batch.js.confirmClear', 'Clear all SKUs from the table?'))) {
           currentCatalog = [];
           renderTable();
         }
@@ -519,7 +524,7 @@
             renderTable();
             if (window.ttcalcTrackEvent) window.ttcalcTrackEvent('batch_csv_uploaded', { count: items.length });
           } else {
-            alert('Could not parse valid products from CSV. Please check formatting or use our template.');
+            alert(T('batch.js.csvErr', 'Could not parse valid products from CSV. Please check formatting or use our template.'));
           }
           fileInput.value = '';
         };
@@ -537,4 +542,5 @@
   } else {
     init();
   }
+  document.addEventListener('ttcalc:langchange', renderTable);
 })();

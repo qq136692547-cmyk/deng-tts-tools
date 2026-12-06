@@ -2,6 +2,14 @@
 
 > Professional unit economics and profit OS for TikTok Shop: fee calculator, profit calculator, ROAS calculator, landed cost radar, and multi-SKU batch analysis. 100% in-browser privacy, zero ads.
 
+## Core Pages & Hubs
+
+- [TTCalc Home](https://ttcalc.shop/): Precision 3-second unit economics workbench, interactive tool directory, and 31.1% fee stack reality breakdown.
+- [All 9 TikTok Shop Calculators](https://ttcalc.shop/tools/): Unified directory of every fee, profit, commission, FBT, storage, ROAS, batch, tariff, and comparison engine.
+- [TikTok Shop Seller Guides](https://ttcalc.shop/blog/): Complete library of 30+ primary-source 2026 fee, FBT, tax, customs, and analytics guides.
+- [TikTok Shop Fee Schedule](https://ttcalc.shop/fee-schedule/): Complete printable US rate schedule (6%/5% referral, all 24 FBT weight tiers, and 8 storage age tiers).
+- [FastMoss Discount Code (PC0491)](https://ttcalc.shop/fastmoss-discount/): Active partner code PC0491 for 10% off eligible FastMoss monthly and annual plans with subscription break-even calculator.
+
 ## Tools
 
 - [TikTok Shop Fee Calculator](https://ttcalc.shop/tools/tiktok-fee-calculator/): Calculate the full TikTok Shop fee stack including the 6% referral fee, FBT fulfillment, creator commissions, and refund administration.
@@ -58,20 +66,29 @@
 - [178 Section 301 Exclusions Extended to January 9, 2027](https://ttcalc.shop/blog/section-301-exclusions-extended-january-2027/): USTR extended all 178 Section 301 China exclusions through January 9, 2027, not November 9, 2026. The primary notice, the two HTS headings, and how to re-run landed cost with the duty rates you enter yourself.
 - [FBT for 16–150 lb Products: The November 1, 2026 Rate Card](https://ttcalc.shop/blog/tiktok-shop-fbt-large-item-tiers-november-2026/): TikTok Shop expanded FBT to 16–150 lb on November 1, 2026. What changed, which figures we could not independently verify, and how to model a heavy SKU using rates you enter yourself.
 - [TikTok Shop Fee Increase (August 2026)](https://ttcalc.shop/blog/tiktok-shop-fee-increase-august-2026/): Reports say the US referral fee went from 6% to 8% on August 4, 2026. TikTok's own rate table still lists 6%. The evidence, the margin math at both rates, and how to check yours.
+- [TikTok Shop Fees by Country (2026)](https://ttcalc.shop/blog/tiktok-shop-fees-by-country-2026/): Side-by-side audit of US, UK, and Southeast Asian commission structures and which fee claims are verified vs unconfirmed.
 - [TikTok Shop Vietnam Logistics Operating Fee](https://ttcalc.shop/blog/tiktok-shop-vietnam-logistics-fee-2026/): Surcharge on parcels over 10kg from Oct 12, 2026 (3,000–65,000 VND per parcel). Rules, exemptions, refund policy, and steps to prepare.
 
-## Partnerships & Media Kit
-
-- [Partner & Sponsor with TTCalc (Media Kit 2026)](https://ttcalc.shop/sponsor/): B2B media kit, audience demographics (US TikTok Shop operators), Google Search compliance standards (rel="sponsored noopener"), and 2026 sponsorship rate card for dedicated software reviews and featured tool listings.
-
-## About
+## Policies & About
 
 - [About TTCalc](https://ttcalc.shop/about/): Independent project built by TikTok Shop sellers, for sellers. Not affiliated with TikTok or ByteDance.
+- [Affiliate Disclosure](https://ttcalc.shop/affiliate-disclosure/): Transparent list of active and upcoming partner routes (FastMoss, Wise, Payoneer) and independence guardrails.
+- [Privacy Policy](https://ttcalc.shop/privacy/): 100% browser-local calculator computation, zero ads, cookie-less Cloudflare Web Analytics, and Chrome extension privacy architecture.
+- [Terms of Service](https://ttcalc.shop/terms/): Calculator assumptions, rate-verification scope, and MIT open data licensing.
+- [Contact](https://ttcalc.shop/contact/): Direct channels for fee corrections, bug reports, and partnership inquiries.
 
 ## 中文说明
 
-> 面向中文使用者与中文检索的等价入口。所有计算器与正文均支持中文（在页面右下角切换），
-> 数值口径与英文版完全一致。以下描述对应的正文已全部中文化。
+> 面向中文使用者与中文检索的等价入口。页面顶部导航栏右侧提供「中文 / EN」一键切换；
+> 数值口径与英文版完全一致（注：3 篇专题调查与对比博文当前仅提供英文原文）。
+
+### 核心入口
+
+- [TTCalc 首页](https://ttcalc.shop/)：3 秒单件经济工作台、9 大工具目录与 31.1% 真实费用堆叠拆解。
+- [全部计算器目录](https://ttcalc.shop/tools/)：汇总 9 款本地浏览器计算器入口。
+- [卖家实战指南](https://ttcalc.shop/blog/)：30+ 篇 2026 一手费率、FBT、税务、关税与运营对比文章目录。
+- [TikTok Shop 官方费率总表](https://ttcalc.shop/fee-schedule/)：一页总览 6%/5% 推荐佣金、24 档 FBT 履约费与 8 档仓储费。
+- [FastMoss 专属 9 折优惠码 (PC0491)](https://ttcalc.shop/fastmoss-discount/)：合作伙伴优惠码 PC0491（符合条件月付/年付立减 10%）及单品回本测算器。
 
 ### 工具
 
@@ -98,10 +115,9 @@
 
 - [2026 年美国取消 800 美元小额豁免（De Minimis）后，跨境卖家该怎么算利润？](https://ttcalc.shop/tools/tiktok-landed-cost-calculator/)：小额豁免已彻底终结，所有进口包裹均须申报 10 位 HTS 编码并缴纳 MFN 关税与 301 条款关税（常见税率 25%~45%）。卖家必须先通过落地成本计算器测算 DDP 关税与头程运费，再转入利润计算器作为真实 COGS。
 - [如何一次性测算几十个或上百个选品 SKU 的利润与保本 ROAS？](https://ttcalc.shop/tools/tiktok-batch-calculator/)：使用 Multi-SKU 批量计算器，直接上传 CSV 或加载示例，浏览器本地毫秒级跑出每个 SKU 的净利润、毛利率与 GMV Max 保本 ROAS，并支持一键导出包含全部费率明细的完整表格。
+
+### 精选深度指南
+
 - [2026 最佳 TikTok 广告谍报与投流素材工具评测](https://ttcalc.shop/blog/best-tiktok-shop-ad-spy-tools-2026/)：横向评测 5 大 TikTok 广告间谍工具（Pipiads、Anstrex InStream、Minea、Foreplay.co、BigSpy），详解 GMV Max 素材衰退周期，以及月销 300、1000、3000 单时摊薄软件成本的单件财务回本模型。
 - [2026 最佳 TikTok Shop 达人与分销 CRM 工具对比](https://ttcalc.shop/blog/best-tiktok-shop-creator-crm-tools-2026/)：横向评测 5 大 TikTok Shop 达人 CRM 工具（FastMoss、Kalodata、EchoTik、Modash、InsTrack），详解官方后台在周跟进超 20 人时的私信崩溃点、样品流转履约率提升秘诀，以及每月 $99 软件费的 8~12 倍真实财务回本模型。
 - [2026 TikTok Shop 费用与卖家统计基准数据集](https://ttcalc.shop/blog/tiktok-shop-fees-statistics-2026/)：2026 美区一手核验费率基准全表（6%/5%/3% 推荐费、$0 独立交易费及 8% 传闻核查、24 档 FBT 履约费 $4.28–$55.00、60 天免费后每日仓储费、6 月 1 日退货处理费、1–80% 达人佣金区间及 178 项 301 条款关税豁免延至 2027-01-09），附 10 张一键复制引用卡片。
-
-### 商业合作与赞助刊例
-
-- [与 TTCalc 商业合作与品牌赞助 (Media Kit 2026)](https://ttcalc.shop/sponsor/)：面向出海 SaaS、跨境物流与金融服务平台的官方合作指南与 2026 刊例价目表（包含受众画像、Google 搜索质量合规准则及专属评测排期）。

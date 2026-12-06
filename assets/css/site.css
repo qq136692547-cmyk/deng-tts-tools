@@ -409,6 +409,14 @@ main {
     font-size: 0.75rem;
     margin-left: auto;
   }
+  .main-nav .lang-toggle,
+  .main-nav .lang-btn {
+    position: sticky;
+    right: 0;
+    z-index: 4;
+    background: var(--bg-panel);
+    box-shadow: -8px 0 10px -2px var(--bg-panel);
+  }
 }
 
 /* ==========================================================================
@@ -1716,17 +1724,14 @@ body.tool-calc main.tool-calc {
 }
 .preset-slider {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 1px;
-  height: 30px;
+  inset: 0;
   border-radius: var(--r-ctl);
   background: var(--accent);
-  transform-origin: left top;
+  clip-path: inset(0 100% 0 0 round var(--r-ctl));
   opacity: 0;
   pointer-events: none;
   z-index: 0;
-  transition: transform 0.24s var(--ease-snappy), opacity 0.15s var(--ease-out-ui);
+  transition: clip-path 0.24s var(--ease-snappy), opacity 0.15s var(--ease-out-ui);
 }
 .bfcm-custom-input {
   display: flex;
@@ -2097,12 +2102,14 @@ body.tool-calc main.tool-calc {
   margin-bottom: 6px;
 }
 .batch-kpi-card .kpi-val {
-  font-size: clamp(0.88rem, 1.05vw, 1.08rem);
+  font-size: clamp(0.86rem, 1.02vw, 1.06rem);
   font-weight: 700;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums lining-nums;
   color: var(--ink-display);
-  white-space: nowrap;
+  white-space: normal;
+  line-height: 1.25;
+  overflow-wrap: break-word;
 }
 .text-green,
 .profit-pos { color: var(--profit); font-weight: 600; }
@@ -2385,9 +2392,9 @@ body.tool-calc main.tool-calc {
 .table-input:focus:not(:focus-visible) {
   outline: none;
 }
-.sku-input { width: 92px; font-family: var(--font-mono); }
-.name-input { width: 152px; }
-.num-input { width: 58px; text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums lining-nums; }
+.sku-input { width: 108px; font-family: var(--font-mono); }
+.name-input { width: 176px; }
+.num-input { width: 68px; text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums lining-nums; }
 
 .margin-badge {
   display: inline-block;

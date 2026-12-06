@@ -275,9 +275,14 @@
           return;
         }
         setHasSlider(true);
-        slider.style.height = active.offsetHeight + 'px';
+        var cw = container.clientWidth;
+        var ch = container.clientHeight;
+        var top = active.offsetTop;
+        var left = active.offsetLeft;
+        var right = Math.max(0, cw - (left + active.offsetWidth));
+        var bottom = Math.max(0, ch - (top + active.offsetHeight));
         slider.style.opacity = '1';
-        slider.style.transform = 'translate3d(' + active.offsetLeft + 'px, ' + active.offsetTop + 'px, 0) scaleX(' + active.offsetWidth + ')';
+        slider.style.clipPath = 'inset(' + top + 'px ' + right + 'px ' + bottom + 'px ' + left + 'px round 4px)';
       };
       var scheduleSync = function () {
         if (!rafPending) {

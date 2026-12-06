@@ -244,6 +244,7 @@ body.home-v5 {
 
 .verdict-num,
 .wb-net-val {
+  display: inline-block;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums lining-nums;
   font-size: 1.95rem;

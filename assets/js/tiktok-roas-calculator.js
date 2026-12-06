@@ -36,7 +36,7 @@
       
       var thRow = document.createElement('td');
       thRow.className = 'row-header';
-      thRow.textContent = Math.round(ret * 100) + '% Ret';
+      thRow.textContent = T('roas.js.retRow', '{0}% Ret').replace('{0}', Math.round(ret * 100));
       tr.appendChild(thRow);
 
       for (var c = 0; c < commTiers.length; c++) {
@@ -53,24 +53,24 @@
 
         if (cellPreAdProfit <= 0) {
           td.className = (td.className + ' cell-blowout').trim();
-          td.textContent = 'Loss';
-          td.title = 'Pre-ad margin is negative (-$' + Math.abs(cellPreAdProfit).toFixed(2) + '/unit). No ROAS can break even.';
+          td.textContent = T('roas.js.loss', 'Loss');
+          td.title = T('roas.js.tipLoss', 'Pre-ad margin is negative (-${0}/unit). No ROAS can break even.').replace('{0}', Math.abs(cellPreAdProfit).toFixed(2));
         } else if (cellBeRoas > 6.0) {
           td.className = (td.className + ' cell-unviable').trim();
           td.textContent = cellBeRoas.toFixed(2) + 'x';
-          td.title = 'High ad risk: Break-even ROAS ' + cellBeRoas.toFixed(2) + 'x';
+          td.title = T('roas.js.tipHigh', 'High ad risk: Break-even ROAS {0}x').replace('{0}', cellBeRoas.toFixed(2));
         } else if (cellBeRoas > 3.5) {
           td.className = (td.className + ' cell-danger').trim();
           td.textContent = cellBeRoas.toFixed(2) + 'x';
-          td.title = 'Fragile margin: Break-even ROAS ' + cellBeRoas.toFixed(2) + 'x';
+          td.title = T('roas.js.tipFragile', 'Fragile margin: Break-even ROAS {0}x').replace('{0}', cellBeRoas.toFixed(2));
         } else if (cellBeRoas > 2.2) {
           td.className = (td.className + ' cell-warn').trim();
           td.textContent = cellBeRoas.toFixed(2) + 'x';
-          td.title = 'Manageable: Break-even ROAS ' + cellBeRoas.toFixed(2) + 'x';
+          td.title = T('roas.js.tipManage', 'Manageable: Break-even ROAS {0}x').replace('{0}', cellBeRoas.toFixed(2));
         } else {
           td.className = (td.className + ' cell-safe').trim();
           td.textContent = cellBeRoas.toFixed(2) + 'x';
-          td.title = 'Healthy & scalable: Break-even ROAS ' + cellBeRoas.toFixed(2) + 'x';
+          td.title = T('roas.js.tipSafe', 'Healthy & scalable: Break-even ROAS {0}x').replace('{0}', cellBeRoas.toFixed(2));
         }
         tr.appendChild(td);
       }

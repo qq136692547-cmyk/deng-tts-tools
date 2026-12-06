@@ -26,7 +26,7 @@
   Cache-Control: public, max-age=2592000, must-revalidate
 
 # CSS / JS：1 小时 + 必须回源校验
-# site.css 没有版本号后缀（只有 home-v5.css 有 ?v=20260830-motion2），不宜长缓存。
+# CSS / JS：1 小时 + 必须回源校验（站内所有核心页面均已带 ?v=20261206 版本号后缀）
 /assets/css/*
   Cache-Control: public, max-age=3600, must-revalidate
 

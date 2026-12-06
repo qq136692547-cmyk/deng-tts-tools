@@ -9,18 +9,18 @@
  *   - never touched: cross-origin requests (cross-origin frames, analytics),
  */
 
-var VERSION = 'v2026-12-06-ttcalc4';
+var VERSION = 'v2026-12-07-ttcalc5';
 var RUNTIME = 'ttcalc-rt-' + VERSION;
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(RUNTIME).then(function (cache) {
     // Tolerant precache: one missing asset must not fail the install.
-    // translations.js is intentionally absent (195 KB, network-first anyway).
+    // translations.js is intentionally absent (~682 KB, network-first anyway).
     return Promise.allSettled([
-      '/assets/css/site.css',
-      '/assets/css/design-tokens.css',
-      '/assets/js/rates.js',
-      '/assets/js/fbt-rates.js'
+      '/assets/css/site.css?v=20261206',
+      '/assets/css/design-tokens.css?v=20261206',
+      '/assets/js/rates.js?v=20261206',
+      '/assets/js/fbt-rates.js?v=20261206'
     ].map(function (u) { return cache.add(u); }));
   }));
 });
@@ -56,7 +56,9 @@ self.addEventListener('fetch', function (e) {
         }
         return resp;
       }).catch(function () {
-        return caches.match(req).then(function (hit) { return hit || Response.error(); });
+        return caches.match(req).then(function (hit) {
+          return hit || caches.match(req, { ignoreSearch: true });
+        }).then(function (hit) { return hit || Response.error(); });
       })
     );
     return;
@@ -67,6 +69,8 @@ self.addEventListener('fetch', function (e) {
   if (isStatic) {
     e.respondWith(
       caches.match(req).then(function (hit) {
+        return hit || caches.match(req, { ignoreSearch: true });
+      }).then(function (hit) {
         var refresh = fetch(req).then(function (resp) {
           if (resp && resp.ok) {
             var copy = resp.clone();

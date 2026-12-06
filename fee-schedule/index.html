@@ -162,7 +162,13 @@
         <td class="num" data-i18n="fesched.h2date">2025-12-15</td>
         <td data-i18n="fesched.h2what">FBT storage tiers made more granular</td>
         <td data-i18n="fesched.h2before">Coarser tiers</td>
-        <td data-i18n="fesched.h2after">8 tiers (61-365 days)</td>
+        <td data-i18n="fesched.h2after">8 tiers total (2 free 1–60d + 6 paid 61–365+d)</td>
+      </tr>
+      <tr>
+        <td class="num" data-i18n="fesched.h2bdate">2026-06-01</td>
+        <td data-i18n="fesched.h2bwhat">FBT return handling billed per returned unit</td>
+        <td data-i18n="fesched.h2bbefore">Bundled return rules</td>
+        <td data-i18n="fesched.h2bafter">$0.70/unit ($1.00 w/ inspection)</td>
       </tr>
       <tr>
         <td class="num" data-i18n="fesched.h3date">2026-07-13</td>
@@ -175,6 +181,12 @@
         <td data-i18n="fesched.h4what">Site correction: the transaction fee was already gone</td>
         <td data-i18n="fesched.h4before">This site listed $0.30</td>
         <td data-i18n="fesched.h4after">Actually removed</td>
+      </tr>
+      <tr>
+        <td class="num" data-i18n="fesched.h5date">2026-11-01</td>
+        <td data-i18n="fesched.h5what">FBT adds 5 large/heavy tiers (16–150 lb)</td>
+        <td data-i18n="fesched.h5before">19 tiers up to 16 lb ($12.67)</td>
+        <td data-i18n="fesched.h5after">24 tiers up to 150 lb ($55.00)</td>
       </tr>
     </tbody>
   </table>
@@ -260,7 +272,7 @@
   <h3 data-i18n="fesched.faq2q">Is there still a transaction fee?</h3>
   <p data-i18n="fesched.faq2a">No. The US commission policy defines one fee (the referral fee). Third-party guides read payment processing as sitting inside that 6%.</p>
   <h3 data-i18n="fesched.faq3q">How is FBT storage billed?</h3>
-  <p data-i18n="fesched.faq3a">Per cubic foot per day, on sellable and defective units alike. First 60 days free, then 8 tiers by days held, minimum 0.001 cu ft per SKU per day.</p>
+  <p data-i18n="fesched.faq3a">Per cubic foot per day, on sellable and defective units alike. 8 tiers total: first 60 days free (2 bands), then 6 paid bands (61-365+ days, $0.03-$0.27/cu ft/day), minimum 0.001 cu ft per SKU per day.</p>
 
   <h2 data-i18n="fesched.sourcesH">Sources</h2>
   <p data-i18n="fesched.sourcesLead">Where each claim comes from.</p>
@@ -359,12 +371,16 @@
       set('fs-jewelry-date', R.referralEffectiveDate);
       set('fs-transaction-date', R.verifiedDate);
       var cap = R.refundAdminCap.toFixed(2);
-      set('fs-refund-rate', Math.round(R.refundAdminRate * 100) + '% of the referral fee, capped at $' + cap + ' per SKU');
+      set('fs-refund-rate', T('fesched.refundFmt', '{0}% of the referral fee, capped at ${1} per SKU')
+        .replace('{0}', Math.round(R.refundAdminRate * 100))
+        .replace('{1}', cap));
       set('fs-fbt-date', R.effectiveDate);
       var note = document.querySelector('.rate-version');
       if (note) {
-        note.textContent = T('fesched.updated', 'Last checked by hand') + ': ' + R.verifiedDate +
-          ' \u00b7 FBT card ' + R.effectiveDate + ' \u00b7 referral ' + R.referralEffectiveDate;
+        note.textContent = T('fesched.versionFmt', 'Last checked by hand: {0} · FBT card {1} · referral {2}')
+          .replace('{0}', R.verifiedDate)
+          .replace('{1}', R.effectiveDate)
+          .replace('{2}', R.referralEffectiveDate);
       }
     }
 
@@ -401,14 +417,18 @@
     if (T2 && tb2) {
       tb2.textContent = '';            // same
       var last = T2[T2.length - 1];
-      T2.forEach(function (t) {
+      T2.forEach(function (t, i) {
         var tr = el('tr');
-        tr.appendChild(el('td', null, t.label));
+        tr.appendChild(el('td', null, T('fesched.st.' + i, t.label)));
         tr.appendChild(el('td', 'num', t.rate === 0 ? T('fesched.free', 'free') : '$' + t.rate.toFixed(2)));
         tb2.appendChild(tr);
       });
       var r2 = document.getElementById('fs-storage-range');
-      if (r2 && T2.length) r2.textContent = T('fesched.free', 'free') + ' for 60 days, then $' + T2[2].rate.toFixed(2) + ' - $' + last.rate.toFixed(2);
+      if (r2 && T2.length) {
+        r2.textContent = T('fesched.storageRangeFmt', 'free for 60 days, then ${0} - ${1}')
+          .replace('{0}', T2[2].rate.toFixed(2))
+          .replace('{1}', last.rate.toFixed(2));
+      }
       var d = document.getElementById('fs-storage-date');
       if (d && window.FBT_STORAGE_EFFECTIVE) d.textContent = window.FBT_STORAGE_EFFECTIVE;
     }
