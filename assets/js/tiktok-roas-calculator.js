@@ -5,7 +5,12 @@
   function num(s) { var v = parseFloat(s); return isNaN(v) || v < 0 ? 0 : v; }
   // JS-built strings go through the shared dictionary when it is available.
   function T(key, fallback) { return window.ttcalcT ? window.ttcalcT(key, fallback) : fallback; }
-  function fmt(n) { var s = n.toFixed(2); return '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmt(n) {
+    if (!isFinite(n) || Math.abs(n) < 0.005) return '$0.00';
+    var sign = n < 0 ? '-' : '';
+    var s = Math.abs(n).toFixed(2);
+    return sign + '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
   // Single-line summary is the only live region; announcing the whole result
   // block made screen readers repeat every row on each keystroke.
   var announceTimer;
@@ -76,18 +81,27 @@
 function calc() {
     var sale = num(get('sale').value);
     var cogs = num(get('cogs').value);
-    var returnRate = num(get('returnRate').value) / 100;
+    var returnRate = Math.min(100, num(get('returnRate').value)) / 100;
     var returnHandlingFee = num(get('returnHandlingFee').value);
     var catSel = get('category');
     var referralRate = catSel ? parseFloat(catSel.value) : R.defaultReferralRate;
-    var creatorPct = num(get('creator').value) / 100;
+    var creatorPct = Math.min(80, num(get('creator').value)) / 100;
     var roas = num(get('roas').value);
     var monthlyUnits = num(get('monthlyUnits').value);
     var shipCharged = num(get('shipCharged').value);   // shipping the buyer pays us
 
     if (isNaN(sale) || sale <= 0) {
-      // Do not fall through to the maths on a missing price -- that is what produced
-      // NaN before. Say why the panel is empty instead of leaving the reader guessing.
+      // Do not fall through to the maths on a missing price -- clear stale figures cleanly.
+      ['r_ship_charged','r_platform_fees','r_return_impact','r_sample_cost','r_pre_ad_profit','r_be_roas','r_ad_cost','r_corrected_roas','r_net_profit','r_monthly_ad','r_monthly_profit'].forEach(function (id) {
+        var el = get(id);
+        if (el) el.textContent = '\u2014';
+      });
+      var sc0 = get('row_ship_charged');
+      if (sc0 && sc0.style) sc0.style.display = 'none';
+      var rs0 = get('row_sample_cost');
+      if (rs0 && rs0.style) rs0.style.display = 'none';
+      var tb0 = get('stressTableBody');
+      if (tb0) tb0.innerHTML = '';
       var st0 = get('r_status');
       if (st0) {
         st0.textContent = T('calc.roas.status.noPrice', 'Enter a sale price to calculate.');
@@ -146,7 +160,7 @@ function calc() {
     var adCost = roas > 0 ? revenue / roas : 0;
 
     // Corrected ROAS: revenue after returns divided by ad spend
-    var correctedRevenue = revenue * (1 - returnRate);
+    var correctedRevenue = Math.max(0, revenue * (1 - returnRate));
     var correctedRoas = adCost > 0 ? correctedRevenue / adCost : 0;
     var netProfit = preAdProfit - adCost;
     var netMargin = revenue > 0 ? (netProfit / revenue) * 100 : 0;
@@ -195,7 +209,7 @@ function calc() {
           .replace('{1}', fmOrders)
           .replace('{2}', kaloOrders);
       } else {
-        beEl.innerHTML = T('calc.js.beNegative', '⚠️ Net profit is currently negative. Track winning creative hooks on FastMoss before scaling GMV Max ad budget.');
+        beEl.innerHTML = T('calc.js.beNegative', 'Warning: Net profit is currently negative. Track winning creative hooks on FastMoss before scaling GMV Max ad budget.');
       }
     }
 

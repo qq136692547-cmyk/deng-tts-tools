@@ -17,8 +17,8 @@
 <meta name="twitter:title" content="TikTok Shop Return Rates: What Returns Actually Cost You in 2026" />
 <meta name="twitter:description" content="Real return rate data by category and the hidden costs every TikTok Shop seller needs to know. Apparel: 20-40%. Beauty: 5-10%. Plus a calculator to model your true margin." />
 <meta name="twitter:image" content="https://ttcalc.shop/assets/images/og-default.jpg" />
-<link rel="stylesheet" href="/assets/css/design-tokens.css" />
-<link rel="stylesheet" href="/assets/css/site.css" />
+<link rel="stylesheet" href="/assets/css/design-tokens.css?v=20261206" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261206" />
 
 
 <script type="application/ld+json">
@@ -69,9 +69,10 @@
   }
   </script>
   <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#08090a" />
+<meta name="theme-color" content="#F8F9FA" />
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
   <div class="container header-inner">
     <a href="/" class="logo"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
@@ -100,7 +101,8 @@
 <h2 data-i18n="rr.h2.byCategory">Return Rates by Category (2026 Data)</h2>
     <p data-i18n-html="rr.p.sources">Based on industry data from multiple sources including TikTok Shop analytics tools and seller reports (<a href="https://www.dashboardly.io/statistics/tiktok-shop-return-rate-statistics" target="_blank" rel="noopener">Dashboardly, 2026</a>; <a href="https://margn.shop/blog/tiktok-shop-profit-margin-benchmarks" target="_blank" rel="noopener">Margn, 2026</a>):</p>
 
-    <table class="comparison-table">
+    <div class="table-scroll">
+<table class="comparison-table">
       <thead><tr><th data-i18n="rr.th.category">Category</th><th data-i18n="rr.th.rate">Return Rate</th><th data-i18n="rr.th.why">Why</th><th data-i18n="rr.th.impact">Profit Impact</th></tr></thead>
       <tbody>
         <tr><td data-i18n="rr.td.apparel">Apparel &amp; Fashion</td><td><strong>20-40%</strong></td><td data-i18n="rr.td.apparelWhy">Sizing issues, impulse buys, try-on culture</td><td><strong data-i18n="rr.td.highRisk">High risk</strong></td></tr>
@@ -111,13 +113,15 @@
         <tr><td data-i18n="rr.td.jewelry">Jewelry &amp; Accessories</td><td><strong>15-25%</strong></td><td data-i18n="rr.td.jewelryWhy">Quality vs. expectations, cheap materials</td><td data-i18n="rr.td.moderateHigh">Moderate-high risk</td></tr>
       </tbody>
     </table>
+</div>
 
   <h2 data-i18n="rr.h2.realCost">The Real Cost of One Return</h2>
   <p data-i18n-html="rr.p.oneReturn">When a buyer returns a $50 product, here's what you actually lose (<a href="https://hyperfocus.tech/resources/tiktok-shop-returns-disputes" target="_blank" rel="noopener">source: hyperfocus.tech, 2026</a>):</p>
   <p>One return rarely stays one line item: <a href="/tools/tiktok-profit-calculator/">see what one extra handling charge does to per-unit margin</a> at your own return rate instead of an industry average.</p>
   <p data-i18n="rr.p.rateCard">The figures below use the June 1, 2026 FBT rate card, which charges return handling per returned item rather than a flat $3 per order.</p>
 
-    <table class="comparison-table">
+    <div class="table-scroll">
+<table class="comparison-table">
       <thead><tr><th data-i18n="rr.th.item">Cost Item</th><th data-i18n="rr.th.amount">Amount</th></tr></thead>
       <tbody>
         <tr><td data-i18n="rr.td.lostRevenue">Lost sale revenue</td><td>-$50.00</td></tr>
@@ -130,6 +134,7 @@
         <tr><td><strong data-i18n="rr.td.trueCost">True cost of one return</strong></td><td><strong>-$33.30</strong></td></tr>
       </tbody>
     </table>
+</div>
 
     <p data-i18n-html="rr.p.that">That's 66.6% of the original sale price gone. And this assumes the item can be handled at the non-inspection rate. Inspection, repack, disposal, and return-to-merchant paths may instead apply fees of $1.00, $0.50, $0.40, or $0.35 — so check the applicable path in <a href="/rate-updates/">our rate update log</a>.</p>
 
@@ -146,7 +151,8 @@
     <p data-i18n-html="rr.p.compounding">At a 30% return rate, refund admin fees alone can shave 1-2% off your net profit (<a href="https://margn.shop/blog/tiktok-shop-profit-margin-benchmarks" target="_blank" rel="noopener">source: Margn, 2026</a>). But the real damage is the compounding effect:</p>
 
     <p data-i18n-html="rr.p.example"><strong>Example: $30 product, 20% return rate, 10% net margin</strong><br>Each return costs $3.42 in fees ($0.36 refund admin + $0.70 FBT handling + $2.36 return shipping at 20% rate).</p>
-    <table class="comparison-table">
+    <div class="table-scroll">
+<table class="comparison-table">
       <thead><tr><th data-i18n="rr.th.scenario">Scenario</th><th data-i18n="rr.th.per100">Per 100 units sold</th><th data-i18n="rr.th.netProfit">Net profit</th></tr></thead>
       <tbody>
         <tr><td data-i18n="rr.td.noReturns">No returns</td><td data-i18n="rr.td.noReturnsCalc">100 units × $3.00 profit</td><td><strong>$300.00</strong></td></tr>
@@ -154,6 +160,7 @@
         <tr><td data-i18n="rr.td.profitLost">Profit lost to returns</td><td></td><td><strong>43%</strong></td></tr>
       </tbody>
     </table>
+</div>
 
     <p data-i18n-html="rr.p.calc">Returns can cut your profit by more than half. Use our <a href="/tools/tiktok-profit-calculator/" data-i18n="footer.profit">Profit Calculator</a> to model your actual margin with your return rate factored in.</p>
 
@@ -205,7 +212,7 @@
       <div class="footer-brand">
         <a class="logo" href="/"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
         <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
-        <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+        <p class="footer-privacy-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="footer.privacyBadge">100% Zero Ads &middot; 100% In-Browser Calculation &mdash; your pricing &amp; margin data never touches any server.</span></p>
       </div>
       <div class="footer-col">
         <h4 data-i18n="footer.tools">Tools</h4>
@@ -254,8 +261,8 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/consent.js"></script>
-<script defer src="/assets/js/translations.js"></script>
-<script defer src="/assets/js/i18n.js"></script>
+<script defer src="/assets/js/consent.js?v=20261206"></script>
+<script defer src="/assets/js/translations.js?v=20261206"></script>
+<script defer src="/assets/js/i18n.js?v=20261206"></script>
 </body>
 </html>

@@ -351,7 +351,7 @@
     "crossBorderAdditionalFee": 0.01,
     "creatorCommission": {
         "min": 0.01,
-        "max": 0.3,
+        "max": 0.8,
         "default": 0.1,
         "note": "Seller-set commission rate paid to TikTok creators/affiliates. ON TOP of the base commission."
     },

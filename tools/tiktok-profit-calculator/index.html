@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>TikTok Shop Profit &amp; Margin Calculator 2026 | TTCalc</title>
 <script>window.__ttcalcGA='G-GZBDCFNMTN';</script>
-<meta name="description" content="Free TikTok Shop profit &amp; margin calculator (2026). Compute net profit, ROI &amp; return costs after 6% referral, FBT, creator commissions, COGS &amp; ad spend." />
+<meta name="description" content="Free TikTok Shop profit &amp; margin calculator (2026). Compute net profit, ROI &amp; return impact after 6% referral, FBT, creator fees, COGS &amp; ads." />
 <link rel="canonical" href="https://ttcalc.shop/tools/tiktok-profit-calculator/" />
 <meta property="og:title" content="TikTok Shop Profit &amp; Margin Calculator 2026" />
 <meta property="og:description" content="Free TikTok Shop profit and margin calculator: net profit, ROI, and return costs after 6% referral, FBT, creator fees, COGS &amp; ads." />
@@ -14,11 +14,11 @@
 <meta property="og:site_name" content="TTCalc" />
 <meta property="og:image" content="https://ttcalc.shop/assets/images/og-default.jpg" />
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
-<link rel="preload" href="/assets/css/design-tokens.css" as="style" />
-<link rel="stylesheet" href="/assets/css/design-tokens.css" />
-<link rel="preload" href="/assets/css/site.css" as="style" />
+<link rel="preload" href="/assets/css/design-tokens.css?v=20261206" as="style" />
+<link rel="stylesheet" href="/assets/css/design-tokens.css?v=20261206" />
+<link rel="preload" href="/assets/css/site.css?v=20261206" as="style" />
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed-mode');</script>
-<link rel="stylesheet" href="/assets/css/site.css" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261206" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -128,9 +128,10 @@
 <meta name="twitter:description" content="Free TikTok Shop profit &amp; margin calculator: net profit, ROI, and return costs after referral, FBT, creator commissions &amp; ads.">
 <meta name="twitter:image" content="https://ttcalc.shop/assets/images/og-default.jpg">
   <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#08090a" />
+<meta name="theme-color" content="#F8F9FA" />
 </head>
 <body class="tool-calc">
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
 <header class="site-header">
   <div class="container header-inner">
@@ -156,11 +157,12 @@
       <h1 data-i18n="tools.profit.h1">TikTok Shop Profit Calculator</h1>
       <p class="subtitle" data-i18n="tools.profit.lede">Real net profit per unit. After every TikTok fee, your COGS, and your shipping cost.</p>
     </div>
-      <div style="background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.25); border-radius:8px; padding:10px 14px; margin-top:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-        <span style="font-size:0.86rem; color:var(--c-text,#f8fafc);">
-          🔥 <strong>Evaluating 20+ SKUs from suppliers?</strong> Use our Multi-SKU Batch Mode to calculate your whole catalog via CSV.
+      <div style="background:var(--accent-tint); border:1px solid var(--accent-border); border-radius:var(--r-panel); padding:10px 14px; margin-top:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <span style="display:inline-flex; align-items:center; gap:6px; font-size:0.86rem; color:var(--ink-display);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;color:var(--accent);"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span><strong>Evaluating 20+ SKUs from suppliers?</strong> Use our Multi-SKU Batch Mode to calculate your whole catalog via CSV.</span>
         </span>
-        <a href="/tools/tiktok-batch-calculator/" style="font-size:0.84rem; font-weight:700; color:var(--c-accent,#38bdf8); text-decoration:none; padding:4px 10px; background:rgba(56,189,248,0.12); border-radius:6px; border:1px solid rgba(56,189,248,0.3);">
+        <a href="/tools/tiktok-batch-calculator/" style="font-size:0.84rem; font-weight:700; color:var(--accent); text-decoration:none; padding:4px 10px; background:var(--bg-panel); border-radius:var(--r-ctl); border:1px solid var(--accent-border);">
           Open Batch Mode &rarr;
         </a>
       </div>
@@ -193,17 +195,17 @@
 
           <div class="calc-field">
             <label for="sale" data-i18n="calc.salePrice">Sale price (USD)</label>
-            <input type="number" id="sale" value="29.99" step="0.01" />
+            <input type="number" id="sale" value="29.99" step="0.01" min="0" />
           </div>
 
           <div class="calc-field">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
               <label for="cogs" data-i18n="calc.label.cogs" style="margin-bottom:0;">Product cost (COGS)</label>
-              <a href="/tools/tiktok-landed-cost-calculator/?ref=profit" style="font-size:0.75rem; color:var(--c-accent,#38bdf8); text-decoration:underline; font-weight:600;" data-i18n="calc.cogs.calcLanded">🛃 Estimate DDP Landed Cost &rarr;</a>
+              <a href="/tools/tiktok-landed-cost-calculator/?ref=profit" style="display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; color:var(--accent); text-decoration:underline; font-weight:600;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="calc.cogs.calcLanded">Estimate DDP Landed Cost &rarr;</span></a>
             </div>
-            <input type="number" id="cogs" value="6.50" step="0.01" />
-            <div id="cogsImportNotice" style="display:none; margin-top:6px; font-size:0.78rem; color:#38bdf8; background:rgba(56,189,248,0.1); padding:5px 8px; border-radius:4px; border:1px solid rgba(56,189,248,0.25);">
-              <span data-i18n="calc.cogs.imported">✓ Pre-filled with DDP unit landed cost from Landed Cost Calculator.</span>
+            <input type="number" id="cogs" value="6.50" step="0.01" min="0" />
+            <div id="cogsImportNotice" style="display:none; margin-top:6px; font-size:0.78rem; color:var(--accent); background:var(--accent-tint); padding:5px 8px; border-radius:var(--r-ctl); border:1px solid var(--accent-border);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="calc.cogs.imported">Pre-filled with DDP unit landed cost from Landed Cost Calculator.</span>
             </div>
           </div>
 
@@ -277,7 +279,7 @@
 
           <div class="calc-field">
             <label for="ship" data-i18n="calc.label.yourShipping">Your shipping cost (per unit)</label>
-            <input type="number" id="ship" value="3.00" step="0.01" />
+            <input type="number" id="ship" value="3.00" step="0.01" min="0" />
           </div>
 
           <div class="calc-field">
@@ -288,7 +290,7 @@
 
           <div class="calc-field">
             <label for="creator" data-i18n="calc.creator">Creator commission (%)</label>
-            <input type="number" id="creator" value="0" step="1" min="0" max="30" />
+            <input type="number" id="creator" value="0" step="1" min="0" max="80" />
           </div>
 
           <div class="calc-field">
@@ -319,8 +321,8 @@
           <div class="calc-results-head">
             <span class="calc-results-title" data-i18n="calc.profit.resultsTitle">Profit breakdown</span>
             <button class="copy-results-btn" type="button" data-i18n="calc.shell.copyResults">Copy results</button>
-            <button type="button" class="copy-results-btn" id="btnPrintReport" data-i18n="calc.shell.printReport">🖨️ PDF Report</button>
-            <button type="button" class="copy-results-btn btn-lead-sheets" id="btnOpenSheetsModal" data-i18n="calc.shell.getSheets">📥 Free 10-SKU CSV</button>
+            <button type="button" class="copy-results-btn" id="btnPrintReport"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span data-i18n="calc.shell.printReport">PDF Report</span></button>
+            <button type="button" class="copy-results-btn btn-lead-sheets" id="btnOpenSheetsModal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-i18n="calc.shell.getSheets">Free 10-SKU CSV</span></button>
           </div>
 
           <!-- TTCalc 2.0 Sticky Verdict Hero Card -->
@@ -360,7 +362,7 @@
           <div class="calc-result-row"><span class="lbl" data-i18n="calc.row.monthlyReturns">Monthly returns</span><span class="val" id="r_monthly_returns">5 units</span></div>
                             <div class="calc-affiliate-box">
             <div class="calc-affiliate-badge">
-              <span class="calc-affiliate-icon">★</span>
+              <span class="calc-affiliate-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
               <span data-i18n="tools.profit.affBadge">Sourcing & Demand Check</span>
             </div>
             <p class="calc-affiliate-text" data-i18n="tools.profit.affText">
@@ -371,10 +373,10 @@
               <p class="be-text" id="beMathText">At <strong>$9.81/unit</strong> profit, FastMoss ($44.10/mo with 10% off code) pays for itself in just <strong>5 sales/month</strong> (Kalodata: <strong>6 sales</strong>).</p>
             </div>
             <a class="calc-affiliate-btn" href="https://www.fastmoss.com/dashboard?refCode=PC0491" target="_blank" rel="sponsored noopener">
-              <span data-i18n="tools.profit.affBtn">★ Validate Product Demand on FastMoss (Code: PC0491)</span>
+              <span data-i18n="tools.profit.affBtn">Validate Product Demand on FastMoss (Code: PC0491)</span>
               <span class="calc-affiliate-arrow">&#8594;</span>
             </a>
-            <span class="calc-affiliate-disc" data-i18n="calc.aff.disclosure">★ Partner disclosure: Free trial with code PC0491. We may earn a commission if you subscribe.</span>
+            <span class="calc-affiliate-disc" data-i18n="calc.aff.disclosure">Partner disclosure: Free trial with code PC0491. We may earn a commission if you subscribe.</span>
           </div>
 
           <p class="source-note rate-version" data-i18n-html="tools.profit.sourceLine">Referral fee effective 2024-04-01 &middot; FBT rate card effective 2026-11-01 &middot; last checked by hand 2026-11-21 &middot; Sources: <a href="https://seller.tiktokglobalshop.com/university/essay?knowledge_id=140687984494338&amp;role=1&amp;shop_region=US" target="_blank" rel="noopener">US commission policy</a>, <a href="https://seller-us.tiktok.com/university/essay?knowledge_id=3507056320268087" target="_blank" rel="noopener">FBT rate card</a></p>
@@ -386,8 +388,8 @@
     <!-- TTCalc 2.0 Analytical Deck: Full-width stress & payout simulators -->
     <section class="analytical-deck" id="analyticalDeck" aria-label="Deep Analysis & Stress Sandboxes">
       <div class="payout-spread-sim" id="payoutSpreadSim">
-          <div class="payout-sim-header" id="payoutSimToggle" role="button" tabindex="0">
-            <span class="sim-icon">💳</span>
+          <div class="payout-sim-header" id="payoutSimToggle" role="button" tabindex="0" aria-expanded="false">
+            <span class="sim-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
             <span class="sim-title" data-i18n="payout.sim.title">Monthly FX &amp; Payout Spread Simulator</span>
             <span class="sim-toggle-pill" id="simTogglePill" data-i18n="payout.sim.toggle">Show ▾</span>
           </div>
@@ -421,7 +423,7 @@
               <a href="/blog/tiktok-shop-payout-methods-payoneer-vs-wise-2026/" class="sim-link" data-i18n="payout.sim.link">
                 Read full 2026 payout &amp; exchange rate spread analysis &#8594;
               </a>
-              <p class="payout-ftc-note" style="margin:8px 0 0; font-size:0.76rem; color:var(--c-text-muted,#94a3b8);" data-i18n-html="payout.disclosure">Disclosure: Partner links above may earn TTCalc a referral commission at no extra cost to you. See our <a href="/affiliate-disclosure/">Affiliate Disclosure</a>.</p>
+              <p class="payout-ftc-note" style="margin:8px 0 0; font-size:0.76rem; color:var(--ink-muted);" data-i18n-html="payout.disclosure">Disclosure: Partner links above may earn TTCalc a referral commission at no extra cost to you. See our <a href="/affiliate-disclosure/">Affiliate Disclosure</a>.</p>
             </div>
           </div>
         </div>
@@ -430,7 +432,7 @@
         <div class="bfcm-discount-sim" id="bfcmDiscountSim">
           <div class="bfcm-sim-header">
             <div class="bfcm-title-wrap">
-              <span class="bfcm-icon">🏷️</span>
+              <span class="bfcm-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
               <strong data-i18n="bfcm.sim.title">BFCM 2026 Promo Discount &amp; Breakeven Simulator</strong>
             </div>
             <span class="bfcm-badge" data-i18n="bfcm.sim.badge">BFCM Anti-Loss</span>
@@ -466,7 +468,7 @@
             </div>
           </div>
           <div class="bfcm-verdict" id="bfcmVerdict">
-            <span class="verdict-icon">💡</span>
+            <span class="verdict-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
             <span class="verdict-text" id="bfcmVerdictText">A +40.0% order volume increase is required to maintain your baseline dollar profit at 10% off.</span>
           </div>
         </div>
@@ -551,6 +553,7 @@
       </div>
       <p class="section-lede" data-i18n="tools.profit.workedIntro">These are the calculator&rsquo;s default inputs. Change one and the whole result moves &mdash; which is the point of a calculator rather than a rule of thumb.</p>
 
+      <div class="table-scroll">
       <table class="data-table">
         <thead>
           <tr><th data-i18n="tbl.line">Line</th><th class="num" data-i18n="tbl.perUnit">Per unit</th></tr>
@@ -573,6 +576,7 @@
           <tr class="total"><td data-i18n="tbl.profit.monthly">Monthly profit at 100 units</td><td class="num">$980.61</td></tr>
         </tbody>
       </table>
+      </div>
 
       <div class="tool-prose">
         <p data-i18n-html="tools.profit.workedTwo">Two things stand out. First, the platform&rsquo;s own commission is the small line: $1.80 of referral fee against <strong>$4.52 of FBT fulfillment</strong>. On TikTok Shop, logistics usually costs more than the commission does &mdash; the opposite of how most sellers picture it.</p>
@@ -587,6 +591,7 @@
       </div>
       <p class="section-lede" data-i18n="tools.profit.whatEachIntro">Every line the calculator deducts, what it is in 2026, and who charges it.</p>
 
+      <div class="table-scroll">
       <table class="data-table">
         <thead>
           <tr><th data-i18n="tbl.profit.feeCol">Fee</th><th data-i18n="tbl.profit.rateCol">2026 rate</th><th data-i18n="tbl.profit.chargedBy">Charged by</th></tr>
@@ -602,6 +607,7 @@
           <tr><td data-i18n="tbl.profit.crossBorderRow">Cross-border fee</td><td data-i18n-html="tbl.profit.crossBorderRate">~1% on international orders &mdash; <em>we have not verified this rate against an official TikTok page; treat as unverified</em></td><td>TikTok</td></tr>
         </tbody>
       </table>
+      </div>
 
       <div class="tool-prose">
         <p data-i18n-html="tools.profit.txFeeNote">If you have seen a <strong>$0.30 per-order transaction fee</strong> quoted for TikTok Shop, that figure is out of date. TikTok US retired that structure when the flat 6% referral rate took effect on April 1, 2024 &mdash; TikTok's published policy lists no separate transaction fee. (The April 3, 2023 date many other guides cite is the start of a 2023 promotion that temporarily cut the old 2% rate to 0%.) We removed the retired line from every calculator and article on this site; the full note is on the <a href="/rate-updates/">rate updates page</a>.</p>
@@ -616,6 +622,7 @@
       </div>
       <p class="section-lede" data-i18n="tools.profit.healthyIntro">Effective margin is the number to judge, not net margin &mdash; net margin flatters any SKU that gets returned.</p>
 
+      <div class="table-scroll">
       <table class="data-table">
         <thead>
           <tr><th data-i18n="tbl.profit.marginCol">Effective margin</th><th data-i18n="tbl.profit.meaningCol">What it means in practice</th></tr>
@@ -627,6 +634,7 @@
           <tr><td data-i18n="tbl.profit.above40">Above 40%</td><td data-i18n="tbl.profit.roomToPay">Room to pay creators and run ads at the same time. Usually means strong COGS, a light product, or a genuinely differentiated offer.</td></tr>
         </tbody>
       </table>
+      </div>
 
       <div class="tool-prose">
         <p data-i18n="tools.profit.bandsNote">These bands are our reading rule, not a survey. The right target for a specific product depends on its return rate and how much of its volume arrives through creators rather than organic content.</p>
@@ -756,7 +764,7 @@
       <div class="footer-brand">
         <a class="logo" href="/"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
         <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
-        <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+        <p class="footer-privacy-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="footer.privacyBadge">100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</span></p>
       </div>
       <div class="footer-col">
         <h4 data-i18n="footer.tools">Tools</h4>
@@ -805,14 +813,14 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/fbt-rates.js?v=20261121d"></script>
-<script defer src="/assets/js/rates.js?v=20261121e"></script>
-<script defer src="/assets/js/tiktok-profit-calculator.js?v=20261121"></script>
-<script defer src="/assets/js/consent.js?v=20261125"></script>
-<script defer src="/assets/js/translations.js?v=20261203"></script>
-<script defer src="/assets/js/i18n.js?v=20261121e"></script>
-<script defer src="/assets/js/ux.js?v=20261201b"></script>
-<script defer src="/assets/js/workspace.js"></script>
+<script defer src="/assets/js/fbt-rates.js?v=20261206"></script>
+<script defer src="/assets/js/rates.js?v=20261206"></script>
+<script defer src="/assets/js/tiktok-profit-calculator.js?v=20261206"></script>
+<script defer src="/assets/js/consent.js?v=20261206"></script>
+<script defer src="/assets/js/translations.js?v=20261206"></script>
+<script defer src="/assets/js/i18n.js?v=20261206"></script>
+<script defer src="/assets/js/ux.js?v=20261206"></script>
+<script defer src="/assets/js/workspace.js?v=20261206"></script>
 
 <div class="lead-modal" id="sheetsLeadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="display:none;">
   <div class="lead-modal-backdrop" id="modalBackdrop"></div>
@@ -829,20 +837,18 @@
       <button type="submit" class="btn btn-primary btn-modal-submit" id="btnSubmitLead" data-i18n="lead.modal.submit">
         Unlock Free 10-SKU Starter CSV &rarr;
       </button>
-      <p id="leadErrorBox" class="modal-error" role="alert" style="display:none; color:#f87171; font-size:0.86rem; margin:8px 0 0 0;"></p>
+      <p id="leadErrorBox" class="modal-error" role="alert" style="display:none; color:var(--loss); font-size:0.86rem; margin:8px 0 0 0;"></p>
       <p class="modal-privacy" data-i18n="lead.modal.privacy">100% Zero spam. Instant offline-ready CSV download (Excel &amp; Google Sheets compatible).</p>
-      <div style="margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08); text-align:center;">
-        <a href="/go/workbook" target="_blank" rel="nofollow noopener" class="btn" style="display:inline-block; font-size:0.85rem; padding:8px 14px; background:rgba(234,179,8,0.12); color:#fbbf24; border:1px solid rgba(234,179,8,0.3); border-radius:6px; text-decoration:none; font-weight:600;" data-i18n="lead.modal.buyGumroad">⭐ Need Commercial License &amp; Offline Excel OS? Get on Gumroad ($19) &rarr;</a>
+      <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-hairline); text-align:center;">
+        <a href="/go/workbook" target="_blank" rel="nofollow noopener" class="btn" style="display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:0.85rem; padding:8px 14px; background:var(--warn-tint); color:var(--warn); border:1px solid var(--warn-border); border-radius:var(--r-ctl); text-decoration:none; font-weight:600;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="lead.modal.buyGumroad">Need Commercial License &amp; Offline Excel OS? Get on Gumroad ($19) &rarr;</span></a>
       </div>
     </form>
         <div id="leadSuccessBox" class="modal-success" style="display:none; text-align:center;">
-      <p class="success-title" data-i18n="lead.modal.successTitle" style="font-size:1.2rem; font-weight:700; color:#10b981; margin-bottom:8px;">🎉 Starter CSV Unlocked!</p>
-      <p class="modal-desc" data-i18n="lead.modal.successDesc" style="font-size:0.88rem; color:var(--c-text-muted,#94a3b8); margin-bottom:14px;">Your free 10-SKU starter template with the official 2026.11 24-tier FBT rate table is ready:</p>
+      <p class="success-title" style="display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:1.2rem; font-weight:700; color:var(--profit); margin-bottom:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-i18n="lead.modal.successTitle">Starter CSV Unlocked!</span></p>
+      <p class="modal-desc" data-i18n="lead.modal.successDesc" style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:14px;">Your free 10-SKU starter template with the official 2026.11 24-tier FBT rate table is ready:</p>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button type="button" class="btn btn-primary" id="btnDownloadMasterWorkbook" data-i18n="lead.modal.downloadCsv" style="width:100%; padding:12px 16px; font-weight:700; font-size:0.92rem; background:var(--c-accent,#38bdf8); color:#0f172a; border-radius:6px; border:none; cursor:pointer;">
-          📥 Download 10-SKU Starter CSV (.CSV)
-        </button>
-        <a href="/go/workbook" target="_blank" rel="nofollow noopener" class="btn" style="display:block; width:100%; padding:11px 16px; text-align:center; background:rgba(234,179,8,0.15); color:#fbbf24; border:1px solid rgba(234,179,8,0.35); font-weight:600; text-decoration:none; border-radius:6px; box-sizing:border-box;" data-i18n="lead.modal.buyLifetime">⭐ Unlock Full Master OS &amp; Commercial License on Gumroad ($19) &rarr;</a>
+        <button type="button" class="btn btn-primary" id="btnDownloadMasterWorkbook" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:12px 16px; font-weight:700; font-size:0.92rem; background:var(--accent); color:#FFFFFF; border-radius:var(--r-ctl); border:none; cursor:pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-i18n="lead.modal.downloadCsv">Download 10-SKU Starter CSV (.CSV)</span></button>
+        <a href="/go/workbook" target="_blank" rel="nofollow noopener" class="btn" style="display:inline-flex; align-items:center; justify-content:center; gap:6px; width:100%; padding:11px 16px; text-align:center; background:var(--warn-tint); color:var(--warn); border:1px solid var(--warn-border); font-weight:600; text-decoration:none; border-radius:var(--r-ctl); box-sizing:border-box;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="lead.modal.buyLifetime">Unlock Full Master OS &amp; Commercial License on Gumroad ($19) &rarr;</span></a>
       </div>
     </div>
   </div>

@@ -5,7 +5,12 @@
   function num(s) { var v = parseFloat(s); return isNaN(v) || v < 0 ? 0 : v; }
   // JS-built strings go through the shared dictionary when it is available.
   function T(key, fallback) { return window.ttcalcT ? window.ttcalcT(key, fallback) : fallback; }
-  function fmt(n) { var s = n.toFixed(2); return '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmt(n) {
+    if (!isFinite(n) || Math.abs(n) < 0.005) return '$0.00';
+    var sign = n < 0 ? '-' : '';
+    var s = Math.abs(n).toFixed(2);
+    return sign + '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
   // Single-line summary is the only live region; announcing the whole result
   // block made screen readers repeat every row on each keystroke.
   var announceTimer;
@@ -19,9 +24,9 @@
 
   function calculate() {
     var price  = num($id('salePrice').value);
-    var creatorRate = num($id('creatorRate').value) / 100;
+    var creatorRate = Math.min(80, num($id('creatorRate').value)) / 100;
     var ship   = num($id('shippingCharged').value);
-    var returnRate = num($id('returnRate').value) / 100;
+    var returnRate = Math.min(100, num($id('returnRate').value)) / 100;
     var returnHandlingFee = num($id('returnHandlingFee').value);
     var catSel = $id('category');
     var referralRate = catSel ? parseFloat(catSel.value) : R.defaultReferralRate;
@@ -98,7 +103,7 @@
           .replace('{1}', fmOrders)
           .replace('{2}', kaloOrders);
       } else {
-        beEl.innerHTML = T('calc.js.beNegative', '⚠️ Net margin is currently zero or negative. Run product research on FastMoss to source items with >35% margin before buying stock.');
+        beEl.innerHTML = T('calc.js.beNegative', 'Warning: Net margin is currently zero or negative. Run product research on FastMoss to source items with >35% margin before buying stock.');
       }
     }
 

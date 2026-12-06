@@ -1,51 +1,54 @@
 /* ==========================================================================
-   TTCalc Cyber-Fintech Design System Tokens (DESIGN.md v2.0)
-   Standards: Linear.app (Dark Depth) · Stripe (Financial Clarity) · Mercury (Trust)
+   TTCalc Precision Daylight Ledger — Design System Tokens
+   Direction 1: Cobalt Blue (#0052CC) · Paper Canvas (#F8F9FA) · Hairline Grid
    ========================================================================== */
 
 :root {
-  /* 1. Surface Elevation Ladder (Luminance Hierarchy) */
-  --bg-canvas: #08090a;
-  --bg-panel: #0f1115;
-  --bg-surface: #161920;
-  --bg-elevated: #1c2029;
-  --bg-hover: #222733;
+  /* 1. Surfaces */
+  --bg-canvas: #F8F9FA;
+  --bg-panel: #FFFFFF;
+  --bg-well: #F1F3F5;
+  --bg-surface: #F1F3F5;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #E9ECEF;
 
-  /* 2. Specular Borders */
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-specular: rgba(255, 255, 255, 0.14);
-  --border-subtle: rgba(255, 255, 255, 0.05);
-  --border-focus: #38bdf8;
+  /* 2. Hairlines & Borders */
+  --border-hairline: #E2E6EC;
+  --border-strong: #CBD2DC;
+  --border-specular: #CBD2DC;
+  --border-subtle: #EDF0F4;
+  --border-focus: #0052CC;
 
-  /* 3. Off-White Text Hierarchy (Anti-Halation Ink) */
-  --text-display: #f7f8f8;
-  --text-primary: #d0d6e0;
-  --text-muted: #8a8f98;
-  --text-dim: #565b66;
-  --text-inverse: #08090a;
+  /* 3. Ink Hierarchy */
+  --ink-display: #0D1117;
+  --ink-body: #334155;
+  --ink-muted: #525E70;
 
-  /* 4. Desaturated Semantic State Tokens (The Desaturation Rule) */
-  --tint-success-bg: rgba(16, 185, 129, 0.12);
-  --tint-success-text: #34d399;
-  --tint-success-border: rgba(16, 185, 129, 0.28);
+  /* 4. Primary Accent — Cobalt Blue */
+  --accent: #0052CC;
+  --accent-hover: #0043A8;
+  --accent-tint: #EBF3FF;
+  --accent-border: #B8D4FF;
 
-  --tint-warning-bg: rgba(245, 158, 11, 0.12);
-  --tint-warning-text: #fbbf24;
-  --tint-warning-border: rgba(245, 158, 11, 0.28);
+  /* 5. Semantic States */
+  --profit: #0F766E;
+  --profit-tint: #CCFBF1;
+  --profit-border: #99F6E4;
+  --warn: #B45309;
+  --warn-tint: #FEF3C7;
+  --warn-border: #FDE68A;
+  --loss: #BE123C;
+  --loss-tint: #FFE4E6;
+  --loss-border: #FECDD3;
 
-  --tint-danger-bg: rgba(239, 68, 68, 0.12);
-  --tint-danger-text: #f87171;
-  --tint-danger-border: rgba(239, 68, 68, 0.28);
+  /* 6. Typography Stacks */
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-data: var(--font-mono);
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
 
-  --tint-accent-bg: rgba(56, 189, 248, 0.12);
-  --tint-accent-text: #38bdf8;
-  --tint-accent-border: rgba(56, 189, 248, 0.28);
-
-  /* 5. Typography Stacks */
-  --font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --font-mono: 'Geist Mono', 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
-
-  /* 6. Spacing Scale (8pt System) */
+  /* 7. Spacing Scale (8pt System) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -54,69 +57,132 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
 
-  /* 7. Radii */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
+  /* 8. Radii */
+  --r-tag: 2px;
+  --r-ctl: 4px;
+  --r-panel: 8px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 8px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
   --radius-full: 9999px;
 
-  /* 8. Shadows & Highlights */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 16px -2px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 16px 36px -8px rgba(0, 0, 0, 0.7);
-  --shadow-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  /* 9. Motion & Elevation */
+  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-ui: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease: var(--ease-out-ui);
+  --shadow-panel: 0 12px 32px -12px rgba(13, 17, 23, 0.10);
+  --shadow-modal: 0 20px 48px -16px rgba(13, 17, 23, 0.18);
+  --shadow-sm: 0 1px 2px rgba(13, 17, 23, 0.05);
+  --shadow-md: 0 6px 16px -6px rgba(13, 17, 23, 0.08);
+  --shadow-lg: 0 12px 32px -12px rgba(13, 17, 23, 0.12);
+  --shadow-specular: none;
 
-  /* Compatibility Aliases with Existing CSS */
+  /* 10. Compatibility Aliases */
   --bg: var(--bg-canvas);
   --surface: var(--bg-panel);
-  --surface-soft: var(--bg-surface);
+  --surface-soft: var(--bg-well);
+  --surface-2: var(--bg-well);
   --paper: var(--bg-canvas);
-  --paper-deep: var(--bg-panel);
+  --paper-deep: var(--bg-well);
   --card: var(--bg-panel);
-  --ink: var(--text-display);
-  --ink-soft: var(--text-primary);
-  --ink-dim: var(--text-muted);
-  --muted: var(--text-muted);
+  --ink: var(--ink-display);
+  --ink-soft: var(--ink-body);
+  --ink-dim: var(--ink-muted);
+  --muted: var(--ink-muted);
   --line: var(--border-hairline);
   --line-soft: var(--border-subtle);
-  --accent: var(--tint-accent-text);
-  --font-display: var(--font-sans);
-  --font-body: var(--font-sans);
+  --brand: var(--profit);
+  --brand-1: var(--accent);
+  --accent-2: var(--accent-hover);
+
+  --c-accent: var(--accent);
+  --c-text: var(--ink-display);
+  --c-text-secondary: var(--ink-body);
+  --c-text-muted: var(--ink-muted);
+  --c-surface: var(--bg-panel);
+  --c-surface-2: var(--bg-well);
+  --c-surface-subtle: var(--bg-well);
+  --c-border: var(--border-hairline);
+  --c-risk: var(--loss);
+
+  --text-display: var(--ink-display);
+  --text-primary: var(--ink-body);
+  --text-muted: var(--ink-muted);
+  --text-dim: var(--ink-muted);
+  --text-inverse: #FFFFFF;
+
+  --tint-success-text: var(--profit);
+  --tint-warning-text: var(--warn);
+  --tint-danger-text: var(--loss);
+  --tint-accent-text: var(--accent);
+
+  --tint-success-bg: var(--profit-tint);
+  --tint-warning-bg: var(--warn-tint);
+  --tint-danger-bg: var(--loss-tint);
+  --tint-accent-bg: var(--accent-tint);
+
+  --tint-success-border: var(--profit-border);
+  --tint-warning-border: var(--warn-border);
+  --tint-danger-border: var(--loss-border);
+  --tint-accent-border: var(--accent-border);
 }
 
 /* Base Body Application */
 html, body {
-  background-color: var(--bg-canvas) !important;
-  color: var(--text-primary) !important;
-  font-family: var(--font-sans) !important;
+  background-color: var(--bg-canvas);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 /* Global Tabular Figures for Financial Elements */
+.num,
 input[type="number"],
+select,
+.mono,
+.val,
 .tabular-nums,
 .stat-val,
 .kpi-val,
+.verdict-num,
 .verdict-number,
+.verdict-hero-num,
 .calc-result-val,
-table td.col-num {
-  font-family: var(--font-mono) !important;
-  font-variant-numeric: tabular-nums lining-nums !important;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1 !important;
+td.num,
+td.col-num,
+.wb-value,
+.wb-net-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* Focus Ring */
+/* Accessible Focus Ring (Zero Box-Shadow Glow) */
 :focus-visible {
-  outline: none !important;
-  border-color: var(--border-focus) !important;
-  box-shadow: 0 0 0 1px var(--border-focus), 0 0 16px rgba(56, 189, 248, 0.25) !important;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-ctl);
 }
 
 /* ==========================================================================
-   FinTech HUD & Chrome Replacement (No macOS traffic lights)
+   Ledger HUD Bar & Semantic Badges
    ========================================================================== */
 .fin-hud-bar {
   display: flex;
@@ -124,16 +190,15 @@ table td.col-num {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 10px 16px;
-  background: var(--bg-panel);
-  border: 1px solid var(--border-hairline);
-  border-top-left-radius: var(--radius-lg);
-  border-top-right-radius: var(--radius-lg);
+  padding: 10px 18px;
+  background: var(--bg-well);
+  border-bottom: 1px solid var(--border-hairline);
+  border-top-left-radius: var(--r-panel);
+  border-top-right-radius: var(--r-panel);
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  box-shadow: var(--shadow-specular);
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
 }
 
 .fin-hud-status {
@@ -141,26 +206,23 @@ table td.col-num {
   align-items: center;
   gap: 7px;
   font-weight: 600;
-  color: var(--tint-success-text);
+  color: var(--profit);
 }
 
 .fin-hud-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--tint-success-text);
-  box-shadow: 0 0 8px var(--tint-success-text);
+  background: var(--profit);
 }
 
-/* ==========================================================================
-   Desaturated Status Badges
-   ========================================================================== */
 .fin-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 9px;
-  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  border-radius: var(--r-tag);
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -169,209 +231,47 @@ table td.col-num {
 }
 
 .fin-badge--success {
-  background: var(--tint-success-bg);
-  color: var(--tint-success-text);
-  border-color: var(--tint-success-border);
+  background: var(--profit-tint);
+  color: var(--profit);
+  border-color: var(--profit-border);
 }
 
 .fin-badge--warning {
-  background: var(--tint-warning-bg);
-  color: var(--tint-warning-text);
-  border-color: var(--tint-warning-border);
+  background: var(--warn-tint);
+  color: var(--warn);
+  border-color: var(--warn-border);
 }
 
 .fin-badge--danger {
-  background: var(--tint-danger-bg);
-  color: var(--tint-danger-text);
-  border-color: var(--tint-danger-border);
+  background: var(--loss-tint);
+  color: var(--loss);
+  border-color: var(--loss-border);
 }
 
 .fin-badge--accent {
-  background: var(--tint-accent-bg);
-  color: var(--tint-accent-text);
-  border-color: var(--tint-accent-border);
+  background: var(--accent-tint);
+  color: var(--accent);
+  border-color: var(--accent-border);
 }
 
 /* ==========================================================================
-   Print Overrides (Zero Black Ink Waste)
+   Print Overrides
    ========================================================================== */
 @media print {
   :root {
-    --bg-canvas: #ffffff !important;
-    --bg-panel: #ffffff !important;
-    --bg-surface: #f8fafc !important;
-    --text-display: #090a0f !important;
-    --text-primary: #1e293b !important;
-    --text-muted: #64748b !important;
-    --border-hairline: #e2e8f0 !important;
+    --bg-canvas: #FFFFFF;
+    --bg-panel: #FFFFFF;
+    --bg-well: #F8F9FA;
+    --bg-surface: #F8F9FA;
+    --ink-display: #0D1117;
+    --ink-body: #1E293B;
+    --ink-muted: #475569;
+    --border-hairline: #CBD2DC;
+    --border-strong: #94A3B8;
   }
 
   html, body {
-    background: #ffffff !important;
-    color: #090a0f !important;
+    background: #FFFFFF;
+    color: #0D1117;
   }
-
-  .site-header,
-  .site-footer,
-  .v5-strip,
-  .v5-actions,
-  .calc-actions,
-  .modal-backdrop {
-    display: none !important;
-  }
-
-  .fin-card,
-  .calc-window,
-  .split-pane-right {
-    box-shadow: none !important;
-    border: 1px solid #cbd5e1 !important;
-    background: #ffffff !important;
-  }
-}
-
-/* ==========================================================================
-   TTCalc 2.0 Split-Pane & Analytical Deck Rules
-   ========================================================================== */
-.calc-window {
-  max-width: 1140px !important;
-  margin: 0 auto 36px !important;
-  background: var(--bg-panel, #0f1115) !important;
-  border: 1px solid var(--border-specular, rgba(255, 255, 255, 0.12)) !important;
-  border-radius: var(--radius-lg, 14px) !important;
-  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.1) !important;
-  overflow: visible !important;
-}
-
-.calc-body {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
-  gap: 0 !important;
-  align-items: start !important;
-}
-
-@media (min-width: 900px) {
-  .calc-results {
-    position: -webkit-sticky !important;
-    position: sticky !important;
-    top: 84px !important;
-    max-height: calc(100vh - 100px) !important;
-    overflow-y: auto !important;
-    scrollbar-width: thin !important;
-    background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.005) 100%) !important;
-  }
-}
-
-@media (max-width: 899px) {
-  .calc-body {
-    grid-template-columns: 1fr !important;
-  }
-  .calc-inputs {
-    border-right: none !important;
-    border-bottom: 1px solid var(--border-hairline) !important;
-  }
-}
-
-/* Verdict Hero Card */
-.verdict-hero-card {
-  padding: 18px 20px !important;
-  margin-bottom: 18px !important;
-  background: var(--bg-surface, #161920) !important;
-  border: 1px solid var(--border-specular, rgba(255, 255, 255, 0.12)) !important;
-  border-radius: var(--radius-md, 10px) !important;
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.3) !important;
-}
-
-.verdict-hero-label {
-  font-family: var(--font-mono) !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-  color: var(--text-muted) !important;
-  margin-bottom: 6px !important;
-}
-
-.verdict-hero-stat {
-  display: flex !important;
-  align-items: baseline !important;
-  gap: 8px !important;
-  margin-bottom: 8px !important;
-}
-
-.verdict-hero-num {
-  font-family: var(--font-mono) !important;
-  font-variant-numeric: tabular-nums !important;
-  font-size: 2.2rem !important;
-  font-weight: 700 !important;
-  line-height: 1 !important;
-  color: #34d399;
-  letter-spacing: -0.02em !important;
-}
-
-.verdict-hero-unit {
-  font-family: var(--font-mono) !important;
-  font-size: 13px !important;
-  color: var(--text-muted) !important;
-}
-
-.verdict-hero-badge-wrap {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  flex-wrap: wrap !important;
-}
-
-.verdict-hero-sub {
-  font-size: 12px !important;
-  color: var(--text-dim, #565b66) !important;
-}
-
-/* Analytical Deck below Calc Window */
-.analytical-deck {
-  max-width: 1140px !important;
-  margin: 40px auto 60px !important;
-  padding: 0 16px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 24px !important;
-}
-
-.analytical-deck .bfcm-discount-sim,
-.analytical-deck .payout-spread-sim {
-  background: var(--bg-panel, #0f1115) !important;
-  border: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.08)) !important;
-  border-radius: var(--radius-lg, 14px) !important;
-  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.06) !important;
-  padding: 24px 28px !important;
-}
-
-/* Dark Affiliate Box */
-.calc-affiliate-box {
-  background: var(--bg-surface, #161920) !important;
-  border: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.08)) !important;
-  border-radius: var(--radius-md, 10px) !important;
-  padding: 18px 20px !important;
-  margin-top: 18px !important;
-}
-
-.calc-affiliate-badge {
-  color: #38bdf8 !important;
-  font-family: var(--font-mono) !important;
-  font-size: 11px !important;
-  letter-spacing: 0.05em !important;
-  text-transform: uppercase !important;
-}
-
-.calc-affiliate-btn {
-  background: rgba(56, 189, 248, 0.12) !important;
-  border: 1px solid rgba(56, 189, 248, 0.3) !important;
-  color: #38bdf8 !important;
-  border-radius: 8px !important;
-  font-weight: 600 !important;
-}
-
-.calc-affiliate-btn:hover {
-  background: rgba(56, 189, 248, 0.2) !important;
-  border-color: rgba(56, 189, 248, 0.5) !important;
-  color: #fff !important;
 }

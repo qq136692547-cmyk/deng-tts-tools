@@ -4,12 +4,14 @@
   'use strict';
 
   function $(id) { return document.getElementById(id); }
+  function T(key, fallback) { return window.ttcalcT ? window.ttcalcT(key, fallback) : fallback; }
   function num(id) {
     var v = parseFloat($(id) && $(id).value);
     return isNaN(v) || v < 0 ? 0 : v;
   }
   function money(v) {
-    return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (!isFinite(v) || Math.abs(v) < 0.005) return '$0.00';
+    return (v < 0 ? '-$' : '$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   function pct(v) {
     return (Math.round(v * 10) / 10).toLocaleString('en-US') + '%';
@@ -57,7 +59,11 @@
       }
       var hint = $('cbpFeesHint');
       if (hint) {
-        hint.innerHTML = '<strong>CBP Formal Entry:</strong> MPF ' + money(cbp.mpf) + ' + HMF ' + money(cbp.hmf) + ' + Broker filing ' + money(cbp.broker) + ' = <strong>' + money(cbp.total) + '</strong>';
+        hint.innerHTML = T('lnd.cbp.hint', '<strong>CBP Formal Entry:</strong> MPF {0} + HMF {1} + Broker filing {2} = <strong>{3}</strong>')
+          .replace('{0}', money(cbp.mpf))
+          .replace('{1}', money(cbp.hmf))
+          .replace('{2}', money(cbp.broker))
+          .replace('{3}', money(cbp.total));
       }
     }
 
@@ -78,7 +84,7 @@
 
     var transferBtn = $('btnTransferProfit');
     if (transferBtn) {
-      transferBtn.innerHTML = '<span>🚀 Transfer ' + money(unitLanded) + ' Landed Cost to Profit Calculator &rarr;</span>';
+      transferBtn.innerHTML = '<span>' + T('lnd.transfer.btnFmt', 'Transfer {0} Landed Cost to Profit Calculator').replace('{0}', money(unitLanded)) + ' &rarr;</span>';
     }
 
     if (window.ttcalcTrackCalculator) window.ttcalcTrackCalculator('landed_cost');
@@ -146,7 +152,15 @@
     ['goods', 'units', 'freight', 'insurance', 'mfn', 's301', 's232', 'otherFees']
       .forEach(function (id) {
         var el = $(id);
-        if (el) el.addEventListener('input', compute);
+        if (el) {
+          el.addEventListener('input', function () {
+            if (id === 'otherFees') {
+              var autoCbpEl = $('autoCbpFees');
+              if (autoCbpEl && autoCbpEl.checked) autoCbpEl.checked = false;
+            }
+            compute();
+          });
+        }
       });
     var autoCbp = $('autoCbpFees');
     if (autoCbp) autoCbp.addEventListener('change', compute);
@@ -162,4 +176,5 @@
   } else {
     init();
   }
+  document.addEventListener('ttcalc:langchange', compute);
 })();

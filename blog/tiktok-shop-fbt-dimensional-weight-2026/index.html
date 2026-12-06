@@ -17,8 +17,8 @@
 <meta name="twitter:title" content="TikTok Shop FBT Dimensional Weight: the 2 lb / 332 in&sup3; Rule" />
 <meta name="twitter:description" content="Your FBT tier is not set by what your scale says. The official rule: under 2 lb and 332 in&sup3; bills actual weight; above either, L&times;W&times;H&divide;166 can govern." />
 <meta name="twitter:image" content="https://ttcalc.shop/assets/images/og-default.jpg" />
-<link rel="stylesheet" href="/assets/css/design-tokens.css" />
-<link rel="stylesheet" href="/assets/css/site.css" />
+<link rel="stylesheet" href="/assets/css/design-tokens.css?v=20261206" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261206" />
 
 
 <script type="application/ld+json">
@@ -117,9 +117,10 @@
   }
   </script>
   <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#08090a" />
+<meta name="theme-color" content="#F8F9FA" />
 </head>
 <body class="blog-post">
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
 <header class="site-header">
   <div class="container header-inner">
@@ -166,7 +167,8 @@
       <p data-i18n-html="fdw.p.runBoth">Run your own unit through both branches with the <a href="/tools/tiktok-fbt-calculator/"><strong>FBT calculator</strong></a> &mdash; it implements the rule exactly as written and shows which branch governed.</p>
 
       <h2 data-i18n="fdw.h2.examples">3. Worked examples</h2>
-      <table class="post-table">
+      <div class="table-scroll">
+<table class="post-table">
         <thead>
           <tr><th data-i18n="fdw.th.unit">Unit (packaged)</th><th data-i18n="fdw.th.actual">Actual</th><th data-i18n="fdw.th.volume">Volume</th><th data-i18n="fdw.th.dim">Dim weight</th><th data-i18n="fdw.th.chargeable">Chargeable</th><th data-i18n="fdw.th.tier">Tier / fee (single)</th></tr>
         </thead>
@@ -176,6 +178,7 @@
           <tr><td data-i18n="fdw.td.u3desc">3 lb product, 14&times;10&times;6 in box</td><td data-i18n="fdw.td.u3actual">3.00 lb</td><td data-i18n="fdw.td.u3vol">840 in&sup3;</td><td data-i18n="fdw.td.u3dim">5.06 lb</td><td><strong data-i18n="fdw.td.u3charge">5.06 lb (dim)</strong></td><td data-i18n="fdw.td.u3tier">5&ndash;6 lb &middot; $8.58</td></tr>
         </tbody>
       </table>
+</div>
       <p data-i18n-html="fdw.p.exampleBody">The first two rows are the same product. The only difference is the box, and it moves the bill by <strong>$1.75 per unit</strong> &mdash; $175 a month at 100 units, from packaging alone. The third row shows branch two biting a genuinely heavy item: at 3&nbsp;lb the unit already exceeds the 2&nbsp;lb threshold, so its 840&nbsp;in&sup3; of box pushes the chargeable weight to 5.06&nbsp;lb and the fee to $8.58.</p>
 
       <h2 data-i18n="fdw.h2.divisor">4. The divisor is 166 &mdash; not 139</h2>
@@ -183,7 +186,8 @@
 
       <h2 data-i18n="fdw.h2.limits">5. Size and weight limits</h2>
       <p data-i18n="fdw.p.limitsIntro">The official page carries two sets of limits, and it is worth knowing which governs what:</p>
-      <table class="post-table">
+      <div class="table-scroll">
+<table class="post-table">
         <thead>
           <tr><th data-i18n="fdw.th.limit">Limit</th><th data-i18n="fdw.th.value">Value</th><th data-i18n="fdw.th.status">Status</th></tr>
         </thead>
@@ -194,6 +198,7 @@
           <tr><td data-i18n="fdw.td.l4name">Heavy/bulky ceiling</td><td data-i18n="fdw.td.l4value">&le;150 lb actual, longest side &le;108 in</td><td data-i18n="fdw.td.l4status">Official eligibility footnote</td></tr>
         </tbody>
       </table>
+</div>
       <p data-i18n="fdw.p.aboveStandard">Above 16&nbsp;lb &mdash; up to 150&nbsp;lb and 108&nbsp;in on the longest side &mdash; units route into the five expanded large and heavy/bulky tiers ($14.50&ndash;$55.00 baseline as of November 1, 2026). Confirm your exact Seller Center band and dimensional eligibility before you commit inventory.</p>
 
       <h2 data-i18n="fdw.h2.packing">6. Packing your way back down a tier</h2>
@@ -275,7 +280,7 @@
       <div class="footer-brand">
         <a class="logo" href="/"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
         <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
-        <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+        <p class="footer-privacy-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="footer.privacyBadge">100% Zero Ads &middot; 100% In-Browser Calculation &mdash; your pricing &amp; margin data never touches any server.</span></p>
       </div>
       <div class="footer-col">
         <h4 data-i18n="footer.tools">Tools</h4>
@@ -324,8 +329,8 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/consent.js"></script>
-<script defer src="/assets/js/translations.js"></script>
-<script defer src="/assets/js/i18n.js"></script>
+<script defer src="/assets/js/consent.js?v=20261206"></script>
+<script defer src="/assets/js/translations.js?v=20261206"></script>
+<script defer src="/assets/js/i18n.js?v=20261206"></script>
 </body>
 </html>

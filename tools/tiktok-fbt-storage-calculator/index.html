@@ -14,11 +14,11 @@
 <meta property="og:site_name" content="TTCalc" />
 <meta property="og:image" content="https://ttcalc.shop/assets/images/og-default.jpg" />
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
-<link rel="preload" href="/assets/css/design-tokens.css" as="style" />
-<link rel="stylesheet" href="/assets/css/design-tokens.css" />
-<link rel="preload" href="/assets/css/site.css" as="style" />
+<link rel="preload" href="/assets/css/design-tokens.css?v=20261206" as="style" />
+<link rel="stylesheet" href="/assets/css/design-tokens.css?v=20261206" />
+<link rel="preload" href="/assets/css/site.css?v=20261206" as="style" />
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed-mode');</script>
-<link rel="stylesheet" href="/assets/css/site.css" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261206" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -100,7 +100,7 @@
       "name": "Why does storage get so much more expensive after 180 days?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The rate card prices age deliberately: inventory older than 180 days bills at $0.12 per cubic foot per day, four times the day-61 rate, and over a year it reaches $0.27. On a 0.28 cubic foot unit that is about $0.075 per unit per day, roughly $68 a month on 100 units of dead stock."
+        "text": "The rate card prices age deliberately: inventory older than 180 days bills at $0.12 per cubic foot per day, four times the day-61 rate, and over a year it reaches $0.27. On a 0.28 cubic foot unit that is about $0.076 per unit per day, roughly $227 a month on 100 units of dead stock."
       }
     }
   ]
@@ -112,9 +112,10 @@
 <meta name="twitter:description" content="Enter box size, unit count and days in the warehouse. The official per-cubic-foot daily storage cost, tier by tier - first 60 days free.">
 <meta name="twitter:image" content="https://ttcalc.shop/assets/images/og-default.jpg">
   <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#08090a" />
+<meta name="theme-color" content="#F8F9FA" />
 </head>
 <body class="tool-calc">
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
 <header class="site-header">
   <div class="container header-inner">
@@ -236,17 +237,17 @@
 
                     <div class="calc-affiliate-box">
             <div class="calc-affiliate-badge">
-              <span class="calc-affiliate-icon">★</span>
+              <span class="calc-affiliate-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
               <span data-i18n="tools.fbtStorage.affBadge">Inventory Turnover Tracking</span>
             </div>
             <p class="calc-affiliate-text" data-i18n="tools.fbtStorage.affText">
               Avoid aged inventory surcharges by checking category turnover rates and monthly sell-through velocity.
             </p>
             <a class="calc-affiliate-btn" href="https://www.fastmoss.com/dashboard?refCode=PC0491" target="_blank" rel="sponsored noopener">
-              <span data-i18n="tools.fbtStorage.affBtn">★ Track Category Sales Velocity on FastMoss (Code: PC0491)</span>
+              <span data-i18n="tools.fbtStorage.affBtn">Track Category Sales Velocity on FastMoss (Code: PC0491)</span>
               <span class="calc-affiliate-arrow">&#8594;</span>
             </a>
-            <span class="calc-affiliate-disc" data-i18n="calc.aff.disclosure">★ Partner disclosure: Free trial with code PC0491. We may earn a commission if you subscribe.</span>
+            <span class="calc-affiliate-disc" data-i18n="calc.aff.disclosure">Partner disclosure: Free trial with code PC0491. We may earn a commission if you subscribe.</span>
           </div>
 
           <p class="source-note rate-version" data-i18n-html="tools.sto.sourceLine">Storage rate card effective 2025-12-15 &middot; last checked by hand 2026-10-01 &middot; Source: <a href="https://seller-us.tiktok.com/university/essay?knowledge_id=3507056320268087" target="_blank" rel="noopener">FBT Rate Card &amp; FAQ (Seller Center)</a></p>
@@ -291,6 +292,7 @@
         <span class="section-tag" data-i18n="seclabel.01rates">01 / rates</span>
       </div>
       <p class="section-lede" data-i18n-html="tools.sto.rateCardLede">Eight age tiers, effective December 15, 2025. Rates are per cubic foot <em>per day</em> &mdash; this is the single most misreported number in TikTok Shop fee guides, which usually present it as a monthly figure.</p>
+      <div class="table-scroll">
       <table class="data-table">
         <thead>
           <tr><th data-i18n="tools.sto.thStorageDays">Storage days</th><th data-i18n="tools.sto.thRateFull">Rate (per cu ft per day)</th><th data-i18n="tools.sto.thMeans">What it means</th></tr>
@@ -306,6 +308,7 @@
           <tr><td data-i18n="tools.sto.tier366">Over 365 days</td><td>$0.27</td><td data-i18n="tools.sto.mean8">Nine times the day-61 rate</td></tr>
         </tbody>
       </table>
+      </div>
       <div class="tool-prose">
         <p data-i18n-html="tools.sto.notes">Two official notes travel with the table. Storage is calculated <strong>daily at 23:59</strong> on the total cubic feet of all your units, <em>&ldquo;including both sellable and defective units&rdquo;</em> &mdash; so damaged stock keeps billing until it leaves. And the minimum chargeable volume is 0.001 cubic feet per SKU per day, which only matters for items smaller than a thumbnail.</p>
         <p data-i18n-html="tools.sto.tiersPurpose">What the tiers are for is deciding what to do about stock that is not moving: a discount is paid once, storage is paid every day and the rate accelerates as the unit ages. <a href="/blog/tiktok-shop-fbt-dead-stock-2026/">When discounting beats waiting</a> works one batch through these same tiers.</p>
@@ -427,7 +430,7 @@
       <div class="footer-brand">
         <a class="logo" href="/"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
         <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
-        <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+        <p class="footer-privacy-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="footer.privacyBadge">100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</span></p>
       </div>
       <div class="footer-col">
         <h4 data-i18n="footer.tools">Tools</h4>
@@ -476,13 +479,13 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/fbt-rates.js"></script>
-<script defer src="/assets/js/rates.js"></script>
-<script defer src="/assets/js/tiktok-fbt-storage-calculator.js"></script>
-<script defer src="/assets/js/consent.js"></script>
-<script defer src="/assets/js/translations.js?v=20261120b"></script>
-<script defer src="/assets/js/i18n.js?v=20261120b"></script>
-<script defer src="/assets/js/ux.js?v=20261201b"></script>
-<script defer src="/assets/js/workspace.js"></script>
+<script defer src="/assets/js/fbt-rates.js?v=20261206"></script>
+<script defer src="/assets/js/rates.js?v=20261206"></script>
+<script defer src="/assets/js/tiktok-fbt-storage-calculator.js?v=20261206"></script>
+<script defer src="/assets/js/consent.js?v=20261206"></script>
+<script defer src="/assets/js/translations.js?v=20261206"></script>
+<script defer src="/assets/js/i18n.js?v=20261206"></script>
+<script defer src="/assets/js/ux.js?v=20261206"></script>
+<script defer src="/assets/js/workspace.js?v=20261206"></script>
 </body>
 </html>

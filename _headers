@@ -30,17 +30,20 @@
 /assets/css/*
   Cache-Control: public, max-age=3600, must-revalidate
 
+/assets/js/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
 /assets/js/translations.js
+  ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 
 /assets/js/i18n.js
+  ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 
 /assets/js/tiktok-fee-calculator.js
+  ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
-
-/assets/js/*
-  Cache-Control: public, max-age=3600, must-revalidate
 
 # 图片：7 天
 /assets/images/*

@@ -27,7 +27,12 @@
   // available (i18n.js loads after this file, but always before DOMContentLoaded).
   function T(key, fallback) { return window.ttcalcT ? window.ttcalcT(key, fallback) : fallback; }
   function num(s) { var v = parseFloat(s); return isNaN(v) || v < 0 ? 0 : v; }
-  function fmt(n) { var s = n.toFixed(2); return '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmt(n) {
+    if (!isFinite(n) || Math.abs(n) < 0.005) return '$0.00';
+    var sign = n < 0 ? '-' : '';
+    var s = Math.abs(n).toFixed(2);
+    return sign + '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
   function fmtW(n) {
     return n >= 1 ? n.toFixed(2) + T('fbt.unit.lb', ' lb')
                   : (n * 16).toFixed(1) + T('fbt.unit.oz', ' oz');
@@ -69,9 +74,9 @@
     var wLb = get('weightUnit').value === 'lb' ? wIn : wIn / 16;
     var L = num(get('dimL').value), W = num(get('dimW').value), H = num(get('dimH').value);
     var unitsIdx = +get('fbtUnits').value || 0;
-    var returnRate = num(get('returnRate').value) / 100;
+    var returnRate = Math.min(100, num(get('returnRate').value)) / 100;
     var returnHandlingFee = num(get('returnHandlingFee').value);
-    var resellRate = num(get('resellRate').value) / 100;
+    var resellRate = Math.min(100, num(get('resellRate').value)) / 100;
     var monthlyUnits = num(get('monthlyUnits').value);
     var selfShip = num(get('selfShip').value);
     var threePL = num(get('threePL').value);

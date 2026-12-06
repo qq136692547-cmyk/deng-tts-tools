@@ -19,9 +19,9 @@
 <meta name="twitter:image" content="https://ttcalc.shop/assets/images/og-default.jpg" />
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#08090a" />
-<link rel="stylesheet" href="/assets/css/design-tokens.css" />
-<link rel="stylesheet" href="/assets/css/site.css" />
+<meta name="theme-color" content="#F8F9FA" />
+<link rel="stylesheet" href="/assets/css/design-tokens.css?v=20261206" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261206" />
 
 <script type="application/ld+json">
 {
@@ -62,6 +62,7 @@
 </script>
 </head>
 <body class="blog-post">
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="container header-inner">
@@ -100,7 +101,8 @@
       <p>The July 13, 2026 FBT rate card already supported bulky products in a heavy band, while prior to November 1, 2026 our calculators modelled only the 4 oz to 16 lb range (19 tiers) because that is what the majority of small-parcel TikTok Shop catalogues ship. The November 1 change matters because it turns a hard eligibility wall into a graduated schedule: a 20 lb item and a 90 lb item are no longer both "not supported," they are two different cost problems.</p>
       <p>Five things moved at once. We describe each structurally, and we state plainly where the number has to come from.</p>
 
-      <table class="comparison-table">
+      <div class="table-scroll">
+<table class="comparison-table">
         <caption class="sr-only">Structural changes to the FBT rate card recorded on November 1, 2026, with the source of each figure and its evidence grade.</caption>
         <thead>
           <tr><th>Dimension</th><th>Before Nov 1, 2026</th><th>After Nov 1, 2026</th><th>Where the figure comes from</th><th>Evidence grade</th></tr>
@@ -143,6 +145,7 @@
           </tr>
         </tbody>
       </table>
+</div>
 
       <h3>The five new bands are a schedule, not a price</h3>
       <p>The useful way to read a five-band schedule is not as five numbers but as five cliffs. Each band boundary is a place where a small change in packaged weight or dimensions moves the unit into a different charge. For a heavy SKU, packaging engineering &mdash; removing void fill, shaving an inch off a carton, choosing a denser insert &mdash; can matter more than negotiating a cent off the unit cost. That is the same lesson as the dimensional-weight rule on lightweight FBT, amplified: at 16 lb and above, the billable weight is large enough that the multiplier effect of a band boundary is visible in your margin within a handful of units.</p>
@@ -158,7 +161,8 @@
 
       <h2>2. What we could verify, and what we could not</h2>
       <p>This site's main asset is not a fee table; it is the habit of labelling how sure we are. So here is the evidence grade, stated plainly.</p>
-      <table class="comparison-table">
+      <div class="table-scroll">
+<table class="comparison-table">
         <caption class="sr-only">Evidence grades for each claim in this article.</caption>
         <thead><tr><th>Claim</th><th>Basis</th><th>Grade</th></tr></thead>
         <tbody>
@@ -169,6 +173,7 @@
           <tr><td>TTCalc calculator integration (24 tiers to 150 lb)</td><td>Implemented in <code>fbt-rates.js</code>, <code>batch-calculator.js</code>, <code>fee-schedule/</code>, and the Fee/Profit/ROAS/FBT tools</td><td><strong>Verified locally in codebase</strong></td></tr>
         </tbody>
       </table>
+</div>
       <p>If you are signed in to Seller Center, the authoritative numbers are on that rate card, and your own settlement lines are the final authority on what you were actually charged. Our <a href="/rate-updates/">rate updates log</a> labels each figure with the date we read it and whether it came from TikTok or from an independent tracker; when a number cannot be traced, we say so rather than quietly folding it into the calculators. That is also why this article does not contain a price table. A price table built on an unread document is worse than no price table.</p>
 
       <h2>3. Why 16 lb is a different decision, not just a bigger number</h2>
@@ -186,7 +191,8 @@
       <h2>4. FBT vs self-shipping vs 3PL: the decision framework</h2>
       <p>Now that FBT will accept the SKU, the question is which of three routes wins. Do not answer it with a single per-unit fee; answer it with the cost shape.</p>
 
-      <table class="comparison-table">
+      <div class="table-scroll">
+<table class="comparison-table">
         <caption class="sr-only">Cost shape comparison for heavy TikTok Shop SKUs across FBT, self-shipping and a third-party logistics provider.</caption>
         <thead>
           <tr><th>Dimension</th><th>FBT</th><th>Self-shipping</th><th>3PL / freight</th></tr>
@@ -200,6 +206,7 @@
           <tr><td>What breaks it</td><td>Slow movers ageing into higher storage tiers; bulky cartons crossing a band boundary</td><td>Labour cost per unit as order volume grows</td><td>Minimum monthly commitments at low volume</td></tr>
         </tbody>
       </table>
+</div>
       <p>Notice that no column contains a number. That is deliberate. The winning route depends on your velocity, your carton dimensions and your negotiated rates &mdash; all inputs only you have. What the table does is stop you from comparing FBT's per-unit fee against a carrier's per-unit fee while silently ignoring placement, storage ageing and removal shipping on one side of the comparison. Our <a href="/blog/tiktok-shop-shipping-costs-2026/">shipping costs guide</a> walks through the three paths for lightweight SKUs; the heavy-SKU version adds the two inbound and exit lines above.</p>
 
       <h2>5. A worksheet you can actually run</h2>
@@ -219,7 +226,7 @@
         <li><strong>Confirm eligibility, not just weight.</strong> Large and oversized support has dimensional and handling limits. Read the current rate card for the exact limits and for any category exclusions before you assume your carton qualifies.</li>
         <li><strong>Re-measure the packed carton.</strong> The band is decided by packaged dimensions and billable weight. A supplier's stated product weight is not the number that bills.</li>
         <li><strong>Ask which charges are actually on your account.</strong> Placement, inspection-based return handling and removal shipping depend on settings you chose. Two sellers with the same SKU can see different lines.</li>
-        <li><strong>Test demand before you test volume.</strong> A heavy SKU that ages into a higher storage tier is expensive to be wrong about. Cost modelling tells you the price you need; it does not tell you the units will sell. <strong>Disclosure: TTCalc may earn a commission if you subscribe to FastMoss through this link, at no extra cost to you; FastMoss is currently our active analytics affiliate partner (alongside applied/upcoming payout partner routes such as Wise and Payoneer listed on our affiliate disclosure).</strong> Use it to <a href="https://www.fastmoss.com/dashboard?refCode=PC0491" target="_blank" rel="sponsored noopener">check live category and product demand before you size a heavy-SKU order ★</a>, then verify the finding against your own Seller Center. The code <strong>PC0491</strong> is also a 10% signup discount; using our link does not change your price. See our <a href="/affiliate-disclosure/">affiliate disclosure</a> for details.</li>
+        <li><strong>Test demand before you test volume.</strong> A heavy SKU that ages into a higher storage tier is expensive to be wrong about. Cost modelling tells you the price you need; it does not tell you the units will sell. <strong>Disclosure: TTCalc may earn a commission if you subscribe to FastMoss through this link, at no extra cost to you; FastMoss is currently our active analytics affiliate partner (alongside applied/upcoming payout partner routes such as Wise and Payoneer listed on our affiliate disclosure).</strong> Use it to <a href="https://www.fastmoss.com/dashboard?refCode=PC0491" target="_blank" rel="sponsored noopener">check live category and product demand before you size a heavy-SKU order</a>, then verify the finding against your own Seller Center. The code <strong>PC0491</strong> is also a 10% signup discount; using our link does not change your price. See our <a href="/affiliate-disclosure/">affiliate disclosure</a> for details.</li>
       </ol>
 
       <h2>7. Frequently asked questions</h2>
@@ -257,7 +264,7 @@
         <a class="btn btn-ghost" href="/tools/tiktok-fbt-storage-calculator/">Add the ageing schedule</a>
         <a class="btn btn-ghost" href="/tools/tiktok-batch-calculator/">Price a full heavy-SKU batch</a>
       </p>
-      <p>Or, if the real question is whether the category will move enough units to justify the batch, <a href="https://www.fastmoss.com/dashboard?refCode=PC0491" target="_blank" rel="sponsored noopener">check live product and category data on FastMoss ★</a> &mdash; as disclosed above, this is an affiliate link and your price does not change.</p>
+      <p>Or, if the real question is whether the category will move enough units to justify the batch, <a href="https://www.fastmoss.com/dashboard?refCode=PC0491" target="_blank" rel="sponsored noopener">check live product and category data on FastMoss</a> &mdash; as disclosed above, this is an affiliate link and your price does not change.</p>
 
       <section class="sources" aria-label="Sources and evidence grades">
         <h2>Sources and evidence grades</h2>
@@ -295,7 +302,7 @@
       <div class="footer-brand">
         <a class="logo" href="/"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
         <p>Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
-        <p class="footer-privacy-badge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+        <p class="footer-privacy-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>100% Zero Ads &middot; 100% In-Browser Calculation &mdash; your pricing &amp; margin data never touches any server.</span></p>
       </div>
       <div class="footer-col">
         <h4>Tools</h4>
@@ -347,6 +354,6 @@
 <!-- English-only page: no translation keys or translation attributes are used here.
      The translation dictionary and language-switcher script are intentionally not loaded.
      See 03-integration-notes.md section 3 for the compatibility rationale and the optional skip marker. -->
-<script defer src="/assets/js/consent.js"></script>
+<script defer src="/assets/js/consent.js?v=20261206"></script>
 </body>
 </html>

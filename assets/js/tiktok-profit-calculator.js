@@ -5,7 +5,12 @@
   function num(s) { var v = parseFloat(s); return isNaN(v) || v < 0 ? 0 : v; }
   // JS-built strings go through the shared dictionary when it is available.
   function T(key, fallback) { return window.ttcalcT ? window.ttcalcT(key, fallback) : fallback; }
-  function fmt(n) { var s = n.toFixed(2); return '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmt(n) {
+    if (!isFinite(n) || Math.abs(n) < 0.005) return '$0.00';
+    var sign = n < 0 ? '-' : '';
+    var s = Math.abs(n).toFixed(2);
+    return sign + '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
   // Single-line summary is the only live region; announcing the whole result
   // block made screen readers repeat every row on each keystroke.
   var announceTimer;
@@ -20,6 +25,15 @@
   
   // BFCM Promotion Discount Simulator State
   var bfcmDiscountPct = 10;
+  var hasRendered = false;
+  var prevVals = { effProfit: null, simSaved: null, bfcmPrice: null, bfcmProfit: null, bfcmSurge: null };
+
+  function rollIfChanged(el, key, newVal) {
+    if (hasRendered && prevVals[key] !== null && isFinite(newVal) && Math.abs(newVal - prevVals[key]) > 0.004 && window.ttcalcRollValue) {
+      window.ttcalcRollValue(el, newVal - prevVals[key]);
+    }
+    prevVals[key] = isFinite(newVal) ? newVal : null;
+  }
 
   function updateBfcmSim(sale, revenue, effectiveProfit, cogs, referralRate, creatorPct, adsPct, nonResellableRate, returnRate, returnHandlingFee, fbt, txnFee, ship, inboundShip, storageFee, shipCharged) {
     var pEl = get('bfcmPrice'), profitEl = get('bfcmProfit'), surgeEl = get('bfcmSurge'), verdictEl = get('bfcmVerdict'), verdictTextEl = get('bfcmVerdictText');
@@ -29,6 +43,11 @@
       pEl.textContent = '$0.00';
       profitEl.textContent = '$0.00';
       surgeEl.textContent = '+0.0%';
+      surgeEl.style.color = '';
+      if (verdictEl && verdictTextEl) {
+        verdictEl.className = 'bfcm-verdict';
+        verdictTextEl.textContent = T('bfcm.sim.noPrice', 'Enter a sale price to simulate BFCM promo discounts.');
+      }
       return;
     }
 
@@ -49,22 +68,24 @@
 
     pEl.textContent = fmt(discSale);
     profitEl.textContent = fmt(discEffProfit);
+    rollIfChanged(pEl, 'bfcmPrice', discSale);
+    rollIfChanged(profitEl, 'bfcmProfit', discEffProfit);
 
     if (effectiveProfit <= 0) {
       surgeEl.textContent = 'N/A';
       if (verdictEl && verdictTextEl) {
         verdictEl.className = 'bfcm-verdict verdict-danger';
-        verdictTextEl.innerHTML = T('bfcm.sim.vBaseLoss', '⚠️ Baseline product is already zero or negative margin. Cutting prices will directly multiply store losses.');
+        verdictTextEl.innerHTML = T('bfcm.sim.vBaseLoss', 'Warning: Baseline product is already zero or negative margin. Cutting prices will directly multiply store losses.');
       }
       return;
     }
 
     if (discEffProfit <= 0) {
       surgeEl.textContent = '∞ (Loss)';
-      surgeEl.style.color = '#ef4444';
+      surgeEl.style.color = 'var(--loss)';
       if (verdictEl && verdictTextEl) {
         verdictEl.className = 'bfcm-verdict verdict-danger';
-        verdictTextEl.innerHTML = T('bfcm.sim.vDiscLoss', '🚨 <strong>Margin Collapsed</strong>: At {0}% off, your unit profit drops to {1}. No amount of volume can break even — every sale loses money!')
+        verdictTextEl.innerHTML = T('bfcm.sim.vDiscLoss', '<strong>Margin Collapsed</strong>: At {0}% off, your unit profit drops to {1}. No amount of volume can break even — every sale loses money!')
           .replace('{0}', bfcmDiscountPct)
           .replace('{1}', fmt(discEffProfit));
       }
@@ -75,19 +96,20 @@
     var requiredMult = effectiveProfit / discEffProfit;
     var surgePct = (requiredMult - 1) * 100;
     surgeEl.textContent = '+' + surgePct.toFixed(1) + '%';
+    rollIfChanged(surgeEl, 'bfcmSurge', surgePct);
 
     if (verdictEl && verdictTextEl) {
       if (surgePct > 150) {
         verdictEl.className = 'bfcm-verdict verdict-warning';
-        verdictTextEl.innerHTML = T('bfcm.sim.vHighSurge', '⚠️ <strong>High Volume Risk</strong>: Requires a <strong>+{0}%</strong> order surge to make regular dollar profit. Verify FBT stock capacity before running!')
+        verdictTextEl.innerHTML = T('bfcm.sim.vHighSurge', '<strong>High Volume Risk</strong>: Requires a <strong>+{0}%</strong> order surge to make regular dollar profit. Verify FBT stock capacity before running!')
           .replace('{0}', surgePct.toFixed(1));
       } else if (surgePct <= 50) {
         verdictEl.className = 'bfcm-verdict verdict-safe';
-        verdictTextEl.innerHTML = T('bfcm.sim.vViable', '✅ <strong>Viable BFCM Promo</strong>: A <strong>+{0}%</strong> sales surge is easily achievable in BFCM traffic. Great campaign pick!')
+        verdictTextEl.innerHTML = T('bfcm.sim.vViable', '<strong>Viable BFCM Promo</strong>: A <strong>+{0}%</strong> sales surge is easily achievable in BFCM traffic. Great campaign pick!')
           .replace('{0}', surgePct.toFixed(1));
       } else {
         verdictEl.className = 'bfcm-verdict';
-        verdictTextEl.innerHTML = T('bfcm.sim.vModerate', '💡 <strong>Moderate Sensitivity</strong>: Requires a <strong>+{0}%</strong> order increase. Monitor ad spend and creator affiliate rates closely.')
+        verdictTextEl.innerHTML = T('bfcm.sim.vModerate', '<strong>Moderate Sensitivity</strong>: Requires a <strong>+{0}%</strong> order increase. Monitor ad spend and creator affiliate rates closely.')
           .replace('{0}', surgePct.toFixed(1));
       }
     }
@@ -97,16 +119,16 @@
     var sale       = num(get('sale').value);
     var cogs       = num(get('cogs').value);
     var ship       = num(get('ship').value);
-    var creatorPct = num(get('creator').value) / 100;
+    var creatorPct = Math.min(80, num(get('creator').value)) / 100;
     var adsPct     = num(get('ads').value) / 100;
-    var returnRate = num(get('returnRate').value) / 100;
+    var returnRate = Math.min(100, num(get('returnRate').value)) / 100;
     var returnHandlingFee = num(get('returnHandlingFee').value);
     var monthlyUnits = num(get('monthlyUnits').value);
     var catSel = get('category');
     var referralRate = catSel ? parseFloat(catSel.value) : R.defaultReferralRate;
     var inboundShip = num(get('inboundShip').value);
     var storageFee  = num(get('storageFee').value);
-    var resellRate  = num(get('resellRate').value) / 100;
+    var resellRate  = Math.min(100, num(get('resellRate').value)) / 100;
     var shipCharged = num(get('shipCharged').value);   // shipping the buyer pays us
 
     if (isNaN(sale) || sale <= 0) sale = 0;
@@ -193,12 +215,13 @@
     var vProfitEl = get('v_eff_profit');
     if (vProfitEl) {
       vProfitEl.textContent = fmt(effectiveProfit);
+      rollIfChanged(vProfitEl, 'effProfit', effectiveProfit);
       if (effectiveProfit < 0) {
-        vProfitEl.style.color = 'var(--tint-danger-text, #f87171)';
+        vProfitEl.style.color = 'var(--loss, #BE123C)';
       } else if (margin < 15) {
-        vProfitEl.style.color = 'var(--tint-warning-text, #fbbf24)';
+        vProfitEl.style.color = 'var(--warn, #B45309)';
       } else {
-        vProfitEl.style.color = 'var(--tint-success-text, #34d399)';
+        vProfitEl.style.color = 'var(--profit, #0F766E)';
       }
     }
     var vBadgeEl = get('v_margin_badge');
@@ -231,7 +254,7 @@
           .replace('{1}', fmOrders)
           .replace('{2}', kaloOrders);
       } else {
-        beEl.innerHTML = T('calc.js.beNegative', '⚠️ Net margin is currently zero or negative. Run product research on FastMoss to source items with >35% margin before buying stock.');
+        beEl.innerHTML = T('calc.js.beNegative', 'Warning: Net margin is currently zero or negative. Run product research on FastMoss to source items with >35% margin before buying stock.');
       }
     }
 
@@ -242,25 +265,76 @@
     var stdEl = get('simStdLoss'), wiseEl = get('simWiseLoss'), savedEl = get('simSaved');
     if (stdEl) stdEl.textContent = '-' + fmt(stdLoss) + ' / mo';
     if (wiseEl) wiseEl.textContent = '-' + fmt(wiseLoss) + ' / mo';
-    if (savedEl) savedEl.textContent = '+' + fmt(saved) + ' / mo';
+    if (savedEl) {
+      savedEl.textContent = '+' + fmt(saved) + ' / mo';
+      rollIfChanged(savedEl, 'simSaved', saved);
+    }
 
     
     // Update Phase 4 BFCM Discount Breakeven Simulator
     updateBfcmSim(sale, revenue, effectiveProfit, cogs, referralRate, creatorPct, adsPct, nonResellableRate, returnRate, returnHandlingFee, fbt, txnFee, ship, inboundShip, storageFee, shipCharged);
+    hasRendered = true;
     announce(T('calc.js.profitAnnounce', 'Effective profit {0}, margin {1}%.')
       .replace('{0}', fmt(effectiveProfit)).replace('{1}', margin.toFixed(1)));
+  }
+
+  function syncPayoutTogglePill() {
+    var simToggle = get('payoutSimToggle');
+    var body = get('payoutSimBody');
+    var pill = get('simTogglePill');
+    if (!body) return;
+    var isOpen = body.style.display !== 'none';
+    if (simToggle) simToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (pill) pill.innerHTML = isOpen ? T('payout.sim.hide', 'Hide ▴') : T('payout.sim.toggle', 'Show ▾');
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     var simToggle = get('payoutSimToggle');
     if (simToggle) {
-      simToggle.addEventListener('click', function () {
+      var toggleSim = function () {
         var body = get('payoutSimBody');
-        var pill = get('simTogglePill');
         if (!body) return;
         var isHidden = body.style.display === 'none';
         body.style.display = isHidden ? 'block' : 'none';
-        if (pill) pill.innerHTML = isHidden ? T('payout.sim.hide', 'Hide ▴') : T('payout.sim.toggle', 'Show ▾');
+        syncPayoutTogglePill();
+      };
+      simToggle.addEventListener('click', toggleSim);
+      simToggle.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleSim();
+        }
+      });
+    }
+
+    var bfcmPresets = get('bfcmPresets');
+    var bfcmCustom = get('bfcmCustomPct');
+    if (bfcmPresets) {
+      bfcmPresets.addEventListener('click', function (e) {
+        var pill = e.target && e.target.closest ? e.target.closest('.preset-pill') : null;
+        if (!pill) return;
+        var val = parseFloat(pill.getAttribute('data-discount'));
+        if (isNaN(val)) return;
+        bfcmDiscountPct = Math.min(80, Math.max(1, val));
+        bfcmPresets.querySelectorAll('.preset-pill').forEach(function (p) {
+          p.classList.toggle('active', p === pill);
+        });
+        if (bfcmCustom) bfcmCustom.value = String(bfcmDiscountPct);
+        calc();
+      });
+    }
+    if (bfcmCustom) {
+      bfcmCustom.addEventListener('input', function () {
+        var val = parseFloat(bfcmCustom.value);
+        if (isNaN(val)) return;
+        bfcmDiscountPct = Math.min(80, Math.max(1, val));
+        if (bfcmPresets) {
+          bfcmPresets.querySelectorAll('.preset-pill').forEach(function (p) {
+            var pVal = parseFloat(p.getAttribute('data-discount'));
+            p.classList.toggle('active', pVal === bfcmDiscountPct);
+          });
+        }
+        calc();
       });
     }
 
@@ -276,5 +350,8 @@
     calc();
   });
   // See tiktok-fee-calculator.js: the first pass runs before the language is set.
-  document.addEventListener('ttcalc:langchange', calc);
+  document.addEventListener('ttcalc:langchange', function () {
+    calc();
+    syncPayoutTogglePill();
+  });
 })();

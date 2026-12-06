@@ -12,7 +12,12 @@
   // available (i18n.js loads before this file).
   function T(key, fallback) { return window.ttcalcT ? window.ttcalcT(key, fallback) : fallback; }
   function num(s) { var v = parseFloat(s); return isNaN(v) || v < 0 ? 0 : v; }
-  function money(n) { var s = n.toFixed(2); return '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function money(n) {
+    if (!isFinite(n) || Math.abs(n) < 0.005) return '$0.00';
+    var sign = n < 0 ? '-' : '';
+    var s = Math.abs(n).toFixed(2);
+    return sign + '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
   function cuft(n) { return n < 1 ? n.toFixed(4) : n.toFixed(2); }
 
   var announceTimer;
@@ -56,8 +61,8 @@
 
     var volIn3 = L * W * H;
     var perUnit = volIn3 / IN3_PER_CUFT;
-    // Official floor: minimum chargeable volume 0.001 cu ft per SKU per day.
-    var billablePerUnit = Math.max(perUnit, MIN_CUFT);
+    // Official floor: minimum chargeable volume 0.001 cu ft per SKU per day when dimensions > 0.
+    var billablePerUnit = perUnit > 0 ? Math.max(perUnit, MIN_CUFT) : 0;
     var billablePerDay = billablePerUnit * units;
 
     var warns = [];

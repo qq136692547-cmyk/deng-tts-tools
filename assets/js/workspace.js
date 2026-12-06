@@ -22,25 +22,46 @@
 
   function collectState() {
     var s = {};
-    fieldEls().forEach(function (el) { s[el.id] = el.value; });
+    fieldEls().forEach(function (el) {
+      if (el.type === 'checkbox' || el.type === 'radio') s[el.id] = el.checked ? '1' : '0';
+      else s[el.id] = el.value;
+    });
     return s;
   }
 
   function applyState(s, dispatch) {
     // A product saved on another tool page uses that page's field names, so
     // expand each synonym group before filling inputs. Groups live in ux.js.
+    var merged = {};
+    Object.keys(s || {}).forEach(function (k) { merged[k] = s[k]; });
     var groups = window.TTCALC_CARRY_GROUPS || [];
     groups.forEach(function (group) {
       for (var i = 0; i < group.length; i++) {
-        if (s[group[i]] === undefined) continue;
-        for (var j = 0; j < group.length; j++) s[group[j]] = s[group[i]];
+        if (merged[group[i]] === undefined) continue;
+        for (var j = 0; j < group.length; j++) {
+          if (merged[group[j]] === undefined) merged[group[j]] = merged[group[i]];
+        }
         break;
       }
     });
     fieldEls().forEach(function (el) {
-      if (s[el.id] !== undefined && el.value !== String(s[el.id])) {
-        el.value = String(s[el.id]);
-        if (dispatch) el.dispatchEvent(new Event('input', { bubbles: true }));
+      if (merged[el.id] === undefined) return;
+      var v = merged[el.id];
+      if (el.type === 'checkbox' || el.type === 'radio') {
+        var want = (v === true || v === 'true' || v === '1');
+        if (el.checked !== want) {
+          el.checked = want;
+          if (dispatch) {
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        }
+      } else if (el.value !== String(v)) {
+        el.value = String(v);
+        if (dispatch) {
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        }
       }
     });
   }
@@ -133,7 +154,7 @@
   function flash(btn, label) {
     if (!btn) return;
     var orig = btn.textContent;
-    btn.textContent = label + ' \u2713';
+    btn.textContent = label;
     btn.classList.add('copied');
     setTimeout(function () { btn.textContent = orig; btn.classList.remove('copied'); }, 1800);
   }
@@ -161,9 +182,9 @@
         savedAt: Date.now()
       });
     }
-    saveStore(store);
     store.last = store.last || {};
     store.last[PAGE] = state;
+    saveStore(store);
     render();
 
     if (window.ttcalcTrackEvent) window.ttcalcTrackEvent('save_product');
@@ -214,27 +235,62 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    if (!getEl('wsList')) return; // not a tool page
-    var hasParams = location.search.length > 1;
-    if (hasParams) {
-      var params = new URLSearchParams(location.search);
-      var changed = false;
-      fieldEls().forEach(function (el) {
-        var v = params.get(el.id);
-        if (v !== null && el.value !== v) { el.value = v; changed = true; }
-      });
-      if (changed) {
-        fieldEls().forEach(function (el) { el.dispatchEvent(new Event('input', { bubbles: true })); });
+    var inputsArea = document.querySelector('.calc-inputs');
+    if (!inputsArea) return; // not a tool page
+
+    var params = new URLSearchParams(location.search);
+    var knownKeys = new Set();
+    fieldEls().forEach(function (el) { knownKeys.add(el.id); });
+    (window.TTCALC_CARRY_GROUPS || []).forEach(function (group) {
+      group.forEach(function (k) { knownKeys.add(k); });
+    });
+
+    var paramState = {};
+    var hasCalcParams = false;
+    params.forEach(function (val, key) {
+      if (knownKeys.has(key)) {
+        paramState[key] = val;
+        hasCalcParams = true;
       }
+    });
+
+    if (params.get('from') === 'landed_cost') {
+      var notice = getEl('cogsImportNotice');
+      if (notice) notice.style.display = 'block';
+    }
+
+    if (hasCalcParams) {
+      applyState(paramState, true);
     } else {
       var store = products();
       var last = store.last && store.last[PAGE];
       if (last) applyState(last, true);
     }
-    render();
+
+    var hasWsList = !!getEl('wsList');
+    if (hasWsList) {
+      render();
+      var saveBtn = getEl('wsSave');
+      if (saveBtn) saveBtn.addEventListener('click', saveCurrent);
+      var linkBtn = getEl('wsLink');
+      if (linkBtn) linkBtn.addEventListener('click', function () { copyLink(linkBtn); });
+
+      document.addEventListener('click', function (e) {
+        var target = e.target;
+        var del = target.closest ? target.closest('[data-del]') : null;
+        if (del) {
+          e.stopPropagation();
+          e.preventDefault();
+          removeProduct(del.getAttribute('data-del'));
+          return;
+        }
+        var card = target.closest ? target.closest('.ws-card') : null;
+        if (card) loadProduct(card.getAttribute('data-id'));
+      });
+    }
 
     window.addEventListener('pagehide', function () {
-      if (!hasParams) {
+      if (!hasCalcParams) {
         var st2 = products();
         st2.last = st2.last || {};
         st2.last[PAGE] = collectState();
@@ -242,38 +298,19 @@
       }
     });
 
-    var saveBtn = getEl('wsSave');
-    if (saveBtn) saveBtn.addEventListener('click', saveCurrent);
-    var linkBtn = getEl('wsLink');
-    if (linkBtn) linkBtn.addEventListener('click', function () { copyLink(linkBtn); });
-
-    document.addEventListener('click', function (e) {
-      var target = e.target;
-      var del = target.closest ? target.closest('[data-del]') : null;
-      if (del) {
-        e.stopPropagation();
-        e.preventDefault();
-        removeProduct(del.getAttribute('data-del'));
-        return;
-      }
-      var card = target.closest ? target.closest('.ws-card') : null;
-      if (card) loadProduct(card.getAttribute('data-id'));
-    });
-
-    if (!hasParams) {
-      var inputsArea = document.querySelector('.calc-inputs');
-      if (inputsArea) {
-        var timer = null;
-        inputsArea.addEventListener('input', function () {
-          clearTimeout(timer);
-          timer = setTimeout(function () {
-            var st = products();
-            st.last = st.last || {};
-            st.last[PAGE] = collectState();
-            saveStore(st);
-          }, 400);
-        });
-      }
+    if (!hasCalcParams) {
+      var timer = null;
+      var scheduleAutoSave = function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          var st = products();
+          st.last = st.last || {};
+          st.last[PAGE] = collectState();
+          saveStore(st);
+        }, 400);
+      };
+      inputsArea.addEventListener('input', scheduleAutoSave);
+      inputsArea.addEventListener('change', scheduleAutoSave);
     }
   });
   // i18n sets the language after this script runs, so refresh the list it

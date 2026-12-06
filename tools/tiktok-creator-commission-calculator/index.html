@@ -14,11 +14,11 @@
 <meta property="og:site_name" content="TTCalc" />
 <meta property="og:image" content="https://ttcalc.shop/assets/images/og-default.jpg" />
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
-<link rel="preload" href="/assets/css/design-tokens.css" as="style" />
-<link rel="stylesheet" href="/assets/css/design-tokens.css" />
-<link rel="preload" href="/assets/css/site.css" as="style" />
+<link rel="preload" href="/assets/css/design-tokens.css?v=20261206" as="style" />
+<link rel="stylesheet" href="/assets/css/design-tokens.css?v=20261206" />
+<link rel="preload" href="/assets/css/site.css?v=20261206" as="style" />
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed-mode');</script>
-<link rel="stylesheet" href="/assets/css/site.css" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261206" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -112,9 +112,10 @@
 <meta name="twitter:description" content="What commission can your product afford? Work backwards from COGS, fees and target margin to a maximum creator rate, with a 0-20% scenario table.">
 <meta name="twitter:image" content="https://ttcalc.shop/assets/images/og-default.jpg">
   <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#08090a" />
+<meta name="theme-color" content="#F8F9FA" />
 </head>
 <body class="tool-calc">
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
 <header class="site-header">
   <div class="container header-inner">
@@ -163,12 +164,12 @@
 
           <div class="calc-field">
             <label for="sale" data-i18n="calc.salePrice">Sale price (USD)</label>
-            <input type="number" id="sale" value="29.99" step="0.01" />
+            <input type="number" id="sale" value="29.99" step="0.01" min="0" />
           </div>
 
           <div class="calc-field">
             <label for="cogs" data-i18n="calc.label.cogs">Product cost (COGS)</label>
-            <input type="number" id="cogs" value="6.50" step="0.01" />
+            <input type="number" id="cogs" value="6.50" step="0.01" min="0" />
           </div>
 
           <div class="calc-field">
@@ -243,7 +244,7 @@
 
           <div class="calc-field">
             <label for="ship" data-i18n="calc.label.yourShipping">Your shipping cost (per unit)</label>
-            <input type="number" id="ship" value="3.00" step="0.01" />
+            <input type="number" id="ship" value="3.00" step="0.01" min="0" />
           </div>
 
           <div class="calc-field">
@@ -344,17 +345,17 @@
 
                     <div class="calc-affiliate-box">
             <div class="calc-affiliate-badge">
-              <span class="calc-affiliate-icon">★</span>
+              <span class="calc-affiliate-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
               <span data-i18n="tools.creatorComm.affBadge">Creator Outreach Database</span>
             </div>
             <p class="calc-affiliate-text" data-i18n="tools.creatorComm.affText">
               Find active TikTok creators who already sell products in this category at your target commission rate.
             </p>
             <a class="calc-affiliate-btn" href="https://www.fastmoss.com/dashboard?refCode=PC0491" target="_blank" rel="sponsored noopener">
-              <span data-i18n="tools.creatorComm.affBtn">★ Search 1M+ Creators on FastMoss (Code: PC0491)</span>
+              <span data-i18n="tools.creatorComm.affBtn">Search 1M+ Creators on FastMoss (Code: PC0491)</span>
               <span class="calc-affiliate-arrow">&#8594;</span>
             </a>
-            <span class="calc-affiliate-disc" data-i18n="calc.aff.disclosure">★ Partner disclosure: Free trial with code PC0491. We may earn a commission if you subscribe.</span>
+            <span class="calc-affiliate-disc" data-i18n="calc.aff.disclosure">Partner disclosure: Free trial with code PC0491. We may earn a commission if you subscribe.</span>
           </div>
 
           <p class="source-note rate-version" data-i18n-html="tools.cc.sourceLine">Official commission range (1%&ndash;80%): <a href="https://ads.tiktok.com/resources/help/article/about-setting-different-affiliate-commission-rates-for-tiktok-shop-ads" target="_blank" rel="noopener">TikTok Ads help center</a> &middot; referral fee effective 2024-04-01 &middot; FBT rate card effective 2026-11-01 &middot; last checked by hand 2026-11-21 &middot; Sources: <a href="https://seller.tiktokglobalshop.com/university/essay?knowledge_id=140687984494338&amp;role=1&amp;shop_region=US" target="_blank" rel="noopener">US commission policy</a>, <a href="https://seller-us.tiktok.com/university/essay?knowledge_id=3507056320268087" target="_blank" rel="noopener">FBT rate card</a></p>
@@ -426,6 +427,7 @@
         <span class="section-tag" data-i18n="seclabel.02rates">02 / rates</span>
       </div>
       <p class="section-lede" data-i18n-html="tools.cc.ratesLede">TikTok's Ads help center states the rule in one sentence: <strong>&ldquo;You can set a commission rate from 1% and 80%.&rdquo;</strong> It also confirms that a Targeted rate overrides the Open rate on the same product. That is the entire official guidance on numbers &mdash; TikTok publishes no average, no recommended rate, and no category table.</p>
+      <div class="table-scroll">
       <table class="data-table">
         <thead>
           <tr><th data-i18n="tools.cc.thRef">Reference point</th><th data-i18n="tools.sto.thRate">Rate</th><th data-i18n="calc.roas.row.status">Status</th></tr>
@@ -439,6 +441,7 @@
           <tr><td data-i18n="tools.cc.refElectronics">Electronics (typical)</td><td>5&ndash;10%</td><td data-i18n="tools.cc.refFashionSrc">Third-party ranges</td></tr>
         </tbody>
       </table>
+      </div>
       <div class="tool-prose">
         <p data-i18n-html="tools.cc.p.benchmark">Treat any precise average you see &mdash; ours included &mdash; as a benchmark, not a rule. The rate that matters is the one your own unit economics produce above. The full breakdown of plan mechanics, clawbacks and rate strategy is in the <a href="/blog/tiktok-shop-affiliate-program-2026/">affiliate program guide</a>.</p>
       </div>
@@ -537,7 +540,7 @@
       <div class="footer-brand">
         <a class="logo" href="/"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
         <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
-        <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+        <p class="footer-privacy-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="footer.privacyBadge">100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</span></p>
       </div>
       <div class="footer-col">
         <h4 data-i18n="footer.tools">Tools</h4>
@@ -586,13 +589,13 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/fbt-rates.js?v=20261121d"></script>
-<script defer src="/assets/js/rates.js?v=20261121d"></script>
-<script defer src="/assets/js/tiktok-creator-commission-calculator.js"></script>
-<script defer src="/assets/js/consent.js?v=20261125"></script>
-<script defer src="/assets/js/translations.js?v=20261125"></script>
-<script defer src="/assets/js/i18n.js?v=20261120b"></script>
-<script defer src="/assets/js/ux.js?v=20261201b"></script>
-<script defer src="/assets/js/workspace.js"></script>
+<script defer src="/assets/js/fbt-rates.js?v=20261206"></script>
+<script defer src="/assets/js/rates.js?v=20261206"></script>
+<script defer src="/assets/js/tiktok-creator-commission-calculator.js?v=20261206"></script>
+<script defer src="/assets/js/consent.js?v=20261206"></script>
+<script defer src="/assets/js/translations.js?v=20261206"></script>
+<script defer src="/assets/js/i18n.js?v=20261206"></script>
+<script defer src="/assets/js/ux.js?v=20261206"></script>
+<script defer src="/assets/js/workspace.js?v=20261206"></script>
 </body>
 </html>

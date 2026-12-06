@@ -8,27 +8,27 @@
 <meta name="description" content="Free TikTok Shop profit OS: 9 browser-based calculators for referral fees, FBT, creator commissions, break-even ROAS, landed cost, and multi-SKU batches." />
 <meta name="keywords" content="tiktok shop fee calculator, profit calculator, roas calculator, landed cost calculator, batch profit calculator, tiktok vs amazon" />
 <meta name="author" content="L.D. Studio" />
-<meta name="date" content="2026-11-01" scheme="YYYY-MM-DD" />
-<meta http-equiv="last-modified" content="2026-11-01" />
+<meta name="date" content="2026-12-06" scheme="YYYY-MM-DD" />
+<meta http-equiv="last-modified" content="2026-12-06" />
 <link rel="canonical" href="https://ttcalc.shop/" />
-<meta property="og:title" content="TTCalc: TikTok Shop Fee, Profit, ROAS &amp; Landed Cost Calculators (Nov 2026)" />
+<meta property="og:title" content="TTCalc: TikTok Shop Fee, Profit, ROAS &amp; Landed Cost Calculators (2026)" />
 <meta property="og:description" content="Professional unit economics and profit OS for TikTok Shop: fee calculator, profit calculator, ROAS calculator, landed cost radar, and multi-SKU batch analysis." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://ttcalc.shop/" />
 <meta property="og:site_name" content="TTCalc" />
 <meta property="og:image" content="https://ttcalc.shop/assets/images/og-default.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="TTCalc: TikTok Shop Fee, Profit, ROAS &amp; Landed Cost Calculators (Nov 2026)" />
+<meta name="twitter:title" content="TTCalc: TikTok Shop Fee, Profit, ROAS &amp; Landed Cost Calculators (2026)" />
 <meta name="twitter:description" content="Professional unit economics and profit OS for TikTok Shop: fee calculator, profit calculator, ROAS calculator, landed cost radar, and multi-SKU batch analysis." />
 <meta name="twitter:image" content="https://ttcalc.shop/assets/images/og-default.jpg" />
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
-<link rel="preload" href="/assets/css/design-tokens.css" as="style" />
-<link rel="stylesheet" href="/assets/css/design-tokens.css" />
-<link rel="preload" href="/assets/css/site.css" as="style" />
-<link rel="preload" href="/assets/css/home-v5.css?v=20260830-motion2" as="style" />
-<link rel="stylesheet" href="/assets/css/site.css" />
-<link rel="stylesheet" href="/assets/css/home-v5.css?v=20260830-motion2" />
-<meta name="theme-color" content="#08090a" />
+<link rel="preload" href="/assets/css/design-tokens.css?v=20261206" as="style" />
+<link rel="stylesheet" href="/assets/css/design-tokens.css?v=20261206" />
+<link rel="preload" href="/assets/css/site.css?v=20261206" as="style" />
+<link rel="preload" href="/assets/css/home-v5.css?v=20261206" as="style" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261206" />
+<link rel="stylesheet" href="/assets/css/home-v5.css?v=20261206" />
+<meta name="theme-color" content="#F8F9FA" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 <script type="application/ld+json">
@@ -98,7 +98,7 @@
       "name": "Why is my TikTok Shop profit different from the Seller Center dashboard?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The TikTok dashboard shows the gross amount after commission, but does not separately subtract fulfillment, cross-border fees, or creator commission. Once those are included, real take-home is typically 10-15% lower."
+        "text": "The TikTok dashboard shows the gross amount after commission, but does not separately subtract fulfillment, cross-border fees, or creator commission. Once those are included, real take-home is typically 10–15% lower."
       }
     },
     {
@@ -107,6 +107,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. TikTok's published commission policy documents one commission (6%, 5% for select categories) and lists no separate transaction or processing charge. FBT fulfillment, cross-border fees, and creator commission can be added on top. A $30 product with FBT and 10% creator commission can reach a 31.1% total fee stack."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I pay creator commission on top of TikTok’s fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Creator commission is paid from your profit and stacks on top of referral and fulfillment costs. That is why the calculator separates each fee instead of showing one blended number."
       }
     },
     {
@@ -121,14 +129,17 @@
 }
 </script>
 <meta name="google-site-verification" content="google549b561c38ba8bae" />
-
 </head>
-<body class="home home-v5">
+<body class="home">
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+
 <header class="site-header">
   <div class="container header-inner">
-    <a href="/" class="logo">
-      <img src="/assets/images/logo.svg" alt="" />
+    <a href="/" class="brand">
+      <span class="brand-mark brand-badge" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h3M8 16h3M15 12v4"/></svg>
+      </span>
       <span>TTCalc</span>
     </a>
     <nav class="main-nav" aria-label="Primary">
@@ -140,336 +151,384 @@
       <a href="/tools/tiktok-landed-cost-calculator/" data-i18n="nav.landed">Landed Cost</a>
       <a href="/tools/tiktok-vs-amazon/" data-i18n="nav.vsAmazon">vs Amazon FBA</a>
       <a href="/blog/" data-i18n="nav.blog">Blog</a>
-      <button id="lang-toggle" class="lang-toggle" aria-label="切换到中文">中文</button>
+      <a class="nav-cta" href="/go/extension" target="_blank" rel="nofollow noopener" style="display:inline-flex;align-items:center;gap:6px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+        <span data-i18n="hero.ext">Free Chrome Extension</span>
+      </a>
+      <button type="button" id="lang-toggle" class="lang-toggle" aria-label="切换到中文">中文</button>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="v5-hero">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-status" data-i18n="hero.status">US Rate Card: Nov 1, 2026 (Checked Nov 21) · $0 Ad-Free</div>
+        <h1>
+          <span data-i18n="hero.title1">Know your real TikTok Shop profit.</span>
+          <em data-i18n="hero.title2">Before you source.</em>
+        </h1>
+        <p class="hero-lede" data-i18n="hero.lede">Professional unit economics and profit OS for TikTok Shop: line-by-line fees, GMV Max break-even ROAS, DDP landed cost &amp; tariff radar, and multi-SKU batch analysis. Nine focused financial tools — One Profit OS for TikTok Shop.</p>
+        <div class="hero-actions">
+          <a id="ctaFullProfit" class="btn btn-primary" href="/tools/tiktok-profit-calculator/" data-i18n="hero.cta1">Calculate Unit Profit</a>
+          <a class="btn btn-secondary" href="/blog/tiktok-shop-fees-statistics-2026/" data-i18n="hero.ctaHub">2026 Statistics Hub</a>
+          <a class="btn btn-secondary" href="/go/extension" target="_blank" rel="nofollow noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+            <span data-i18n="hero.ext">Free Chrome Extension</span>
+          </a>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <span class="hero-metric-val num" data-i18n="hero.m1Val">24 Tiers</span>
+            <span class="hero-metric-lbl" data-i18n="hero.m1Lbl">FBT 4 oz to 150 lb</span>
+          </div>
+          <div>
+            <span class="hero-metric-val num" data-i18n="hero.m2Val">6% / 5%</span>
+            <span class="hero-metric-lbl" data-i18n="hero.m2Lbl">Referral ($0 txn fee)</span>
+          </div>
+          <div>
+            <span class="hero-metric-val num" data-i18n="hero.m3Val">100% Local</span>
+            <span class="hero-metric-lbl" data-i18n="hero.m3Lbl">Private browser math</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="workbench" aria-label="Interactive TikTok Shop Profit Workbench">
+        <div class="wb-head">
+          <strong data-i18n="wb.title">3-Second Unit Economics Workbench</strong>
+          <span data-i18n="wb.schedule">US Seller Center Schedule</span>
+        </div>
+        <div class="wb-body">
+          <div class="wb-inputs">
+            <div class="wb-field">
+              <label for="d1Price" data-i18n="wb.price">Sale Price ($)</label>
+              <input id="d1Price" type="number" value="29.99" step="0.01" min="0" />
+            </div>
+            <div class="wb-field">
+              <label for="d1Cogs" data-i18n="wb.cogs">Unit COGS ($)</label>
+              <input id="d1Cogs" type="number" value="6.50" step="0.01" min="0" />
+            </div>
+            <div class="wb-field full">
+              <label for="d1Cat" data-i18n="wb.cat">Category Referral Fee</label>
+              <select id="d1Cat">
+                <option value="6" selected data-i18n="wb.catStd">Standard Categories (6% · $0 txn)</option>
+                <option value="5" data-i18n="wb.catJewel">Fine Jewelry &amp; Pre-Owned (5%)</option>
+              </select>
+            </div>
+            <div class="wb-field full">
+              <label for="d1Fbt" data-i18n="wb.fbt">FBT Fulfillment Tier (Single Unit)</label>
+              <select id="d1Fbt">
+                <option value="4.28" data-tier="0" data-i18n="calc.tier.le4oz">&le;4 oz ($4.28)</option>
+                <option value="4.52" data-tier="1" selected data-i18n="calc.tier.4to8oz">4–8 oz ($4.52)</option>
+                <option value="4.70" data-tier="2" data-i18n="calc.tier.8to12oz">8–12 oz ($4.70)</option>
+                <option value="5.10" data-tier="3" data-i18n="calc.tier.12to16oz">12–16 oz ($5.10)</option>
+                <option value="5.71" data-tier="4" data-i18n="calc.tier.1to2lb">1–2 lb ($5.71)</option>
+                <option value="6.27" data-tier="5" data-i18n="calc.tier.2to3lb">2–3 lb ($6.27)</option>
+                <option value="6.92" data-tier="6" data-i18n="calc.tier.3to4lb">3–4 lb ($6.92)</option>
+                <option value="7.66" data-tier="7" data-i18n="calc.tier.4to5lb">4–5 lb ($7.66)</option>
+                <option value="8.58" data-tier="8" data-i18n="calc.tier.5to6lb">5–6 lb ($8.58)</option>
+                <option value="8.88" data-tier="9" data-i18n="calc.tier.6to7lb">6–7 lb ($8.88)</option>
+                <option value="9.22" data-tier="10" data-i18n="calc.tier.7to8lb">7–8 lb ($9.22)</option>
+                <option value="9.42" data-tier="11" data-i18n="calc.tier.8to9lb">8–9 lb ($9.42)</option>
+                <option value="9.63" data-tier="12" data-i18n="calc.tier.9to10lb">9–10 lb ($9.63)</option>
+                <option value="10.64" data-tier="13" data-i18n="calc.tier.10to11lb">10–11 lb ($10.64)</option>
+                <option value="10.75" data-tier="14" data-i18n="calc.tier.11to12lb">11–12 lb ($10.75)</option>
+                <option value="10.98" data-tier="15" data-i18n="calc.tier.12to13lb">12–13 lb ($10.98)</option>
+                <option value="11.44" data-tier="16" data-i18n="calc.tier.13to14lb">13–14 lb ($11.44)</option>
+                <option value="11.85" data-tier="17" data-i18n="calc.tier.14to15lb">14–15 lb ($11.85)</option>
+                <option value="12.67" data-tier="18" data-i18n="calc.tier.15to16lb">15–16 lb ($12.67)</option>
+                <option value="14.50" data-tier="19" data-i18n="calc.tier.16to20lb">16–20 lb (Large: $14.50)</option>
+                <option value="18.50" data-tier="20" data-i18n="calc.tier.20to30lb">20–30 lb (Large: $18.50)</option>
+                <option value="26.50" data-tier="21" data-i18n="calc.tier.30to50lb">30–50 lb (Large: $26.50)</option>
+                <option value="34.50" data-tier="22" data-i18n="calc.tier.50to70lb">50–70 lb (Large: $34.50)</option>
+                <option value="55.00" data-tier="23" data-i18n="calc.tier.70to150lb">70–150 lb (Heavy/Bulky: $55.00)</option>
+              </select>
+            </div>
+            <div class="wb-field">
+              <label for="d1Creator" data-i18n="wb.creator">Creator (%)</label>
+              <input id="d1Creator" type="number" value="10" step="1" min="0" max="80" />
+            </div>
+            <div class="wb-field">
+              <label for="d1Return" data-i18n="wb.returnRate">Return Rate (%)</label>
+              <input id="d1Return" type="number" value="5" step="1" min="0" max="50" />
+            </div>
+          </div>
+
+          <div class="wb-output">
+            <div class="verdict-box">
+              <div>
+                <span class="verdict-title" data-i18n="wb.netLbl">Pre-Ad Net Profit / Unit</span>
+                <span class="verdict-num" id="d1Net">$13.96</span>
+              </div>
+              <span class="verdict-pill" id="d1Badge">46.5% Margin · 2.15x BE ROAS</span>
+            </div>
+
+            <div class="ledger-rows">
+              <div class="ledger-row is-deduct">
+                <span><span data-i18n="wb.refLbl">Referral Fee</span> (<span id="d1CatLbl" class="num">6%</span>)</span>
+                <span class="val" id="d1RefVal">-$1.80</span>
+              </div>
+              <div class="ledger-row is-deduct">
+                <span data-i18n="wb.fbtLbl">FBT Fulfillment</span>
+                <span class="val" id="d1FbtVal">-$4.52</span>
+              </div>
+              <div class="ledger-row is-deduct">
+                <span><span data-i18n="wb.creLbl">Creator Commission</span> (<span id="d1CreLbl" class="num">10%</span>)</span>
+                <span class="val" id="d1CreVal">-$3.00</span>
+              </div>
+              <div class="ledger-row is-deduct">
+                <span data-i18n="wb.retLbl">Expected Return Impact</span>
+                <span class="val" id="d1RetVal">-$0.22</span>
+              </div>
+              <div class="ledger-row">
+                <span data-i18n="wb.cogsLbl">Unit COGS</span>
+                <span class="val" id="d1CogsVal">-$6.50</span>
+              </div>
+            </div>
+
+            <div class="waterfall-wrap">
+              <div class="waterfall-bar" aria-label="Unit Revenue Split">
+                <div class="wf-seg wf-plat" id="d1BarPlat" style="width:21.8%"></div>
+                <div class="wf-seg wf-cre" id="d1BarCre" style="width:10.0%"></div>
+                <div class="wf-seg wf-cogs" id="d1BarCogs" style="width:21.7%"></div>
+                <div class="wf-seg wf-prof" id="d1BarProf" style="width:46.5%"></div>
+              </div>
+              <div class="waterfall-legend">
+                <span><i class="wf-dot wf-plat"></i><span data-i18n="wb.legPlat">Platform + Returns</span></span>
+                <span><i class="wf-dot wf-cre"></i><span data-i18n="wb.legCre">Creator</span></span>
+                <span><i class="wf-dot wf-cogs"></i><span data-i18n="wb.legCogs">COGS</span></span>
+                <span><i class="wf-dot wf-prof"></i><span data-i18n="wb.legProf">Pre-Ad Profit</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="wb-foot">
+          <span class="mono" data-i18n="wb.footNote">Includes 20% refund admin ($5 cap) + $0.70 FBT return handling</span>
+          <a id="d1CarryLink" href="/tools/tiktok-profit-calculator/" data-i18n="wb.carryCta">Add Ad Spend &amp; Storage &rarr;</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-white section-reveal" id="tools">
     <div class="container">
-      <div class="v5-hero-grid">
+      <div class="sec-head">
         <div>
-          <span class="v5-kicker" data-i18n="hero.eyebrow">November 2026 verified rates · 100% In-Browser Privacy · Zero Ads</span>
-          <h1 class="v5-hero-title">
-            <span data-i18n="hero.title1">Know your real TikTok Shop profit.</span>
-            <em data-i18n="hero.title2">Before you source.</em>
-          </h1>
-          <p class="v5-hero-copy" data-i18n="hero.lede">Professional unit economics and profit OS for TikTok Shop: line-by-line fees, GMV Max break-even ROAS, DDP landed cost &amp; tariff radar, and multi-SKU batch analysis. Nine focused financial tools — One Profit OS for TikTok Shop.</p>
-          <div class="v5-actions">
-            <a href="/tools/tiktok-profit-calculator/" class="v5-btn v5-btn-primary" data-i18n="hero.cta1">Calculate Unit Profit</a>
-            <a href="/tools/tiktok-batch-calculator/" class="v5-btn v5-btn-ghost" data-i18n="nav.batch">Multi-SKU Batch Mode</a>
-            <a href="/go/extension" target="_blank" rel="nofollow noopener" class="v5-btn v5-btn-ghost" style="border-color:rgba(56,189,248,0.38); color:#38bdf8;" data-i18n="hero.ext">🧩 Free Chrome Extension &nearr;</a>
-          </div>
-          <p class="v5-hero-note">
-            <span data-i18n="hero.byline">By</span> <a href="/about/" data-i18n="footer.about" rel="author">L.D. Studio</a> &middot; <span data-i18n="hero.updated">Rates verified November 2026 · 100% Ad-Free</span>
-          </p>
+          <h2 data-i18n="tools.headline">Every financial decision before you source.</h2>
+          <p data-i18n="tools.sub">Nine focused financial tools — One Profit OS for TikTok Shop. 100% computed inside your browser memory.</p>
         </div>
-        <aside class="v5-preview" aria-label="TikTok Shop single-unit financial engine preview">
-          <div class="v5-preview-media" style="background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); display:flex; flex-direction:column; justify-content:center; padding:28px 24px; box-sizing:border-box;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-              <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#00d26a; font-weight:700;" data-i18n="home.preview.badge">TTS Profit OS &middot; November 2026</span>
-              <span style="font-size:11px; color:#94a3b8; font-family:var(--font-mono);" data-i18n="home.preview.privacy">100% In-Browser</span>
-            </div>
-            <strong style="color:#fff; font-size:1.35rem; line-height:1.25; margin-bottom:6px; font-family:var(--font-display);" data-i18n="home.preview.title">Single-Unit Financial Engine</strong>
-            <span style="color:#94a3b8; font-size:13px;" data-i18n="home.preview.subtitle">Model referral fees, FBT weight tiers, ad spend &amp; landed costs in real time.</span>
+        <a class="sec-link" href="/tools/" data-i18n="dir.openHub">Open Tool Hub &rarr;</a>
+      </div>
+      <div class="tool-directory dir-grid">
+        <a class="dir-item" href="/tools/tiktok-fee-calculator/">
+          <span class="dir-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h4M8 16h6"/></svg></span>
+          <div>
+            <h3 data-i18n="tool.1.title">TikTok Shop Fee Calculator</h3>
+            <p data-i18n="tool.1.desc">Full fee breakdown: referral fee, fulfillment, creator commission, and fixed costs. See what TikTok actually takes.</p>
           </div>
-          <div class="v5-preview-body">
-            <div class="v5-preview-label">
-              <span data-i18n="home.preview.example">$29.99 product example</span>
-              <span data-i18n="home.preview.updated">2026 rates</span>
-            </div>
-            <div class="v5-preview-row"><span data-i18n="home.preview.sale">Sale price</span><span>$29.99</span></div>
-            <div class="v5-preview-row"><span data-i18n="home.preview.platform">Platform fees (6% + FBT)</span><span>&minus;$6.32</span></div>
-            <div class="v5-preview-row"><span data-i18n="home.preview.creator">Creator commission (10%)</span><span>&minus;$3.00</span></div>
-            <div class="v5-preview-row"><span data-i18n="home.preview.cogs">COGS + shipping</span><span>&minus;$9.50</span></div>
-            <div class="v5-preview-result">
-              <span data-i18n="home.preview.net">Net profit / unit</span>
-              <span>$11.17</span>
-            </div>
+          <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="dir-item" href="/tools/tiktok-profit-calculator/">
+          <span class="dir-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg></span>
+          <div>
+            <h3 data-i18n="tool.2.title">TikTok Shop Profit Calculator</h3>
+            <p data-i18n="tool.2.desc">Enter cost and shipping to calculate net profit per unit after every TikTok fee. Margin and ROI update live.</p>
           </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="v5-strip" aria-label="Quick tool links">
-    <div class="container">
-      <div class="v5-strip-grid">
-        <a class="v5-strip-card" href="/tools/tiktok-fee-calculator/">
-          <span data-i18n="home.quick.price">Price a product</span>
-          <span aria-hidden="true">&rarr;</span>
+          <span class="dir-arrow" aria-hidden="true">&rarr;</span>
         </a>
-        <a class="v5-strip-card" href="/tools/tiktok-profit-calculator/">
-          <span data-i18n="home.quick.margin">Protect margin</span>
-          <span aria-hidden="true">&rarr;</span>
+        <a class="dir-item" href="/tools/tiktok-roas-calculator/">
+          <span class="dir-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg></span>
+          <div>
+            <h3 data-i18n="tool.4.title">TikTok Shop ROAS Calculator</h3>
+            <p data-i18n="tool.4.desc">Find your break-even ROAS after every fee, then see net profit per unit and per month at your reported ROAS.</p>
+          </div>
+          <span class="dir-arrow" aria-hidden="true">&rarr;</span>
         </a>
-        <a class="v5-strip-card" href="/tools/tiktok-vs-amazon/">
-          <span data-i18n="home.quick.compare">Compare with FBA</span>
-          <span aria-hidden="true">&rarr;</span>
+        <a class="dir-item" href="/tools/tiktok-fbt-calculator/">
+          <span class="dir-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v9"/></svg></span>
+          <div>
+            <h3 data-i18n="tools.fbt.h1">TikTok Shop FBT Fee Calculator</h3>
+            <p data-i18n="tool.fbt.desc">Compute FBT chargeable weight under the &divide;166 rule, match your 4 oz&ndash;150 lb tier, and compare FBT vs self-ship vs 3PL.</p>
+          </div>
+          <span class="dir-arrow" aria-hidden="true">&rarr;</span>
         </a>
-        <a class="v5-strip-card" href="/tools/tiktok-batch-calculator/">
-          <span data-i18n="home.quick.photos">Multi-SKU Batch</span>
-          <span aria-hidden="true">&rarr;</span>
+        <a class="dir-item" href="/tools/tiktok-fbt-storage-calculator/">
+          <span class="dir-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></span>
+          <div>
+            <h3 data-i18n="tools.sto.h1">FBT Storage Fee Calculator</h3>
+            <p data-i18n="tool.sto.desc">Model daily storage cost per cubic foot across all 8 age tiers (first 60 days free, then $0.03&ndash;$0.27/cu ft/day).</p>
+          </div>
+          <span class="dir-arrow" aria-hidden="true">&rarr;</span>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="v5-section" id="tools">
-    <div class="container">
-      <div class="v5-section-head">
-        <span class="v5-eyebrow" data-i18n="tools.title">Nine focused financial tools.</span>
-        <h2 class="v5-section-title" data-i18n="tools.headline">Every financial decision before you source.</h2>
-        <p class="v5-section-copy" data-i18n="tools.sub">Nine focused financial tools — One Profit OS for TikTok Shop. 100% computed inside your browser memory.</p>
-      </div>
-      <div class="v5-tools-grid">
-        <a class="v5-tool" href="/tools/tiktok-fee-calculator/" data-reveal>
-          <span class="v5-tool-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h3M8 16h3M15 12v4"/></svg>
-          </span>
-          <h3 data-i18n="tool.1.title">TikTok Shop Fee Calculator</h3>
-          <p data-i18n="tool.1.desc">Full fee breakdown: referral fee, fulfillment, creator commission, and fixed costs. See what TikTok actually takes.</p>
-          <span class="v5-tool-link"><span data-i18n="tool.1.cta">Open calculator</span><span aria-hidden="true">&rarr;</span></span>
+        <a class="dir-item" href="/tools/tiktok-creator-commission-calculator/">
+          <span class="dir-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 20a7 7 0 0 1 14 0M19 8v6M22 11h-6"/></svg></span>
+          <div>
+            <h3 data-i18n="tools.cc.h1">Creator Commission Calculator</h3>
+            <p data-i18n="tool.cc.desc">Work backwards from your cost stack and target margin to the highest affiliate commission rate (1&ndash;80%) you can afford.</p>
+          </div>
+          <span class="dir-arrow" aria-hidden="true">&rarr;</span>
         </a>
-        <a class="v5-tool" href="/tools/tiktok-profit-calculator/" data-reveal>
-          <span class="v5-tool-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-5 3 3 5-7"/></svg>
-          </span>
-          <h3 data-i18n="tool.2.title">TikTok Shop Profit Calculator</h3>
-          <p data-i18n="tool.2.desc">Enter cost and shipping to calculate net profit per unit after every TikTok fee. Margin and ROI update live.</p>
-          <span class="v5-tool-link"><span data-i18n="tool.2.cta">Calculate profit</span><span aria-hidden="true">&rarr;</span></span>
+        <a class="dir-item" href="/tools/tiktok-batch-calculator/">
+          <span class="dir-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span>
+          <div>
+            <h3 data-i18n="tool.5.title">Multi-SKU Batch Profit Calculator</h3>
+            <p data-i18n="tool.5.desc">Import up to 100+ SKUs via CSV. Instantly compute net profit, margins, and GMV Max break-even ROAS across your entire catalog 100% in-browser.</p>
+          </div>
+          <span class="dir-arrow" aria-hidden="true">&rarr;</span>
         </a>
-        <a class="v5-tool" href="/tools/tiktok-creator-commission-calculator/" data-reveal>
-          <span class="v5-tool-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-          </span>
-          <h3 data-i18n="tools.cc.h1">Creator Commission Calculator</h3>
-          <p data-i18n="tool.cc.desc">Work backwards from your cost stack and target margin to the highest affiliate commission rate (1&ndash;80%) you can afford.</p>
-          <span class="v5-tool-link"><span data-i18n="tool.cc.cta">Find max commission</span><span aria-hidden="true">&rarr;</span></span>
+        <a class="dir-item" href="/tools/tiktok-landed-cost-calculator/">
+          <span class="dir-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+          <div>
+            <h3 data-i18n="tool.6.title">Landed Cost &amp; Tariff Calculator</h3>
+            <p data-i18n="tool.6.desc">MFN, Section 301 and Section 232 duties down to a per-unit landed cost. Model the 178 Section 301 exclusions extended through January 9, 2027 with duty rates you enter yourself.</p>
+          </div>
+          <span class="dir-arrow" aria-hidden="true">&rarr;</span>
         </a>
-        <a class="v5-tool" href="/tools/tiktok-fbt-calculator/" data-reveal>
-          <span class="v5-tool-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
-          </span>
-          <h3 data-i18n="tools.fbt.h1">TikTok Shop FBT Fee Calculator</h3>
-          <p data-i18n="tool.fbt.desc">Compute FBT chargeable weight under the &divide;166 rule, match your 4 oz&ndash;150 lb tier, and compare FBT vs self-ship vs 3PL.</p>
-          <span class="v5-tool-link"><span data-i18n="tool.fbt.cta">Check FBT tier</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/tools/tiktok-fbt-storage-calculator/" data-reveal>
-          <span class="v5-tool-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
-          </span>
-          <h3 data-i18n="tools.sto.h1">FBT Storage Fee Calculator</h3>
-          <p data-i18n="tool.sto.desc">Model daily storage cost per cubic foot across all 8 age tiers (first 60 days free, then $0.03&ndash;$0.27/cu ft/day).</p>
-          <span class="v5-tool-link"><span data-i18n="tool.sto.cta">Model storage cost</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/tools/tiktok-roas-calculator/" data-reveal>
-          <span class="v5-tool-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/><circle cx="12" cy="12" r="2"/></svg>
-          </span>
-          <h3 data-i18n="tool.4.title">TikTok Shop ROAS Calculator</h3>
-          <p data-i18n="tool.4.desc">Find your break-even ROAS after every fee, then see net profit per unit and per month at your reported ROAS.</p>
-          <span class="v5-tool-link"><span data-i18n="tool.4.cta">Check your ROAS</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/tools/tiktok-batch-calculator/" data-reveal>
-          <span class="v5-tool-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </span>
-          <h3 data-i18n="tool.5.title">Multi-SKU Batch Profit Calculator</h3>
-          <p data-i18n="tool.5.desc">Import up to 100+ SKUs via CSV. Instantly compute net profit, margins, and GMV Max break-even ROAS across your entire catalog 100% in-browser.</p>
-          <span class="v5-tool-link"><span data-i18n="tool.5.cta">Open batch mode</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/tools/tiktok-landed-cost-calculator/" data-reveal>
-          <span class="v5-tool-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          </span>
-          <h3 data-i18n="tool.6.title">Landed Cost &amp; Tariff Calculator</h3>
-          <p data-i18n="tool.6.desc">MFN, Section 301 and Section 232 duties down to a per-unit landed cost. Model the 178 Section 301 exclusions extended through January 9, 2027 with duty rates you enter yourself.</p>
-          <span class="v5-tool-link"><span data-i18n="tool.6.cta">Calculate landed cost</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/tools/tiktok-vs-amazon/" data-reveal>
-          <span class="v5-tool-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg>
-          </span>
-          <h3 data-i18n="tool.3.title">TikTok Shop vs Amazon FBA</h3>
-          <p data-i18n="tool.3.desc">Same product, two platforms. Compare net profit side by side and see which marketplace pays more per unit.</p>
-          <span class="v5-tool-link"><span data-i18n="tool.3.cta">Compare platforms</span><span aria-hidden="true">&rarr;</span></span>
+        <a class="dir-item featured-span" href="/tools/tiktok-vs-amazon/">
+          <span class="dir-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></span>
+          <div>
+            <h3 data-i18n="tool.3.title">TikTok Shop vs Amazon FBA</h3>
+            <p data-i18n="tool.3.desc">Same product, two platforms. Compare net profit side by side and see which marketplace pays more per unit.</p>
+          </div>
+          <span class="dir-arrow" aria-hidden="true">&rarr;</span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="v5-section v5-section-alt" id="fee-reality">
-    <div class="container">
-      <div class="v5-section-head">
-        <span class="v5-eyebrow" data-i18n="section.eyebrow">Hidden fee stack</span>
-        <h2 class="v5-section-title" data-i18n="section.title">What you actually pay TikTok.</h2>
-        <p class="v5-section-copy" data-i18n="section.sub">The 6% seller-center number is only the headline. The real cost appears when fulfillment and creator commission are included.</p>
-      </div>
-      <div class="v5-facts">
-        <article class="v5-fact-main" data-reveal>
-          <span class="v5-fact-number" data-i18n="home.fact32.label">Real stack example</span>
-          <div class="v5-fact-big">31.1%</div>
-          <h3 data-i18n="home.fact32.title">The example most sellers miss.</h3>
-          <p data-i18n="home.fact32.body">A $30 product with FBT and a 10% creator commission can carry a $9.32 total fee stack. That is 31.1%, not 6%.</p>
-        </article>
-        <div class="v5-fact-list">
-          <article class="v5-fact" data-reveal>
-            <span class="v5-fact-number" data-i18n="card.2.title">FBT fulfillment</span>
-            <h3>$4.28+</h3>
-            <p data-i18n="card.2.body">Fulfilled by TikTok. $4.28&ndash;$12.67 standard (up to $55.00 for 150 lb oversize tiers). Rates verified November 1, 2026.</p>
-          </article>
-          <article class="v5-fact" data-reveal>
-            <span class="v5-fact-number" data-i18n="card.3.title">Cross-border fee.</span>
-            <h3>~1%</h3>
-            <p data-i18n="card.3.body">International orders add roughly 1%. This applies when seller and buyer are in different countries.</p>
-          </article>
-          <article class="v5-fact" data-reveal>
-            <span class="v5-fact-number" data-i18n="card.4.title">Creator commission.</span>
-            <h3>1&ndash;80%</h3>
-            <p data-i18n="card.4.body">If you work with TikTok creators or affiliates, this comes from your profit and stacks on top of platform fees.</p>
-          </article>
+  <section class="section section-reveal" id="fee-reality">
+    <div class="container reality-grid">
+      <div class="reality-card" id="realityCard">
+        <div class="reality-card-head">
+          <div class="reality-big">
+            <strong class="num" id="realityPct">31.1%</strong>
+            <span data-i18n="reality.bigDesc">Total fee stack on a typical $30 SKU — not 6%</span>
+          </div>
+          <button type="button" class="btn-replay" id="realityReplayBtn" aria-label="Replay fee stack animation">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span data-i18n="reality.replay">Replay</span>
+          </button>
         </div>
+        <div class="reality-bar" aria-hidden="true">
+          <div style="width:6%;background:var(--accent)"></div>
+          <div style="width:15.1%;background:#0284C7"></div>
+          <div style="width:10%;background:#6366F1"></div>
+          <div style="width:68.9%;background:var(--border-hairline)"></div>
+        </div>
+        <table class="reality-table">
+          <thead>
+            <tr>
+              <th data-i18n="reality.thFee">Fee Component (Checked Nov 21, 2026)</th>
+              <th data-i18n="reality.thRule">Rate / Rule</th>
+              <th data-i18n="reality.thOrder">On $30 Order</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="reality.r1">Standard Referral Commission ($0 txn fee)</td>
+              <td class="num">6.0%</td>
+              <td class="num">$1.80</td>
+            </tr>
+            <tr>
+              <td data-i18n="reality.r2">FBT Single-Unit Fulfillment (4–8 oz)</td>
+              <td class="num" data-i18n="reality.r2Rule">Tier 2</td>
+              <td class="num">$4.52</td>
+            </tr>
+            <tr>
+              <td data-i18n="reality.r3">Open / Target Creator Commission</td>
+              <td class="num">10.0%</td>
+              <td class="num">$3.00</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="reality.r4">Combined Platform + Creator Stack</strong></td>
+              <td class="num"><strong>31.1%</strong></td>
+              <td class="num"><strong id="realityTotal">$9.32</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2 data-i18n="reality.h2">Why Seller Center P&amp;L surprises new merchants</h2>
+        <p style="color:var(--ink-body);margin:12px 0 18px;" data-i18n="reality.p">Headline commissions only show part of the deduction. Return handling ($0.70–$1.00/unit since June 1, 2026), 20% refund admin fees (capped at $5/SKU), and dimensional weight (&divide;166) quietly consume margin unless modeled upfront.</p>
+        <a class="btn btn-secondary" href="/rate-updates/" data-i18n="reality.cta">View Official 2026 Rate Update Log &rarr;</a>
       </div>
     </div>
   </section>
 
-  <section class="v5-section" id="guides">
-    <div class="container">
-      <div class="v5-section-head">
-        <span class="v5-eyebrow" data-i18n="guides.eyebrow">Seller Guides &amp; Topic Clusters</span>
-        <h2 class="v5-section-title" data-i18n="guides.title">Featured TikTok Shop playbooks &amp; fee breakdowns.</h2>
-        <p class="v5-section-copy" data-i18n="guides.sub">Evidence-graded guides covering FBT fulfillment, unit profit math, return rates, affiliate commissions, SEO, and vetted seller tools.</p>
+  <section class="section section-white section-reveal" id="faq">
+    <div class="container bottom-split">
+      <div>
+        <div class="sec-head" style="margin-bottom:18px;">
+          <h2 data-i18n="hub.h2">2026 Benchmarks &amp; Guides</h2>
+          <a class="sec-link" href="/blog/" data-i18n="hub.allGuides">All Guides &rarr;</a>
+        </div>
+        <div class="hub-highlight hub-featured">
+          <span class="hub-tag" data-i18n="hub.tag">Primary Dataset · Dec 2026</span>
+          <h3 data-i18n="hub.title">TikTok Shop Fees &amp; Seller Statistics 2026</h3>
+          <p data-i18n="hub.desc">10 copyable citations, full 24-tier FBT schedule ($4.28–$55.00), 8 storage tiers, and MIT open-source JSON/CSV data.</p>
+          <a class="sec-link" href="/blog/tiktok-shop-fees-statistics-2026/" data-i18n="hub.cta">Open 2026 Statistics Hub &rarr;</a>
+        </div>
+        <ul class="guide-list hub-guides">
+          <li>
+            <a href="/blog/tiktok-shop-fbt-dimensional-weight-2026/">
+              <em style="font-style:normal" data-i18n="hub.g1">FBT Dimensional Weight: 2 lb / 332 in&sup3; Rule</em>
+              <span data-i18n="hub.g1Cat">Fulfillment</span>
+            </a>
+          </li>
+          <li>
+            <a href="/blog/tiktok-shop-break-even-roas-formula-2026/">
+              <em style="font-style:normal" data-i18n="hub.g2">Break-Even ROAS Formula (Worked SKU Math)</em>
+              <span data-i18n="hub.g2Cat">Ads &amp; ROAS</span>
+            </a>
+          </li>
+          <li>
+            <a href="/blog/section-301-exclusions-extended-january-2027/">
+              <em style="font-style:normal" data-i18n="hub.g3">178 Section 301 Exclusions Extended to Jan 9, 2027</em>
+              <span data-i18n="hub.g3Cat">Tariffs</span>
+            </a>
+          </li>
+          <li>
+            <a href="/blog/tiktok-shop-payment-terms-2026/">
+              <em style="font-style:normal" data-i18n="hub.g4">Payment Terms: 31-Day vs 7-Day Settlement Cycles</em>
+              <span data-i18n="hub.g4Cat">Cash Flow</span>
+            </a>
+          </li>
+        </ul>
       </div>
-      <div class="v5-tools-grid">
-        <a class="v5-tool" href="/blog/tiktok-shop-fbt-fulfillment-guide-2026/" data-reveal>
-          <span class="v5-eyebrow" data-i18n="guides.c1.tag">Fees &amp; FBT</span>
-          <h3 data-i18n="guides.c1.title">FBT Fulfillment Costs 2026</h3>
-          <p data-i18n="guides.c1.desc">Complete breakdown of Fulfilled by TikTok per-unit tiers, multi-item discounts, 60-day free storage, and FBT vs FBA.</p>
-          <span class="v5-tool-link"><span data-i18n="guides.c1.cta">Read FBT guide</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/blog/tiktok-shop-profit-per-unit-2026/" data-reveal>
-          <span class="v5-eyebrow" data-i18n="guides.c2.tag">Unit Economics</span>
-          <h3 data-i18n="guides.c2.title">How to Calculate Profit Per Unit</h3>
-          <p data-i18n="guides.c2.desc">Step-by-step net profit formula at $20, $40, and $80 price points including creator commissions, ad spend, and returns.</p>
-          <span class="v5-tool-link"><span data-i18n="guides.c2.cta">Read profit guide</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/blog/tiktok-shop-return-rates-cost-2026/" data-reveal>
-          <span class="v5-eyebrow" data-i18n="guides.c3.tag">Margin Protection</span>
-          <h3 data-i18n="guides.c3.title">Return Rates &amp; True Refund Costs</h3>
-          <p data-i18n="guides.c3.desc">Category return benchmarks plus refund administration fees (20% capped at $5) and itemized June 2026 FBT return handling.</p>
-          <span class="v5-tool-link"><span data-i18n="guides.c3.cta">Read returns guide</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/blog/tiktok-shop-affiliate-program-2026/" data-reveal>
-          <span class="v5-eyebrow" data-i18n="guides.c4.tag">Creator Growth</span>
-          <h3 data-i18n="guides.c4.title">TikTok Shop Affiliate Program 2026</h3>
-          <p data-i18n="guides.c4.desc">Open vs Targeted plans, 1&ndash;80% commission bounds, clawback rules, and how to set creator payouts without erasing margin.</p>
-          <span class="v5-tool-link"><span data-i18n="guides.c4.cta">Read affiliate guide</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/blog/best-tiktok-shop-product-research-tools-2026/" data-reveal>
-          <span class="v5-eyebrow" data-i18n="guides.c5.tag">Product Research</span>
-          <h3 data-i18n="guides.c5.title">Best Product Research Tools 2026</h3>
-          <p data-i18n="guides.c5.desc">What Seller Center covers for free, when a paid research tool earns its subscription, and volume break-even math.</p>
-          <span class="v5-tool-link"><span data-i18n="guides.c5.cta">Compare research tools</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/blog/best-tiktok-shop-ad-spy-tools-2026/" data-reveal>
-          <span class="v5-eyebrow" data-i18n="guides.c6.tag">Paid Acquisition</span>
-          <h3 data-i18n="guides.c6.title">Best TikTok Shop Ad Spy Tools 2026</h3>
-          <p data-i18n="guides.c6.desc">Top 5 ad spy platforms compared with creative fatigue cycles and unit economics to offset a $49&ndash;$79/month subscription.</p>
-          <span class="v5-tool-link"><span data-i18n="guides.c6.cta">Compare ad spy tools</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/blog/best-tiktok-shop-creator-crm-tools-2026/" data-reveal>
-          <span class="v5-eyebrow" data-i18n="guides.c7.tag">Creator Ops</span>
-          <h3 data-i18n="guides.c7.title">Best Creator CRM Tools 2026</h3>
-          <p data-i18n="guides.c7.desc">Top 5 creator &amp; affiliate CRM platforms compared, sample tracking ROI, and scaling outreach past 20 creators/week.</p>
-          <span class="v5-tool-link"><span data-i18n="guides.c7.cta">Compare creator CRMs</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/blog/tiktok-shop-seo-guide-2026/" data-reveal>
-          <span class="v5-eyebrow" data-i18n="guides.c8.tag">Organic Traffic</span>
-          <h3 data-i18n="guides.c8.title">TikTok Shop SEO Guide 2026</h3>
-          <p data-i18n="guides.c8.desc">Keyword research, product title structure, shoppable video hooks, and search ranking signals for 2026 sellers.</p>
-          <span class="v5-tool-link"><span data-i18n="guides.c8.cta">Read SEO guide</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/blog/tiktok-shop-account-health-rating-2026/" data-reveal>
-          <span class="v5-eyebrow" data-i18n="guides.c9.tag">Compliance</span>
-          <h3 data-i18n="guides.c9.title">Account Health Rating (AHR) 2026</h3>
-          <p data-i18n="guides.c9.desc">Score thresholds (200&rarr;150&rarr;0), violation weightings, AI enforcement triggers, and how to protect your seller account.</p>
-          <span class="v5-tool-link"><span data-i18n="guides.c9.cta">Read AHR guide</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/blog/tiktok-shop-product-research-2026/" data-reveal>
-          <span class="v5-eyebrow" data-i18n="guides.c10.tag">Sourcing</span>
-          <h3 data-i18n="guides.c10.title">4-Step Product Research Playbook</h3>
-          <p data-i18n="guides.c10.desc">Mine TikTok search, validate demand signals, check competitor pricing, and model unit profitability before sourcing.</p>
-          <span class="v5-tool-link"><span data-i18n="guides.c10.cta">Read research playbook</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/fee-schedule/" data-reveal>
-          <span class="v5-eyebrow" data-i18n="guides.c11.tag">Reference Data</span>
-          <h3 data-i18n="guides.c11.title">2026 US Fee Schedule</h3>
-          <p data-i18n="guides.c11.desc">Every referral tier, 24 FBT weight bands up to 150 lb, and 8 daily storage rates with effective dates and sources.</p>
-          <span class="v5-tool-link"><span data-i18n="guides.c11.cta">View fee schedule</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="v5-tool" href="/fastmoss-discount/" data-reveal>
-          <span class="v5-eyebrow" data-i18n="guides.c12.tag">Partner Offer</span>
-          <h3 data-i18n="guides.c12.title">FastMoss 10% Off Code (PC0491)</h3>
-          <p data-i18n="guides.c12.desc">Apply coupon PC0491 for 10% off FastMoss monthly or annual plans, plus exact unit-sales break-even math.</p>
-          <span class="v5-tool-link"><span data-i18n="guides.c12.cta">See discount &amp; math</span><span aria-hidden="true">&rarr;</span></span>
-        </a>
-      </div>
-    </div>
-  </section>
 
-  <section class="v5-section" id="faq">
-    <div class="container">
-      <div class="v5-section-head">
-        <span class="v5-eyebrow" data-i18n="section.faq">FAQ</span>
-        <h2 class="v5-section-title" data-i18n="faq.title">Common questions.</h2>
-        <p class="v5-section-copy" data-i18n="faq.sub">TikTok sellers ask us most about the fee stack, the dashboard mismatch, and how TikTok compares with Amazon FBA.</p>
-      </div>
-      <div class="v5-faq">
-        <details>
-          <summary>
-            <span data-i18n="faq.1.q">Why is my TikTok Shop profit different from the Seller Center dashboard?</span>
-            <span class="sign" aria-hidden="true"></span>
-          </summary>
-          <div class="answer"><p data-i18n="faq.1.a">The TikTok dashboard shows the gross amount after commission, but does not separately subtract fulfillment, cross-border fees, or creator commission. Once those are included, real take-home is typically 10&ndash;15% lower.</p><p data-i18n-html="home.v5faq.feeGuide">See the full breakdown in our <a href="/blog/tiktok-shop-fees-2026/">2026 TikTok Shop fee guide</a>.</p></div>
-        </details>
-        <details>
-          <summary>
-            <span data-i18n="faq.2.q">Is 6% the only fee TikTok takes?</span>
-            <span class="sign" aria-hidden="true"></span>
-          </summary>
-          <div class="answer"><p data-i18n="faq.2.a">No. TikTok's published commission policy documents one commission (6%, 5% for select categories) and lists no separate transaction or processing charge. FBT fulfillment, cross-border fees, and creator commission can be added on top. A $30 product with FBT and 10% creator commission can reach a 31.1% total fee stack.</p><p data-i18n-html="home.v5faq.fbtPerUnit">We walk through the math in <a href="/blog/tiktok-shop-fbt-fee-per-unit-2026/">FBT fee per unit</a>.</p></div>
-        </details>
-        <details>
-          <summary>
-            <span data-i18n="faq.3.q">Do I pay creator commission on top of TikTok&rsquo;s fees?</span>
-            <span class="sign" aria-hidden="true"></span>
-          </summary>
-          <div class="answer"><p data-i18n="faq.3.a">Yes. Creator commission is paid from your profit and stacks on top of referral and fulfillment costs. That is why the calculator separates each fee instead of showing one blended number.</p></div>
-        </details>
-        <details>
-          <summary>
-            <span data-i18n="faq.4.q">How does TikTok Shop compare to Amazon FBA?</span>
-            <span class="sign" aria-hidden="true"></span>
-          </summary>
-          <div class="answer"><p data-i18n="faq.4.a">TikTok Shop has a lower headline referral rate than Amazon FBA, but creator commission and fulfillment can close the gap. Model the same product side by side before choosing a platform.</p><p data-i18n-html="home.v5faq.vsAmazon">Full comparison: <a href="/blog/tiktok-shop-vs-amazon-fba-2026/">TikTok Shop vs Amazon FBA</a>.</p></div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="v5-section v5-section-alt" id="rate-updates">
-    <div class="container">
-      <div class="v5-cta">
-        <div class="v5-cta-content">
-          <span class="v5-eyebrow" data-i18n="rate.eyebrow">Rates move. We track them.</span>
-          <h2 data-i18n="rate.title">TikTok changes fees quietly.</h2>
-          <p data-i18n="rate.sub">We record every rate-card change with the new numbers and what they mean for your profit. Bookmark the update log and check back when TikTok announces a change.</p>
-          <div class="v5-cta-actions">
-            <a href="/rate-updates/" class="v5-btn v5-btn-light" data-i18n="rate.cta1">View the rate update log</a>
-            <a href="/tools/" class="v5-btn v5-btn-outline-light" data-i18n="rate.cta2">Try the calculators</a>
-          </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:18px;">
+          <h2 data-i18n="faq.title">Common questions.</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary><span data-i18n="faq.1.q">Why is my TikTok Shop profit different from the Seller Center dashboard?</span></summary>
+            <div class="answer">
+              <p data-i18n="faq.1.a">The TikTok dashboard shows the gross amount after commission, but does not separately subtract fulfillment, cross-border fees, or creator commission. Once those are included, real take-home is typically 10–15% lower.</p>
+              <p data-i18n-html="home.v5faq.feeGuide">See the full breakdown in our <a href="/blog/tiktok-shop-fees-2026/">2026 TikTok Shop fee guide</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.2.q">Is 6% the only fee TikTok takes?</span></summary>
+            <div class="answer">
+              <p data-i18n="faq.2.a">No. TikTok's published commission policy documents one commission (6%, 5% for select categories) and lists no separate transaction or processing charge. FBT fulfillment, cross-border fees, and creator commission can be added on top. A $30 product with FBT and 10% creator commission can reach a 31.1% total fee stack.</p>
+              <p data-i18n-html="home.v5faq.fbtPerUnit">We walk through the math in <a href="/blog/tiktok-shop-fbt-fee-per-unit-2026/">FBT fee per unit</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.3.q">Do I pay creator commission on top of TikTok’s fees?</span></summary>
+            <div class="answer">
+              <p data-i18n="faq.3.a">Yes. Creator commission is paid from your profit and stacks on top of referral and fulfillment costs. That is why the calculator separates each fee instead of showing one blended number.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.4.q">How does TikTok Shop compare to Amazon FBA?</span></summary>
+            <div class="answer">
+              <p data-i18n="faq.4.a">TikTok Shop has a lower headline referral rate than Amazon FBA, but creator commission and fulfillment can close the gap. Model the same product side by side before choosing a platform.</p>
+              <p data-i18n-html="home.v5faq.vsAmazon">Full comparison: <a href="/blog/tiktok-shop-vs-amazon-fba-2026/">TikTok Shop vs Amazon FBA</a>.</p>
+            </div>
+          </details>
         </div>
       </div>
     </div>
@@ -480,11 +539,14 @@
   <div class="footer-grid">
     <div class="footer-brand">
       <a class="logo" href="/">
-        <img src="/assets/images/logo.svg" alt="" />
+        <img src="/assets/images/logo.svg" alt="" width="26" height="26" />
         <span>TTCalc</span>
       </a>
       <p data-i18n="footer.desc">Free TikTok Shop calculator and seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
-      <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+      <p class="footer-privacy-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-i18n="footer.privacyBadge">100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</span>
+      </p>
     </div>
     <div class="footer-col">
       <h4 data-i18n="footer.tools">Tools</h4>
@@ -532,9 +594,204 @@
     <span class="links"><a href="/terms/" data-i18n="footer.terms">Terms</a> <a href="/privacy/" data-i18n="footer.privacy">Privacy</a> <a href="/privacy/#cookies" data-i18n="footer.cookieSettings">Cookie settings</a><a href="https://github.com/qq136692547-cmyk/deng-tts-tools" data-i18n="footer.source">Source</a></span>
   </p>
 </footer>
-<script defer src="/assets/js/consent.js"></script>
-<script defer src="/assets/js/translations.js?v=20261201a"></script>
-<script defer src="/assets/js/i18n.js?v=20261120b"></script>
-<script defer src="/assets/js/ux.js?v=20261201b"></script>
+
+<script defer src="/assets/js/consent.js?v=20261206"></script>
+<script defer src="/assets/js/translations.js?v=20261206"></script>
+<script defer src="/assets/js/i18n.js?v=20261206"></script>
+<script defer src="/assets/js/ux.js?v=20261206"></script>
+<script>
+(function () {
+  var priceEl = document.getElementById('d1Price');
+  var cogsEl = document.getElementById('d1Cogs');
+  var catEl = document.getElementById('d1Cat');
+  var fbtEl = document.getElementById('d1Fbt');
+  var creEl = document.getElementById('d1Creator');
+  var retEl = document.getElementById('d1Return');
+  if (!priceEl || !cogsEl || !catEl || !fbtEl || !creEl || !retEl) return;
+
+  function T(key, fallback) {
+    if (window.ttcalcT) return window.ttcalcT(key, fallback);
+    var lang = document.documentElement.lang || 'en';
+    var dict = (window.TTCALC_I18N && window.TTCALC_I18N[lang]) || window.TTCALC_DICT;
+    if (lang === 'zh' && dict && dict[key] !== undefined) return dict[key];
+    return fallback;
+  }
+
+  function fmt(v) {
+    if (!isFinite(v) || Math.abs(v) < 0.005) return '$0.00';
+    var abs = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (v < 0 ? '-$' : '$') + abs;
+  }
+
+  var wbReady = false;
+  var prevWb = {};
+  function rollWb(el, key, val) {
+    if (wbReady && prevWb[key] !== undefined && Math.abs(val - prevWb[key]) > 0.004 && window.ttcalcRollValue) {
+      window.ttcalcRollValue(el, val - prevWb[key]);
+    }
+    prevWb[key] = val;
+  }
+
+  function updateWorkbench() {
+    var price = Math.max(0, parseFloat(priceEl.value) || 0);
+    var cogs = Math.max(0, parseFloat(cogsEl.value) || 0);
+    var catPct = parseFloat(catEl.value) || 6;
+    var fbt = parseFloat(fbtEl.value) || 4.52;
+    var crePct = Math.min(80, Math.max(0, parseFloat(creEl.value) || 0));
+    var retPct = Math.min(50, Math.max(0, parseFloat(retEl.value) || 0));
+
+    var referral = price * (catPct / 100);
+    var creator = price * (crePct / 100);
+    var refundAdmin = Math.min(referral * 0.20, 5.00);
+    var returnImpact = (retPct / 100) * (cogs * 0.5 + refundAdmin + 0.70);
+    var preAd = price - referral - fbt - creator - cogs - returnImpact;
+    var margin = price > 0 ? (preAd / price) * 100 : 0;
+    var roas = preAd > 0 ? (price / preAd) : null;
+
+    var netEl = document.getElementById('d1Net');
+    netEl.textContent = fmt(preAd);
+    netEl.classList.toggle('is-loss', preAd < 0);
+    rollWb(netEl, 'preAd', preAd);
+
+    var badge = document.getElementById('d1Badge');
+    if (roas) {
+      badge.textContent = T('wb.badgeFmt', '{0}% Margin · {1}x BE ROAS')
+        .replace('{0}', margin.toFixed(1))
+        .replace('{1}', roas.toFixed(2));
+    } else {
+      badge.textContent = T('wb.badgeUnviable', '{0}% Margin · Unviable')
+        .replace('{0}', margin.toFixed(1));
+    }
+    badge.className = 'verdict-pill' + (preAd <= 0 ? ' is-loss' : (margin < 20 ? ' is-warn' : ''));
+
+    var refEl = document.getElementById('d1RefVal');
+    var fbtValEl = document.getElementById('d1FbtVal');
+    var creValEl = document.getElementById('d1CreVal');
+    var retValEl = document.getElementById('d1RetVal');
+    var cogsValEl = document.getElementById('d1CogsVal');
+
+    document.getElementById('d1CatLbl').textContent = catPct + '%';
+    refEl.textContent = fmt(-referral);
+    fbtValEl.textContent = fmt(-fbt);
+    document.getElementById('d1CreLbl').textContent = crePct + '%';
+    creValEl.textContent = fmt(-creator);
+    retValEl.textContent = fmt(-returnImpact);
+    cogsValEl.textContent = fmt(-cogs);
+
+    rollWb(refEl, 'referral', -referral);
+    rollWb(fbtValEl, 'fbt', -fbt);
+    rollWb(creValEl, 'creator', -creator);
+    rollWb(retValEl, 'returnImpact', -returnImpact);
+    rollWb(cogsValEl, 'cogs', -cogs);
+    wbReady = true;
+
+    if (price > 0) {
+      var pPlat = Math.max(0, ((referral + fbt + returnImpact) / price) * 100);
+      var pCre = Math.max(0, (creator / price) * 100);
+      var pCogs = Math.max(0, (cogs / price) * 100);
+      var pProf = Math.max(0, (preAd / price) * 100);
+      var sum = pPlat + pCre + pCogs + pProf || 100;
+      document.getElementById('d1BarPlat').style.width = ((pPlat / sum) * 100).toFixed(1) + '%';
+      document.getElementById('d1BarCre').style.width = ((pCre / sum) * 100).toFixed(1) + '%';
+      document.getElementById('d1BarCogs').style.width = ((pCogs / sum) * 100).toFixed(1) + '%';
+      document.getElementById('d1BarProf').style.width = ((pProf / sum) * 100).toFixed(1) + '%';
+    } else {
+      document.getElementById('d1BarPlat').style.width = '0%';
+      document.getElementById('d1BarCre').style.width = '0%';
+      document.getElementById('d1BarCogs').style.width = '0%';
+      document.getElementById('d1BarProf').style.width = '0%';
+    }
+
+    var selOpt = fbtEl.options[fbtEl.selectedIndex];
+    var fbtTier = selOpt && selOpt.getAttribute('data-tier') !== null
+      ? selOpt.getAttribute('data-tier')
+      : String(fbtEl.selectedIndex);
+
+    var qs = '?sale=' + encodeURIComponent(price.toFixed(2))
+      + '&cogs=' + encodeURIComponent(cogs.toFixed(2))
+      + '&category=' + encodeURIComponent(catPct)
+      + '&fbtTier=' + encodeURIComponent(fbtTier)
+      + '&creator=' + encodeURIComponent(crePct)
+      + '&returnRate=' + encodeURIComponent(retPct);
+    var dest = '/tools/tiktok-profit-calculator/' + qs;
+    document.getElementById('d1CarryLink').href = dest;
+    document.getElementById('ctaFullProfit').href = dest;
+  }
+
+  [priceEl, cogsEl, catEl, fbtEl, creEl, retEl].forEach(function (el) {
+    el.addEventListener('input', updateWorkbench);
+    el.addEventListener('change', updateWorkbench);
+  });
+  document.addEventListener('ttcalc:langchange', updateWorkbench);
+  updateWorkbench();
+
+  var realityCard = document.getElementById('realityCard');
+  var realityPct = document.getElementById('realityPct');
+  var realityTotal = document.getElementById('realityTotal');
+  var realityReplayBtn = document.getElementById('realityReplayBtn');
+  var realityRafId = 0;
+  var realityDoneTimer = 0;
+  var realityPlayed = false;
+
+  function runRealityDraw() {
+    if (!realityCard || !realityPct || !realityTotal) return;
+    if (realityRafId) {
+      cancelAnimationFrame(realityRafId);
+      realityRafId = 0;
+    }
+    if (realityDoneTimer) {
+      clearTimeout(realityDoneTimer);
+      realityDoneTimer = 0;
+    }
+    realityCard.classList.remove('is-drawing');
+    void realityCard.offsetWidth;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      realityPct.textContent = '31.1%';
+      realityTotal.textContent = '$9.32';
+      return;
+    }
+    realityCard.classList.add('is-drawing');
+    var start = performance.now();
+    var duration = 560;
+    function step(now) {
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      realityPct.textContent = (31.1 * eased).toFixed(1) + '%';
+      realityTotal.textContent = '$' + (9.32 * eased).toFixed(2);
+      if (t < 1) {
+        realityRafId = requestAnimationFrame(step);
+      } else {
+        realityPct.textContent = '31.1%';
+        realityTotal.textContent = '$9.32';
+        realityRafId = 0;
+        realityDoneTimer = setTimeout(function () {
+          realityCard.classList.remove('is-drawing');
+          realityDoneTimer = 0;
+        }, 800);
+      }
+    }
+    realityRafId = requestAnimationFrame(step);
+  }
+
+  if (realityReplayBtn) {
+    realityReplayBtn.addEventListener('click', function () {
+      realityPlayed = true;
+      runRealityDraw();
+    });
+  }
+  if (realityCard && 'IntersectionObserver' in window) {
+    var realityObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !realityPlayed) {
+          realityPlayed = true;
+          runRealityDraw();
+          realityObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.25 });
+    realityObserver.observe(realityCard);
+  }
+})();
+</script>
 </body>
 </html>

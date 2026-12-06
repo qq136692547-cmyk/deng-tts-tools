@@ -14,8 +14,8 @@
 <meta property="og:site_name" content="TTCalc" />
 <meta property="og:image" content="https://ttcalc.shop/assets/images/og-default.jpg" />
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
-<link rel="stylesheet" href="/assets/css/design-tokens.css" />
-<link rel="stylesheet" href="/assets/css/site.css" />
+<link rel="stylesheet" href="/assets/css/design-tokens.css?v=20261206" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261206" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,9 +54,10 @@
   }
   </script>
   <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#08090a" />
+<meta name="theme-color" content="#F8F9FA" />
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
 
 <header class="site-header">
@@ -99,6 +100,7 @@
       <p data-i18n-html="ru.qa.claims">As of our latest rate check on <strong>November 21, 2026</strong> (incorporating the official November 1 FBT 16&ndash;150 lb expansion), the standard US TikTok Shop referral fee remains <strong>6% for most categories and 5% for select fine-jewelry and pre-owned categories</strong> &mdash; TikTok's policy documents no separate transaction or processing line. Furthermore, TikTok Shop imposes <strong>zero Q4 holiday peak fulfillment surcharges</strong> for 2026 (contrasting with Amazon FBA's $0.20&ndash;$2.50+/unit holiday fee). Two claims remain unconfirmed: &ldquo;raised to 8% on August 4, 2026&rdquo; and &ldquo;6%&rarr;8% plus a 1.5% creator facilitation fee from October 1, 2026&rdquo;.</p>
     </div>
 
+    <div class="table-scroll">
     <table class="comparison-table">
       <caption class="sr-only" data-i18n="ru.cap.claims">
 Referral-fee figures found on other sites, each checked against TikTok&rsquo;s published rate documents. The &ldquo;Our verdict&rdquo; column is TTCalc&rsquo;s conclusion, not the claim.</caption>
@@ -110,46 +112,47 @@ Referral-fee figures found on other sites, each checked against TikTok&rsquo;s p
           <td data-i18n-html="ru.td.claim.6std"><strong>6%</strong> standard US referral fee</td>
           <td data-i18n-html="ru.td.by.profitvana"><a href="https://www.profitvana.com/tiktok-shop-fee-calculator" target="_blank" rel="noopener">Profitvana</a> (fees checked Aug 25, 2026)</td>
           <td data-i18n="ru.td.profitvana.where">Correct on the number; the page also confirms there is no separate transaction charge. (It is less reliable on the commission base &mdash; its own FAQ and calculator disagree with its prose.)</td>
-          <td data-i18n="ru.td.profitvana.verdict">&#9989; Matches our check: 6% most categories, 5% select jewelry / pre-owned.</td>
+          <td data-i18n="ru.td.profitvana.verdict">[Verified] Matches our check: 6% most categories, 5% select jewelry / pre-owned.</td>
         </tr>
         <tr>
           <td data-i18n-html="ru.td.claim.6unconfirmed"><strong>6%</strong> &mdash; and the 8% hike &ldquo;could not be confirmed&rdquo;</td>
           <td data-i18n-html="ru.td.by.factoryjet"><a href="https://factoryjet.com/blog/tiktok-shop-fees-and-agency-cost-2026" target="_blank" rel="noopener">FactoryJet</a> (observed the category table Sep 17, 2026)</td>
           <td data-i18n="ru.td.factoryjet.where">Correct &mdash; and the only one of these pages that publishes its counter-evidence.</td>
-          <td data-i18n="ru.td.factoryjet.verdict">&#9989; We reach the same conclusion independently, with our own sources and dates.</td>
+          <td data-i18n="ru.td.factoryjet.verdict">[Verified] We reach the same conclusion independently, with our own sources and dates.</td>
         </tr>
         <tr>
           <td data-i18n-html="ru.td.claim.8aug"><strong>8% since Aug 4, 2026</strong> (presented as effective), sub-categories 9.5&ndash;11%</td>
           <td><a href="https://delzonic.com/blogs/tiktok-shop-fee-increase-2026" target="_blank" rel="noopener">Delzonic</a></td>
           <td data-i18n="ru.td.delzonic.where">No official announcement cited; TikTok&rsquo;s public category table still lists 6%; the 9.5&ndash;11% sub-category figures have no published source.</td>
-          <td data-i18n="ru.td.delzonic.verdict">&#10060; Unconfirmed as of 2026-09-29. See our August 4 entry below.</td>
+          <td data-i18n="ru.td.delzonic.verdict">[Unconfirmed] Unconfirmed as of 2026-09-29. See our August 4 entry below.</td>
         </tr>
         <tr>
           <td><strong data-i18n="ru.td.claim.8reported">8% as a &ldquo;reported change&rdquo;</strong></td>
           <td><a href="https://www.bebolddigital.com/news/tiktok-shop-8-percent-referral-fee" target="_blank" rel="noopener">BeBold Digital</a></td>
           <td data-i18n="ru.td.bebold.where">Hedged (&ldquo;official table still lists 6%&rdquo;) but still repeats the 8% figure without a primary source.</td>
-          <td data-i18n="ru.td.bebold.verdict">&#10060; Unconfirmed; treat any 8% math as speculative until TikTok&rsquo;s own rate card moves.</td>
+          <td data-i18n="ru.td.bebold.verdict">[Unconfirmed] Unconfirmed; treat any 8% math as speculative until TikTok&rsquo;s own rate card moves.</td>
         </tr>
         <tr>
           <td data-i18n-html="ru.td.claim.702"><strong>7.02%</strong> = 6% + 1.02% payment processing</td>
           <td><a href="https://logicstop.pro/tiktok-shop-calculator" target="_blank" rel="noopener">LogicStop</a></td>
           <td data-i18n="ru.td.logicstop.where">Wrong fee structure: TikTok&rsquo;s US commission policy defines exactly one selling fee &mdash; platform commission at 6% (5&ndash;6% by category) &mdash; and lists no separate transaction or processing line on the page. Stacking 1.02% on top therefore double-counts.</td>
-          <td data-i18n-html="ru.td.logicstop.verdict">&#10060; Double-counts. The correct all-in platform commission is 6% (5% select categories). <strong>How we know, and how far it goes:</strong> TikTok&rsquo;s own page defines the single commission but never uses the words &ldquo;payment processing&rdquo; &mdash; our &ldquo;the 6% includes processing&rdquo; phrasing is ours, taken from the independent trackers listed under &ldquo;Our sources&rdquo; below, not quoted from TikTok.</td>
+          <td data-i18n-html="ru.td.logicstop.verdict">[Double-counts] The correct all-in platform commission is 6% (5% select categories). <strong>How we know, and how far it goes:</strong> TikTok&rsquo;s own page defines the single commission but never uses the words &ldquo;payment processing&rdquo; &mdash; our &ldquo;the 6% includes processing&rdquo; phrasing is ours, taken from the independent trackers listed under &ldquo;Our sources&rdquo; below, not quoted from TikTok.</td>
         </tr>
         <tr>
           <td data-i18n-html="ru.td.claim.tier"><strong>2%&ndash;8% tiered by category</strong> (2% essentials / 5% standard / 8% luxury)</td>
           <td><a href="https://ttcalculator.net/learn/tiktok-shop-commission-rates" target="_blank" rel="noopener">TTCalculator.net</a></td>
           <td data-i18n="ru.td.ttcalcnet.where">No official US tier table exists at those rates. The 2% figure echoes the 2023 structure (2% of payment + $0.30 per order), and the 8% echoes last year&rsquo;s hike reports &mdash; neither describes the current published rate card.</td>
-          <td data-i18n="ru.td.ttcalcnet.verdict">&#10060; Outdated structure. Current published rates: 6% most categories, 5% select fine-jewelry / pre-owned, 3% on the collectibles portion above $10,000.</td>
+          <td data-i18n="ru.td.ttcalcnet.verdict">[Outdated] Outdated structure. Current published rates: 6% most categories, 5% select fine-jewelry / pre-owned, 3% on the collectibles portion above $10,000.</td>
         </tr>
         <tr>
           <td data-i18n-html="ru.td.q4.claim"><strong>6%&rarr;8% standard commission, plus a new 1.5% creator facilitation fee, effective October 1, 2026</strong> (&ldquo;officially announced August 11&rdquo;)</td>
           <td><a href="https://news.seonib.com/articles/2026-09-07/tiktok-shop-seller-fees-2026-the-q4-overhaul-reshaping-dtc-m.html" target="_blank" rel="noopener">SEONIB</a>, <a href="https://kaldon.io/blog/tiktok-shop-fee-overhaul-2026-product-economics-unmet-demand" target="_blank" rel="noopener">Kaldon</a></td>
           <td data-i18n="ru.td.q4.where">No TikTok announcement is linked in any of the reports. Two date-stamped independent trackers disagree: SellerGains (&ldquo;rates last verified 2026-10-01&rdquo;) and Axis Intelligence (&ldquo;constants checked Oct 5, 2026&rdquo;) both still model 6% and state TikTok&rsquo;s public category table (May 14, 2026 revision) lists 6%. The 1.5% creator facilitation fee appears in no official document we can find.</td>
-          <td data-i18n="ru.td.q4.verdict">&#10060; Unconfirmed as of 2026-11-21. Same pattern as the August 4 claim. The authority is your own Seller Center settlement lines.</td>
+          <td data-i18n="ru.td.q4.verdict">[Unconfirmed] Unconfirmed as of 2026-11-21. Same pattern as the August 4 claim. The authority is your own Seller Center settlement lines.</td>
         </tr>
       </tbody>
     </table>
+    </div>
 
     <p data-i18n-html="ru.p.olderClaims"><strong>Older claims we also checked:</strong> two pages still describe a flat <strong>$0.30 transaction fee</strong> per order (&ldquo;2.9% + $0.30&rdquo; variants included) &mdash; that is the retired per-order transaction fee, not a live charge. The old <strong>2% + $0.30</strong> structure ended when the flat 6% rate that replaced it took effect on <strong>April 1, 2024</strong>; the April 3, 2023 date that still circulates is the start of a 2023 promotion that temporarily cut the old 2% to 0%, not the date the transaction fee ended. Today TikTok&rsquo;s commission policy lists no separate transaction fee, and we read the 6% as covering processing &mdash; a reading we take from the independent trackers below, because TikTok&rsquo;s own page defines the commission and stops there.</p>
 
@@ -159,6 +162,7 @@ Referral-fee figures found on other sites, each checked against TikTok&rsquo;s p
 
     <p data-i18n-html="ru.p.sourcesIntro">We do not count sources across claims. Each figure below lists the sources we actually used for <em>that</em> figure, the date we read each one, and whether it is TikTok&rsquo;s own documentation or an independent tracker. Where we only have one source, we say so.</p>
 
+    <div class="table-scroll">
     <table class="comparison-table">
       <caption class="sr-only" data-i18n="ru.cap.sources">
 The individual sources behind each rate claim on this page, and the date we read each one. TikTok&rsquo;s own documentation and independent trackers are listed separately.</caption>
@@ -198,6 +202,7 @@ The individual sources behind each rate claim on this page, and the date we read
         </tr>
       </tbody>
     </table>
+    </div>
 
     <p data-i18n="ru.p.amazonUnverified">Two Amazon figures our vs-Amazon tool uses &mdash; the $0.30 per-item referral minimum and the $0.05 closing fee on items under $10 &mdash; we have not yet verified against an official Amazon page. Treat them as unverified until we do; we would rather label them than quietly let them look sourced.</p>
 
@@ -267,6 +272,7 @@ The individual sources behind each rate claim on this page, and the date we read
     <p data-i18n-html="ru.p.jul13">The July 13 rate card (<a href="https://seller-us.tiktok.com/university/essay?knowledge_id=3507056320268087" target="_blank" rel="noopener">TikTok Seller Center FBT Rate Card</a>) publishes per-unit fulfillment fees for <strong>2-unit, 3-unit, and 4+ unit orders</strong>, and covers every weight tier through 16 lb. Single-item rates on the tiers we tracked in June are unchanged.</p>
     <p data-i18n-html="ru.p.jul13bulky">The same July 13 card also extended FBT support to eligible <strong>50&ndash;150 lb</strong> bulky products. At that time our tools modelled only the 4 oz&ndash;16 lb tiers; as of the <a href="#nov-01">November 1, 2026 update above</a>, all calculators now model all 24 tiers from &le;4 oz to 150 lb.</p>
 
+    <div class="table-scroll">
     <table class="comparison-table">
       <thead>
         <tr><th data-i18n="ru.th.weightTier">Weight tier</th><th data-i18n="ru.th.single">Single</th><th data-i18n="ru.th.twoUnits">2 units (each)</th><th data-i18n="ru.th.threeUnits">3 units (each)</th><th data-i18n="ru.th.fourPlusUnits">4+ units (each)</th></tr>
@@ -293,6 +299,7 @@ The individual sources behind each rate claim on this page, and the date we read
         <tr><td data-i18n="ru.wt.15to16lb">15&ndash;16 lb</td><td>$12.67</td><td>$12.67</td><td>$12.67</td><td>$12.67</td></tr>
       </tbody>
     </table>
+    </div>
 
     <p data-i18n-html="ru.p.jul13vs"><strong>What changed vs the June 18 card we tracked:</strong> the multi-item per-unit rates were new, and weight tiers from 6 lb through 16 lb gained published single-item rates (previously we only tracked 5&ndash;6 lb and 9&ndash;10 lb above 5 lb). The 16&ndash;150 lb large/bulky baseline tiers were subsequently added in the <a href="#nov-01">November 1, 2026 expansion</a>.</p>
 
@@ -302,6 +309,7 @@ The individual sources behind each rate claim on this page, and the date we read
 
     <p data-i18n-html="ru.p.jun1">The previous flat <strong>$3.00 per order</strong> customer return handling fee was replaced by a per-unit rate card. The exact charge depends on the return service you select and the final disposition of the returned item.</p>
 
+    <div class="table-scroll">
     <table class="comparison-table">
       <thead>
         <tr><th data-i18n="tbl.profit.feeCol">Fee</th><th data-i18n="ru.th.currentRate">Current rate</th></tr>
@@ -315,6 +323,7 @@ The individual sources behind each rate claim on this page, and the date we read
         <tr><td data-i18n="ru.td.rtm">Return to Merchant</td><td data-i18n="ru.td.rtmRate">$0.35 per returned unit</td></tr>
       </tbody>
     </table>
+    </div>
 
     <p data-i18n-html="ru.p.jun1means"><strong>What it means for your numbers:</strong> a 5% return rate with non-inspection handling now adds about $0.035 per sold unit before resale/disposal outcomes. The calculators use $0.70 as the default; switch it to $1.00 if your return setting uses inspection.</p>
 
@@ -324,6 +333,7 @@ The individual sources behind each rate claim on this page, and the date we read
 
     <h2 id="baseline" data-i18n="ru.h2.unchanged">Unchanged in 2026 (as of November 21, 2026)</h2>
 
+    <div class="table-scroll">
     <table class="comparison-table">
       <thead>
         <tr><th data-i18n="tbl.profit.feeCol">Fee</th><th data-i18n="ru.th.currentRate">Current rate</th><th data-i18n="calc.roas.row.status">Status</th></tr>
@@ -339,6 +349,7 @@ The individual sources behind each rate claim on this page, and the date we read
         <tr><td data-i18n="ru.td.fbaFuel">Amazon FBA fuel &amp; logistics surcharge</td><td data-i18n="ru.td.fbaFuelRate">3.5% of FBA fulfillment fee (effective Apr 17, 2026)</td><td data-i18n="ru.td.usedInVsAmazon">Used in the vs-Amazon tool</td></tr>
       </tbody>
     </table>
+    </div>
 
     <h2 id="how" data-i18n="ru.h2.howToUse">How to use this log</h2>
 
@@ -362,7 +373,7 @@ The individual sources behind each rate claim on this page, and the date we read
       <div class="footer-brand">
         <a class="logo" href="/"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
         <p data-i18n="footer.desc">Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
-        <p class="footer-privacy-badge" data-i18n="footer.privacyBadge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+        <p class="footer-privacy-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="footer.privacyBadge">100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</span></p>
       </div>
       <div class="footer-col">
         <h4 data-i18n="footer.tools">Tools</h4>
@@ -410,8 +421,8 @@ The individual sources behind each rate claim on this page, and the date we read
     </p>
   </div>
 </footer>
-<script defer src="/assets/js/consent.js?v=20261125"></script>
-<script defer src="/assets/js/translations.js?v=20261125"></script>
-<script defer src="/assets/js/i18n.js"></script>
+<script defer src="/assets/js/consent.js?v=20261206"></script>
+<script defer src="/assets/js/translations.js?v=20261206"></script>
+<script defer src="/assets/js/i18n.js?v=20261206"></script>
 </body>
 </html>

@@ -4,19 +4,20 @@
   'use strict';
 
   var R = window.TTCALC_RATES || {
-    referralRate: 6.0,
+    defaultReferralRate: 6.0,
     transactionFee: 0.00,
     refundAdminRate: 0.20,
     refundAdminCap: 5.00
   };
 
   var FBT = window.FBT_TIERS || [];
+  var FBT_RETURN_HANDLING = 0.70;
 
   function $(id) { return document.getElementById(id); }
 
   function money(val) {
     var v = parseFloat(val);
-    if (isNaN(v)) return '$0.00';
+    if (isNaN(v) || Math.abs(v) < 0.005) return '$0.00';
     var prefix = v < 0 ? '-$' : '$';
     return prefix + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
@@ -28,32 +29,18 @@
   }
 
   function getFbtFeeByWeightOz(oz) {
-    if (isNaN(oz) || oz <= 0) return 4.28;
+    var boundsLb = [0.25, 0.5, 0.75, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 30, 50, 70, 150];
+    var fallbackRates = [4.28, 4.52, 4.70, 5.10, 5.71, 6.27, 6.92, 7.66, 8.58, 8.88, 9.22, 9.42, 9.63, 10.64, 10.75, 10.98, 11.44, 11.85, 12.67, 14.50, 18.50, 26.50, 34.50, 55.00];
+    var tiers = (typeof window !== 'undefined' && window.FBT_TIERS) ? window.FBT_TIERS : [];
+    if (isNaN(oz) || oz <= 0) return (tiers[0] && tiers[0].rates ? tiers[0].rates[0] : fallbackRates[0]);
     var lb = oz / 16;
-    if (oz <= 4) return 4.28;
-    if (oz <= 8) return 4.52;
-    if (oz <= 12) return 4.70;
-    if (oz <= 16) return 5.10;
-    if (lb <= 2) return 5.71;
-    if (lb <= 3) return 6.27;
-    if (lb <= 4) return 6.92;
-    if (lb <= 5) return 7.66;
-    if (lb <= 6) return 8.58;
-    if (lb <= 7) return 8.88;
-    if (lb <= 8) return 9.22;
-    if (lb <= 9) return 9.42;
-    if (lb <= 10) return 9.63;
-    if (lb <= 11) return 10.64;
-    if (lb <= 12) return 10.75;
-    if (lb <= 13) return 10.98;
-    if (lb <= 14) return 11.44;
-    if (lb <= 15) return 11.85;
-    if (lb <= 16) return 12.67;
-    if (lb <= 20) return 14.50;
-    if (lb <= 30) return 18.50;
-    if (lb <= 50) return 26.50;
-    if (lb <= 70) return 34.50;
-    return 55.00;
+    for (var i = 0; i < boundsLb.length; i++) {
+      if (lb <= boundsLb[i] + 1e-9) {
+        return (tiers[i] && tiers[i].rates) ? tiers[i].rates[0] : fallbackRates[i];
+      }
+    }
+    var last = boundsLb.length - 1;
+    return (tiers[last] && tiers[last].rates) ? tiers[last].rates[0] : fallbackRates[last];
   }
 
   var demoCatalog = [
@@ -78,11 +65,13 @@
     var price = disc > 0 ? rawPrice * (1 - disc / 100) : rawPrice;
     var cogs = Math.max(0, parseFloat(item.cogs) || 0);
     var weightOz = Math.max(0.1, parseFloat(item.weightOz) || 4);
-    var commPct = Math.max(0, parseFloat(item.commPct) || 0);
-    var returnPct = Math.max(0, parseFloat(item.returnPct) || 0);
+    var commPct = Math.min(80, Math.max(0, parseFloat(item.commPct) || 0));
+    var returnPct = Math.min(100, Math.max(0, parseFloat(item.returnPct) || 0));
 
-    // 1. Referral fee: 6% of gross price
-    var referral = price * 0.06;
+    // 1. Referral fee: 6% standard rate (from TTCALC_RATES)
+    var refRatePct = (R.defaultReferralRate !== undefined ? R.defaultReferralRate : (R.referralRate || 6.0));
+    var referral = price * (refRatePct / 100);
+    var txnFee = R.transactionFee || 0;
 
     // 2. FBT fulfillment fee
     var fbtFee = getFbtFeeByWeightOz(weightOz);
@@ -90,14 +79,17 @@
     // 3. Creator affiliate commission
     var commAmount = price * (commPct / 100);
 
-    // 4. Return impact (20% refund admin fee + 50% non-resellable inventory loss)
+    // 4. Return impact (20% refund admin fee capped at $5 + 50% non-resellable COGS loss + $0.70 FBT return handling)
     var returnRatio = returnPct / 100;
-    var refundAdmin = Math.min(referral * 0.20, 5.00) * returnRatio;
+    var adminRate = R.refundAdminRate !== undefined ? R.refundAdminRate : 0.20;
+    var adminCap = R.refundAdminCap !== undefined ? R.refundAdminCap : 5.00;
+    var refundAdmin = Math.min(referral * adminRate, adminCap) * returnRatio;
     var inventoryLoss = cogs * returnRatio * 0.50;
-    var returnTotalCost = refundAdmin + inventoryLoss;
+    var returnHandling = FBT_RETURN_HANDLING * returnRatio;
+    var returnTotalCost = refundAdmin + inventoryLoss + returnHandling;
 
     // 5. Total TikTok fees & deductions
-    var totalDeductions = referral + fbtFee + commAmount + returnTotalCost;
+    var totalDeductions = referral + fbtFee + txnFee + commAmount + returnTotalCost;
 
     // 6. Net Profit per unit
     var netProfit = price - totalDeductions - cogs;
@@ -176,11 +168,11 @@
       html += '<td class="col-center">' + (idx + 1) + '</td>';
       html += '<td><input type="text" class="table-input sku-input" value="' + escapeHtml(calc.sku) + '" data-field="sku" /></td>';
       html += '<td><input type="text" class="table-input name-input" value="' + escapeHtml(calc.name) + '" data-field="name" /></td>';
-      html += '<td><input type="number" step="0.01" class="table-input num-input" value="' + calc.rawPrice.toFixed(2) + '" data-field="price" />' + (calc.discApplied > 0 ? '<div style="font-size:10px; color:#ef4444; font-weight:600;">-' + calc.discApplied + '%: ' + money(calc.price) + '</div>' : '') + '</td>';
-      html += '<td><input type="number" step="0.01" class="table-input num-input" value="' + calc.cogs.toFixed(2) + '" data-field="cogs" /></td>';
-      html += '<td><input type="number" step="0.1" class="table-input num-input" value="' + calc.weightOz.toFixed(1) + '" data-field="weightOz" /></td>';
-      html += '<td><input type="number" step="1" class="table-input num-input" value="' + calc.commPct.toFixed(0) + '" data-field="commPct" />%</td>';
-      html += '<td><input type="number" step="1" class="table-input num-input" value="' + calc.returnPct.toFixed(0) + '" data-field="returnPct" />%</td>';
+      html += '<td><input type="number" step="0.01" min="0" class="table-input num-input" value="' + calc.rawPrice.toFixed(2) + '" data-field="price" />' + (calc.discApplied > 0 ? '<div style="font-size:10px; color:var(--loss, #BE123C); font-weight:600;">-' + calc.discApplied + '%: ' + money(calc.price) + '</div>' : '') + '</td>';
+      html += '<td><input type="number" step="0.01" min="0" class="table-input num-input" value="' + calc.cogs.toFixed(2) + '" data-field="cogs" /></td>';
+      html += '<td><input type="number" step="0.1" min="0.1" class="table-input num-input" value="' + calc.weightOz.toFixed(1) + '" data-field="weightOz" /></td>';
+      html += '<td><input type="number" step="1" min="0" max="80" class="table-input num-input" value="' + calc.commPct.toFixed(0) + '" data-field="commPct" />%</td>';
+      html += '<td><input type="number" step="1" min="0" max="50" class="table-input num-input" value="' + calc.returnPct.toFixed(0) + '" data-field="returnPct" />%</td>';
       html += '<td class="col-num">' + money(calc.totalDeductions) + '</td>';
       html += '<td class="col-num ' + (calc.netProfit >= 0 ? 'profit-pos' : 'profit-neg') + '">' + money(calc.netProfit) + '</td>';
       html += '<td class="col-num"><span class="margin-badge ' + calc.statusClass + '">' + pct(calc.netMargin) + '</span></td>';
@@ -245,7 +237,7 @@
     }
     if (healthEl) {
       if (bfcmStressPct > 0) {
-        healthEl.innerHTML = '<span class="text-red">🚨 ' + bfcmLossCount + ' SKUs Lose Money at -' + bfcmStressPct + '%</span>';
+        healthEl.innerHTML = '<span class="text-red">Alert: ' + bfcmLossCount + ' SKUs Lose Money at -' + bfcmStressPct + '%</span>';
       } else {
         healthEl.innerHTML = '<span class="text-green">' + safeCount + ' Safe</span> / <span class="text-red">' + riskCount + ' At Risk</span>';
       }
@@ -312,6 +304,8 @@
     var idxComm = headers.findIndex(function (h) { return h.indexOf('comm') !== -1 || h.indexOf('affiliate') !== -1; });
     var idxReturn = headers.findIndex(function (h) { return h.indexOf('return') !== -1 || h.indexOf('refund') !== -1; });
 
+    var isLbCol = idxWeight >= 0 && /\blb|pound/i.test(headers[idxWeight]) && !/\boz/i.test(headers[idxWeight]);
+
     // Fallbacks if header labels are missing
     if (idxSku === -1) idxSku = 0;
     if (idxName === -1) idxName = 1;
@@ -319,18 +313,29 @@
     if (idxCogs === -1) idxCogs = 3;
     if (idxWeight === -1) idxWeight = 4;
 
+    var cell = function (row, idx) {
+      return (idx >= 0 && idx < row.length && row[idx] !== undefined && row[idx] !== null) ? String(row[idx]).trim() : '';
+    };
+    var parseNum = function (raw, fallback) {
+      var clean = String(raw || '').replace(/[^0-9.-]/g, '');
+      if (!clean) return fallback;
+      var v = parseFloat(clean);
+      return isNaN(v) ? fallback : v;
+    };
+
     var items = [];
     for (var i = 1; i < lines.length; i++) {
       var row = parseCSVLine(lines[i]);
       if (row.length < 2) continue;
 
-      var sku = (idxSku !== -1 && row[idxSku]) ? row[idxSku] : ('SKU-' + i);
-      var name = (idxName !== -1 && row[idxName]) ? row[idxName] : ('Product ' + i);
-      var price = idxPrice !== -1 ? (parseFloat(row[idxPrice].replace(/[^0-9.]/g, '')) || 0) : 19.99;
-      var cogs = idxCogs !== -1 ? (parseFloat(row[idxCogs].replace(/[^0-9.]/g, '')) || 0) : 4.50;
-      var weight = idxWeight !== -1 ? (parseFloat(row[idxWeight].replace(/[^0-9.]/g, '')) || 8) : 8;
-      var comm = idxComm !== -1 ? (parseFloat(row[idxComm].replace(/[^0-9.]/g, '')) || 15) : 15;
-      var ret = idxReturn !== -1 ? (parseFloat(row[idxReturn].replace(/[^0-9.]/g, '')) || 8) : 8;
+      var sku = cell(row, idxSku) || ('SKU-' + i);
+      var name = cell(row, idxName) || ('Product ' + i);
+      var price = Math.max(0, parseNum(cell(row, idxPrice), 19.99));
+      var cogs = Math.max(0, parseNum(cell(row, idxCogs), 4.50));
+      var rawWeight = Math.max(0.1, parseNum(cell(row, idxWeight), isLbCol ? 0.5 : 8));
+      var weight = isLbCol ? (rawWeight * 16) : rawWeight;
+      var comm = Math.min(80, Math.max(0, parseNum(cell(row, idxComm), 15)));
+      var ret = Math.min(100, Math.max(0, parseNum(cell(row, idxReturn), 8)));
 
       items.push({
         sku: sku,

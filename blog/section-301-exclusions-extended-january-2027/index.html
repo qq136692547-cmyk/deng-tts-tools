@@ -19,9 +19,9 @@
 <meta name="twitter:image" content="https://ttcalc.shop/assets/images/og-default.jpg" />
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#08090a" />
-<link rel="stylesheet" href="/assets/css/design-tokens.css" />
-<link rel="stylesheet" href="/assets/css/site.css" />
+<meta name="theme-color" content="#F8F9FA" />
+<link rel="stylesheet" href="/assets/css/design-tokens.css?v=20261206" />
+<link rel="stylesheet" href="/assets/css/site.css?v=20261206" />
 
 <script type="application/ld+json">
 {
@@ -62,6 +62,7 @@
 </script>
 </head>
 <body class="blog-post">
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="container header-inner">
@@ -123,7 +124,8 @@
       <p>Second, the November 6 product-exclusion decision arrived on the last business day before the deadline and was posted as a notice on USTR's exclusion-process page rather than as a standalone press release. USTR's November 2026 press index lists four items; the November 6 item is a readout of Ambassador Greer's call with Vice Premier He Lifeng, and that readout discusses agricultural purchases, rare earths and critical minerals &mdash; it does not mention the 178 exclusions or any extension. A researcher checking the press page alone would reasonably conclude nothing had been decided.</p>
       <p>Third, secondary coverage cascaded on November 8 and 9. Chinese financial press (Caixin, 21st Century Business Herald) reported the two-month extension on November 9; trade-news aggregators carried it on November 8; a tariff tracker updated its November 2 note on November 8 to say the November 9 expiration &ldquo;is no longer the deadline in USTR's posted decision.&rdquo; That tracker also stated plainly that its own November 8 Federal Register check did not identify corresponding <em>published</em> notices, and that it was not describing either notice as already published in the Federal Register. We reached the same limit: <strong>we verified the notice as posted on ustr.gov on November 6, 2026, but we could not independently verify a Federal Register publication or an FR document number for it.</strong> We are labelling that gap rather than filling it with a plausible-looking citation.</p>
 
-      <table class="comparison-table">
+      <div class="table-scroll">
+<table class="comparison-table">
         <caption class="sr-only">Claims about the November 9, 2026 Section 301 exclusion deadline, with their source and status as of November 9, 2026.</caption>
         <thead>
           <tr><th>Claim</th><th>Where it came from</th><th>Status as of Nov 9, 2026</th><th>Evidence grade</th></tr>
@@ -161,13 +163,15 @@
           </tr>
         </tbody>
       </table>
+</div>
 
       <h2>3. Why the distinction changes your landed cost math</h2>
       <p>An exclusion is not a discount you apply at checkout. It is a customs classification outcome, and the variable that decides it is the <strong>date the goods are entered for consumption, or withdrawn from warehouse for consumption</strong> &mdash; not the purchase order date, the sailing date, the bill of lading, or the delivery date. That single rule is why a two-month shift is worth real money to a cross-border seller with containers on the water: a shipment scheduled to arrive in late December now falls inside the relief window rather than outside it.</p>
       <p>The second reason the distinction matters is that many costing models still stack tariff components that should not be there. The current layering we model is MFN base duty, Section 301, Section 232, forced-labour provisions, and AD/CVD where applicable. IEEPA-based tariffs were ruled unlawful in February 2026 and a refund process exists; <strong>we deliberately do not model them</strong>. Several competing calculators still add those dead percentages on top, which quietly inflates a landed cost by double digits before you have entered a single number. Duty-free de minimis treatment ended globally on August 29, 2025, so there is no small-parcel shortcut around the entry question either.</p>
       <p>And the third reason: <strong>we do not pre-fill any of these rates.</strong> Which Section 301 list applies to your ten-digit HTS line is a classification question for your broker. Press reports describe the re-imposed additional duties as 7.5% on List 4A and 25% on Lists 1&ndash;3, but that is a description of the published schedule, not a number any calculator on this site should assume for you. Every rate in the landed cost model is entered by you. A tool that hard-codes a tariff percentage is a tool that will be wrong the next time USTR moves a date &mdash; which, as this week demonstrated, it does.</p>
 
-      <table class="comparison-table">
+      <div class="table-scroll">
+<table class="comparison-table">
         <caption class="sr-only">Who supplies each landed cost input and what TTCalc does with it.</caption>
         <thead>
           <tr><th>Landed cost input</th><th>Who supplies the value</th><th>What TTCalc does</th></tr>
@@ -180,6 +184,7 @@
           <tr><td>Entry-for-consumption date</td><td>Your customs broker's filing plan</td><td>You decide which scenario you are pricing</td></tr>
         </tbody>
       </table>
+</div>
 
       <h2>4. A two-scenario worksheet you can actually run</h2>
       <p>You do not need to predict what USTR will do in January. You need two costed versions of the same SKU and a rule for which one governs a given shipment. Here is the sequence we use.</p>
@@ -191,7 +196,8 @@
         <li><strong>Decide by entry date, then write it down.</strong> For each open purchase order, record the expected entry-for-consumption date and which scenario applies. A sailing date does not lock in exclusion eligibility.</li>
       </ol>
 
-      <table class="comparison-table">
+      <div class="table-scroll">
+<table class="comparison-table">
         <caption class="sr-only">The two tariff scenarios a seller should cost side by side.</caption>
         <thead>
           <tr><th>Scenario</th><th>Entry-for-consumption date</th><th>Exclusion status</th><th>What you enter</th></tr>
@@ -202,6 +208,7 @@
           <tr><td><strong>Not a scenario</strong></td><td>Any date</td><td>IEEPA-based tariffs</td><td>Nothing. These are not modelled on this site</td></tr>
         </tbody>
       </table>
+</div>
 
       <h2>5. What to do in the two-month window</h2>
       <p>A two-month reprieve is not a reason to do nothing; it is a bounded planning horizon. Five actions, in order:</p>
@@ -212,7 +219,7 @@
         <li><strong>Build scenario B anyway.</strong> Relief is temporary and USTR has not committed to another extension. A shipment leaving late in the year may enter after the window closes.</li>
         <li><strong>Separate government charges from commercial freight.</strong> The separate maritime suspension and ordinary ocean freight, fuel surcharges, terminal charges and drayage are different things. If a quote includes a &ldquo;China ship fee&rdquo; tied to the Section 301 maritime action, ask the carrier which charge it is, whether the quote assumes the suspended fees restart, and whether it will be revised.</li>
       </ol>
-      <p>One more input is worth checking before you commit inventory: whether the underlying demand is still there. Cost modelling tells you what a SKU must sell for; it does not tell you the category is still moving. <strong>Disclosure: TTCalc may earn a commission if you subscribe to FastMoss through this link, at no extra cost to you; FastMoss is currently our active analytics affiliate partner (alongside applied/upcoming payout partner routes such as Wise and Payoneer listed on our affiliate disclosure).</strong> Use it to <a href="https://www.fastmoss.com/dashboard?refCode=PC0491" target="_blank" rel="sponsored noopener">check live product, shop and category data before you size a Q1 order ★</a>, then verify the finding against your own Seller Center. The code <strong>PC0491</strong> is also a 10% signup discount; using our link does not change your price. See our <a href="/affiliate-disclosure/">affiliate disclosure</a> for details.</p>
+      <p>One more input is worth checking before you commit inventory: whether the underlying demand is still there. Cost modelling tells you what a SKU must sell for; it does not tell you the category is still moving. <strong>Disclosure: TTCalc may earn a commission if you subscribe to FastMoss through this link, at no extra cost to you; FastMoss is currently our active analytics affiliate partner (alongside applied/upcoming payout partner routes such as Wise and Payoneer listed on our affiliate disclosure).</strong> Use it to <a href="https://www.fastmoss.com/dashboard?refCode=PC0491" target="_blank" rel="sponsored noopener">check live product, shop and category data before you size a Q1 order</a>, then verify the finding against your own Seller Center. The code <strong>PC0491</strong> is also a 10% signup discount; using our link does not change your price. See our <a href="/affiliate-disclosure/">affiliate disclosure</a> for details.</p>
 
       <h2>6. Frequently asked questions</h2>
       <div class="faq">
@@ -249,7 +256,7 @@
         <a class="btn btn-ghost" href="/tools/tiktok-profit-calculator/">See the per-unit margin for both scenarios</a>
         <a class="btn btn-ghost" href="/tools/tiktok-batch-calculator/">Price a full SKU batch from a CSV</a>
       </p>
-      <p>Or, if the real question is which SKUs are still worth stocking into Q1, <a href="https://www.fastmoss.com/dashboard?refCode=PC0491" target="_blank" rel="sponsored noopener">check live category and product data on FastMoss ★</a> &mdash; as disclosed above, this is an affiliate link and your price does not change.</p>
+      <p>Or, if the real question is which SKUs are still worth stocking into Q1, <a href="https://www.fastmoss.com/dashboard?refCode=PC0491" target="_blank" rel="sponsored noopener">check live category and product data on FastMoss</a> &mdash; as disclosed above, this is an affiliate link and your price does not change.</p>
 
       <section class="sources" aria-label="Sources and evidence grades">
         <h2>Sources and evidence grades</h2>
@@ -289,7 +296,7 @@
       <div class="footer-brand">
         <a class="logo" href="/"><img src="/assets/images/logo.svg" alt="" /><span>TTCalc</span></a>
         <p>Free TikTok Shop calculator &amp; seller tools. Independent project, not affiliated with TikTok or ByteDance.</p>
-        <p class="footer-privacy-badge">🛡️ 100% Zero Ads · 100% In-Browser Calculation — your pricing &amp; margin data never touches any server.</p>
+        <p class="footer-privacy-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>100% Zero Ads &middot; 100% In-Browser Calculation &mdash; your pricing &amp; margin data never touches any server.</span></p>
       </div>
       <div class="footer-col">
         <h4>Tools</h4>
@@ -341,6 +348,6 @@
 <!-- English-only page: no translation keys or translation attributes are used here.
      The translation dictionary and language-switcher script are intentionally not loaded.
      See 03-integration-notes.md section 3 for the compatibility rationale and the optional skip marker. -->
-<script defer src="/assets/js/consent.js"></script>
+<script defer src="/assets/js/consent.js?v=20261206"></script>
 </body>
 </html>

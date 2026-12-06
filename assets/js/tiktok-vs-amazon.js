@@ -7,7 +7,12 @@
   // (i18n.js loads after this file, but always before DOMContentLoaded).
   function T(key, fallback) { return window.ttcalcT ? window.ttcalcT(key, fallback) : fallback; }
   function num(s) { var v = parseFloat(s); return isNaN(v) || v < 0 ? 0 : v; }
-  function fmt(n) { var s = n.toFixed(2); return '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmt(n) {
+    if (!isFinite(n) || Math.abs(n) < 0.005) return '$0.00';
+    var sign = n < 0 ? '-' : '';
+    var s = Math.abs(n).toFixed(2);
+    return sign + '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
   // Single-line summary is the only live region; announcing the whole result
   // block made screen readers repeat every row on each keystroke.
   var announceTimer;
@@ -43,16 +48,16 @@
     var cogs   = num(get('cogs').value);
     var shipAmz = num(get('shipAmz').value);
     var shipTts = num(get('shipTts').value);
-    var creatorPct = num(get('creator').value);
+    var creatorPct = Math.min(80, num(get('creator').value));
     var adsAmz = num(get('adsAmz').value) / 100;
     var adsTts = num(get('adsTts').value) / 100;
-    var returnRate = num(get('returnRate').value) / 100;
+    var returnRate = Math.min(100, num(get('returnRate').value)) / 100;
     var returnHandlingFee = num(get('returnHandlingFee').value);
     var fbtTier = window.FBT_TIERS ? window.FBT_TIERS[+get('fbtTier').value || 0].rates[+get('fbtUnits').value || 0] : 0; // FBT per unit (incl. multi-item, rate card Jul 13 2026)
     var amzFuelPct = num(get('amzFuelPct').value);
     var catSel = get('category');
     var referralRate = catSel ? parseFloat(catSel.value) : R.defaultReferralRate;
-    var resellRate = num(get('resellRate').value) / 100;
+    var resellRate = Math.min(100, num(get('resellRate').value)) / 100;
     var shipChargedTts = num(get('shippingChargedTts').value);  // shipping the buyer pays on TikTok
     var shipChargedAmz = num(get('shippingChargedAmz').value);  // shipping the buyer pays on Amazon
 
@@ -62,7 +67,11 @@
     var amzLowInv = num(get('amzLowInv').value);
 
     if (isNaN(sale) || sale <= 0) {
-      // Same reasoning as the other calculators: keep the guard, add the explanation.
+      // Clear prior numeric comparisons so stale numbers never linger when price is 0.
+      ['r_amz_fees','r_tts_fees','r_amz_profit','r_tts_profit','r_amz_margin','r_tts_margin'].forEach(function (id) {
+        var el = get(id);
+        if (el) el.textContent = '\u2014';
+      });
       var w0 = get('r_winner');
       if (w0) {
         w0.textContent = T('va.note.noPrice', 'Enter a sale price to compare the two.');

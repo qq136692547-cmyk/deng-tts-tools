@@ -8,3 +8,6 @@
 .playwright-cli/
 .wrangler/
 .git/
+SITE.md
+DESIGN.md
+README.md
