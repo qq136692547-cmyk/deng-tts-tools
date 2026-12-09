@@ -9,7 +9,7 @@
  *   - never touched: cross-origin requests (cross-origin frames, analytics),
  */
 
-var VERSION = 'v2026-12-09-ttcalc7';
+var VERSION = 'v2026-12-10-ttcalc8';
 var RUNTIME = 'ttcalc-rt-' + VERSION;
 
 self.addEventListener('install', function (e) {
