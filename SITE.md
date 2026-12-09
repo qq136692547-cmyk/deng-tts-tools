@@ -17,7 +17,7 @@
 
 ---
 
-## 2. Exact HTML & Asset Inventory (`64` Total `.html` Files)
+## 2. Exact HTML & Asset Inventory (`65` Total `.html` Files)
 
 | Category | Count | Exact Paths |
 | :--- | :---: | :--- |
@@ -25,9 +25,9 @@
 | **Non-Indexable / Verification HTML** | **4** | `404.html` (`noindex, follow`), `extension-welcome/index.html` (`noindex, follow`), `sponsor/index.html` (`noindex, follow`), `google549b561c38ba8bae.html` (Google verification token — leave untouched) |
 | **Non-Protected Indexable: Top-Level & Utility** | **10** | `index.html`, `about/index.html`, `affiliate-disclosure/index.html`, `contact/index.html`, `embed/index.html` (`index, follow`, in `sitemap.xml`), `fastmoss-discount/index.html`, `fee-schedule/index.html`, `privacy/index.html`, `rate-updates/index.html`, `terms/index.html` |
 | **Non-Protected Indexable: Tools** | **10** | `tools/index.html`, `tools/tiktok-batch-calculator/index.html`, `tools/tiktok-creator-commission-calculator/index.html`, `tools/tiktok-fbt-calculator/index.html`, `tools/tiktok-fbt-storage-calculator/index.html`, `tools/tiktok-fee-calculator/index.html`, `tools/tiktok-landed-cost-calculator/index.html`, `tools/tiktok-profit-calculator/index.html`, `tools/tiktok-roas-calculator/index.html`, `tools/tiktok-vs-amazon/index.html` |
-| **Non-Protected Indexable: Blog** | **38** | `blog/index.html` + 37 non-protected `blog/*/index.html` articles (40 total under `blog/` including the 2 protected files) |
-| **Total Non-Protected Indexable Pages** | **58** | `10 + 10 + 38 = 58` (`56` URLs listed in `sitemap.xml`: 4 legal/disclosure pages `affiliate-disclosure/`, `contact/`, `privacy/`, `terms/` are omitted from `sitemap.xml`, while the `2` protected blog files are included) |
-| **Total `.html` Files in Repo** | **64** | `58 + 4 + 2 = 64` |
+| **Non-Protected Indexable: Blog** | **39** | `blog/index.html` + 38 non-protected `blog/*/index.html` articles (41 total under `blog/` including the 2 protected files) |
+| **Total Non-Protected Indexable Pages** | **59** | `10 + 10 + 39 = 59` (`57` URLs listed in `sitemap.xml`: 4 legal/disclosure pages `affiliate-disclosure/`, `contact/`, `privacy/`, `terms/` are omitted from `sitemap.xml`, while the `2` protected blog files are included) |
+| **Total `.html` Files in Repo** | **65** | `59 + 4 + 2 = 65` |
 
 ### Core Infrastructure & Static Asset Files
 - **Stylesheets (`3`)**: `assets/css/design-tokens.css`, `assets/css/site.css`, `assets/css/home-v5.css`
@@ -42,7 +42,7 @@
 ## 3. Bilingual i18n Contract (`i18n.js` & `translations.js`)
 
 ### 3.1 Language Toggle & Runtime Behavior
-- **Toggle Button**: `<button id="lang-toggle" class="lang-toggle" aria-label="切换到中文">中文</button>` MUST be present in `.main-nav` on all **57 i18n-enabled non-protected HTML pages** (`64` total − `2` protected − `5` exempt = `57`, with `404.html` and `sponsor/index.html` included).
+- **Toggle Button**: `<button id="lang-toggle" class="lang-toggle" aria-label="切换到中文">中文</button>` MUST be present in `.main-nav` on all **58 i18n-enabled non-protected HTML pages** (`65` total − `2` protected − `5` exempt = `58`, with `404.html` and `sponsor/index.html` included).
 - **5 Exempt Non-Protected HTML Files**:
   1. `extension-welcome/index.html` (English-only welcome page; does not load `translations.js` / `i18n.js`)
   2. `google549b561c38ba8bae.html` (Google verification token)
@@ -104,7 +104,7 @@ Every `.nextstep-card` link and homepage workbench carry-over link preserves the
 4. **Redirects (`_redirects`)**:
    - Preserves all 301 consolidation rules (`/tools/tiktok-product-photo/*`, `/blog/tiktok-shop-profit-calculator-guide/`, `/blog/tiktok-shop-vs-amazon-fba/`, `/blog/tiktok-shop-section-301-tariff-exclusions-expiring-2026/`, defensive `/404` rules) and all `/go/*` forwarding routes (`/go/fastmoss`, `/go/kalodata`, `/go/discount`, `/go/wise`, `/go/payoneer`, `/go/worldfirst`, `/go/workbook`, `/go/sheets-master`, `/go/extension`, `/go/chrome`).
 5. **Service Worker (`sw.js`)**:
-   - Bump `VERSION` from `'v2026-11-20-ttcalc3'` to `'v2026-12-06-ttcalc4'` (cleaning old `ttcalc-*` caches on activate) while keeping precache URLs (`/assets/css/site.css`, `/assets/css/design-tokens.css`, `/assets/js/rates.js`, `/assets/js/fbt-rates.js`) and network-first HTML/JS + stale-while-revalidate asset strategy.
+   - Currently at `VERSION = 'v2026-12-07-ttcalc6'` (cleaning old `ttcalc-*` caches on activate) while keeping precache URLs (`/assets/css/site.css?v=20261207`, `/assets/css/design-tokens.css?v=20261207`, `/assets/js/rates.js?v=20261207`, `/assets/js/fbt-rates.js?v=20261207`) and network-first HTML/JS + stale-while-revalidate asset strategy.
 
 ---
 
@@ -124,7 +124,7 @@ All pages MUST keep figures 100% aligned with `assets/js/rates.js`, `assets/js/f
 ## 7. SEO, Meta Description & Structured Data Contracts
 
 1. **Meta Description Length (`140–160` characters)**:
-   - Every one of the **58 non-protected indexable pages** MUST have `<meta name="description" ...>` strictly between `140` and `160` characters (both raw attribute text and HTML-decoded).
+   - Every one of the **59 non-protected indexable pages** MUST have `<meta name="description" ...>` strictly between `140` and `160` characters (both raw attribute text and HTML-decoded).
    - Required remediations:
      - `blog/tiktok-shop-fbt-large-item-tiers-november-2026/index.html` (`70` -> `145–158` chars)
      - `blog/tiktok-shop-fees-statistics-2026/index.html` (`161` -> `145–158` chars)
@@ -133,4 +133,4 @@ All pages MUST keep figures 100% aligned with `assets/js/rates.js`, `assets/js/f
    - `index.html` `FAQPage` JSON-LD MUST contain all **4** visible FAQs (`4/4` parity).
    - `index.html` `<meta name="date">`, `<meta http-equiv="last-modified">`, and `sitemap.xml` `/` `<lastmod>` updated to `2026-12-06` (without altering official rate effective dates in copy).
 3. **Cache-Busting Consistency**:
-   - All modified M4/M5/M6 HTML pages standardize CSS/JS query strings to `?v=20261206` with zero duplicate `<link rel="stylesheet">` tags.
+   - All modified M4/M5/M6 and new HTML pages standardize CSS/JS query strings to `?v=20261207` with zero duplicate `<link rel="stylesheet">` tags.

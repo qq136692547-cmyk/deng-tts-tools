@@ -29,6 +29,8 @@
 
 ## Guides
 
+- [Nano Banana 3 for TikTok Shop Product Photos (2026)](https://ttcalc.shop/blog/nano-banana-3-tiktok-shop-product-photos-2026/): Unit-economics breakdown of gemini-nano-banana-3 ($0.0336/1K, $0.0168 Batch API, $0.3402 8K upscale, $1.50/1M input, $7.50/1M text/SVG XML, $30.00/1M image output), svg_layering workflows, interactive SKU cost calculator, and 8 copyable prompts.
+
 - [TikTok Shop Fees & Seller Statistics 2026](https://ttcalc.shop/blog/tiktok-shop-fees-statistics-2026/): Primary-source 2026 US benchmark dataset with 10 copyable stat cards, 6%/5%/3% referral table ($0 separate transaction fee + 8% rumor check), all 24 FBT weight tiers (<=4 oz to 150 lb, $4.28–$55.00), 8 daily storage tiers (60 days free, $0.03–$0.27/cu ft/day), June 1 return handling ($0.70/$1.00), refund admin (20% capped at $5.00/SKU), TX placement ($0.20), exit shipping ($0.70), creator commission range (1%–80% official, ~13% third-party avg), and USTR 178 Section 301 exclusions extended through Jan 9, 2027.
 - [TikTok Shop Fees on a $20 Product](https://ttcalc.shop/blog/tiktok-shop-fee-calculator-20-dollar-product-2026/): A $19.99 product carries $5.72 of platform fees, 28.6% of the sale price, because the referral fee scales with price and FBT does not. Line-by-line worked example.
 - [FBT Fee Per Unit 2026](https://ttcalc.shop/blog/tiktok-shop-fbt-fee-per-unit-2026/): All 24 FBT weight tiers we track from $4.28 to $55.00 per unit (<=4 oz to 150 lb, Nov 1, 2026 rate card; 16-150 lb recorded baseline), why the tier matters more than the price, and how multi-item orders price per order instead of per unit.
@@ -117,6 +119,8 @@
 - [如何一次性测算几十个或上百个选品 SKU 的利润与保本 ROAS？](https://ttcalc.shop/tools/tiktok-batch-calculator/)：使用 Multi-SKU 批量计算器，直接上传 CSV 或加载示例，浏览器本地毫秒级跑出每个 SKU 的净利润、毛利率与 GMV Max 保本 ROAS，并支持一键导出包含全部费率明细的完整表格。
 
 ### 精选深度指南
+
+- [Nano Banana 3 TikTok Shop 商品主图实战与成本算账 (2026)](https://ttcalc.shop/blog/nano-banana-3-tiktok-shop-product-photos-2026/)：拆解 2026 年 12 月 8 日发布的 gemini-nano-banana-3 官方定价（1K 标准 $0.0336/张、Batch API $0.0168/张、8K 放大 $0.3402/张、输入 $1.50/1M、文本与 SVG 输出 $7.50/1M、图片输出 $30.00/1M），提供 svg_layering 分层工作流、交互式单件省钱计算器与 8 组可复制电商提示词。
 
 - [2026 最佳 TikTok 广告谍报与投流素材工具评测](https://ttcalc.shop/blog/best-tiktok-shop-ad-spy-tools-2026/)：横向评测 5 大 TikTok 广告间谍工具（Pipiads、Anstrex InStream、Minea、Foreplay.co、BigSpy），详解 GMV Max 素材衰退周期，以及月销 300、1000、3000 单时摊薄软件成本的单件财务回本模型。
 - [2026 最佳 TikTok Shop 达人与分销 CRM 工具对比](https://ttcalc.shop/blog/best-tiktok-shop-creator-crm-tools-2026/)：横向评测 5 大 TikTok Shop 达人 CRM 工具（FastMoss、Kalodata、EchoTik、Modash、InsTrack），详解官方后台在周跟进超 20 人时的私信崩溃点、样品流转履约率提升秘诀，以及每月 $99 软件费的 8~12 倍真实财务回本模型。
