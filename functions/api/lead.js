@@ -25,6 +25,16 @@ function buildHeaders(origin) {
   return headers;
 }
 
+function sanitizeReferer(raw) {
+  if (!raw || typeof raw !== 'string') return '';
+  try {
+    const u = new URL(raw);
+    return (u.origin + u.pathname).slice(0, 200);
+  } catch {
+    return raw.split(/[?#]/)[0].slice(0, 200);
+  }
+}
+
 export async function onRequestPost(context) {
   const origin = context.request.headers.get('Origin');
   if (origin && !isAllowedOrigin(origin)) {
@@ -90,7 +100,7 @@ export async function onRequestPost(context) {
       country: context.request.cf ? context.request.cf.country : '',
       city: context.request.cf ? context.request.cf.city : '',
       userAgent: context.request.headers.get('user-agent') || '',
-      referer: context.request.headers.get('referer') || '',
+      referer: sanitizeReferer(context.request.headers.get('referer') || ''),
       createdAt: new Date().toISOString()
     };
 

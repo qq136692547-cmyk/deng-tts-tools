@@ -29,7 +29,7 @@
   "url": "https://ttcalc.shop/privacy/",
   "inLanguage": "en",
   "isPartOf": { "@type": "WebSite", "name": "TTCalc", "url": "https://ttcalc.shop/" },
-  "dateModified": "2026-11-25"
+  "dateModified": "2026-12-13"
 }
 </script>
 
@@ -78,13 +78,13 @@
 <main id="main" class="container" style="padding-top:var(--s-7); padding-bottom:var(--s-7); max-width:780px;">
   <span data-i18n="eyebrow.privacy" class="eyebrow">Privacy</span>
   <h1 data-i18n="privacy.h1">Privacy Policy</h1>
-  <p><em data-i18n="privacy.updated">Last updated: 2026-11-25.</em></p>
+  <p><em data-i18n="privacy.updated">Last updated: 2026-12-13.</em></p>
 
   <h2 data-i18n="privacy.h.summary">Summary</h2>
   <p data-i18n="privacy.summary.p">TTCalc calculators process the financial data you enter locally in your browser with no account required. We measure aggregate site traffic using cookie-less, zero-PII Cloudflare Web Analytics; optional features — such as submitting your email to download our free 10-SKU starter CSV or opting into Google Analytics 4 — use Cloudflare Workers KV and Google LLC as described below.</p>
 
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.h.local">Local calculators</h2>
-  <p data-i18n="privacy.local.p">Financial inputs such as sale price, COGS, fees, weights, ad spend, and expected returns are processed in your browser. TTCalc does not require an account or send calculator inputs to its backend.</p>
+  <p data-i18n="privacy.local.p">Financial inputs such as sale price, COGS, fees, weights, ad spend, and expected returns are processed locally in your browser. TTCalc does not require an account or send calculator inputs to its backend. Cross-calculator handoffs and copied share links store parameters only in the client-side URL fragment (#...), which browsers do not transmit in HTTP requests to our servers, and our analytics configuration strips URL fragments and calculator parameters.</p>
 
   <h2 id="chrome-extension" style="margin-top:var(--s-5);" data-i18n="privacy.ext.h">TTCalc Chrome Extension</h2>
   <p data-i18n-html="privacy.ext.p">The <strong>TTCalc: Profit &amp; Margin Calculator for TikTok Shop</strong> Chrome extension is built to operate 100% locally inside your browser side panel:</p>
@@ -102,7 +102,7 @@
   <p data-i18n-html="privacy.analytics.p">TTCalc uses two measurement layers, neither of which receives your calculator inputs or email address: (1) <strong>Cloudflare Web Analytics</strong> &mdash; a privacy-first, cookie-less, zero-PII script that records aggregate page views and web performance metrics everywhere without setting cookies or storing personal identifiers; and (2) <strong>Google Analytics 4 (GA4)</strong> &mdash; used to measure aggregate page views, tool usage, referrers, and outbound link events. In strict GDPR/UK/EEA regions (<code>strict</code>), GA4 is strictly opt-in and loads only after you select <em>Accept all</em>; in other opt-out regions (<code>row</code>), anonymous GA4 measurement starts with notice and you can opt out at any time.</p>
 
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.affH">Affiliate links</h2>
-  <p data-i18n-html="privacy.affP">Some links on this site are affiliate links. When you subscribe to a partner tool through them, the partner may pay TTCalc a commission at <strong>no extra cost to you</strong>. FastMoss and Wise are active affiliate partners (Payoneer is an applied/upcoming payout partner route). Partners never pay us to alter our fee tables or verdicts. See our <a href="/affiliate-disclosure/">affiliate disclosure</a> for full details.</p>
+  <p data-i18n-html="privacy.affP">Some links on this site are affiliate or sponsored links. When you subscribe to a partner tool through them, the partner may pay TTCalc a commission or sponsorship fee at <strong>no extra cost to you</strong>. FastMoss, RapidTok, and Wise are active affiliate partners, and paid placements carry clear sponsored disclosures. Partners never pay us to alter our fee tables or verdicts. See our <a href="/affiliate-disclosure/">affiliate disclosure</a> for full details.</p>
 
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.h.ads">Zero-Ad Policy</h2>
   <p data-i18n-html="privacy.ads.p2">TTCalc operates 100% ad-free. We do not use third-party display advertising networks, do not show pop-ups or interstitial banners, and do not sell or monetize your browsing behavior with ad brokers. All financial calculations occur strictly in your local browser without transmitting product or margin data.</p>
@@ -131,7 +131,7 @@
   <p data-i18n-html="privacy.transfer.p2"><strong>What TTCalc does not claim.</strong> TTCalc is not itself a participant in the Data Privacy Framework. We do not self-certify under it, and we cannot extend a certification we do not hold. The two bullets above describe frameworks our processors are certified under — that is the transfer mechanism our data flows actually depend on, and describing it as our own certification would be inaccurate.</p>
 
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.h.retention">Data retention</h2>
-  <p data-i18n="privacy.retention.p">Calculator inputs are not stored — they stay in your browser tab and are discarded when you close it. Optional email submissions for the free starter CSV are retained in Cloudflare Workers KV until you request deletion via email or a GitHub issue. Analytics data follows Google Analytics 4 retention settings.</p>
+  <p data-i18n="privacy.retention.p">Calculator inputs are never stored on TTCalc servers. For convenience, the calculator workspace automatically saves your most recent inputs and any product cards you choose to pin strictly in your own browser's localStorage (along with your optional remembered email if you submit the starter CSV form); they remain on your device until you delete them or clear site data. Optional email submissions for the free starter CSV are retained in Cloudflare Workers KV until you request deletion via email or a GitHub issue. Analytics data follows Google Analytics 4 retention settings.</p>
 
   <h2 style="margin-top:var(--s-5);" data-i18n="privacy.h.rights">Your rights</h2>
   <p data-i18n="privacy.rights.p1">Depending on where you live, you may have the right to access, correct, delete, or export personal data about you, and to object to or restrict certain processing (for example, rights under the GDPR in the EU/UK, or the CCPA/CPRA in California). TTCalc holds no user accounts or stored calculator inputs; if you submitted an email in the optional starter CSV modal, you can request access or deletion at any time. Clearing site data in your browser also removes your local language and consent preferences.</p>
@@ -148,7 +148,7 @@
 
   <h2 id="cookies" style="margin-top:var(--s-5);" data-i18n="privacy.h.cookies">Cookies and your consent choice</h2>
   <p style="margin:var(--s-3) 0;"><button type="button" class="consent-btn consent-btn-accept consent-btn--solid" data-consent-open data-i18n="privacy.cookies.btn">Manage Cookie Settings</button></p>
-  <p data-i18n="privacy.cookies.p1">Cloudflare Web Analytics sets no cookies and uses no browser storage everywhere on TTCalc. Cookies and local storage on TTCalc come from two places: the site's own stored preferences (your language choice and your consent record, kept strictly in your browser) and Google Analytics 4 anonymous measurement.</p>
+  <p data-i18n="privacy.cookies.p1">Cloudflare Web Analytics sets no cookies and uses no browser storage everywhere on TTCalc. Cookies and local storage on TTCalc come from two places: the site's own on-device preferences and workspace storage (your language choice, consent record, auto-saved recent calculator inputs, pinned product cards, and optional remembered CSV email — all kept strictly in your browser) and Google Analytics 4 anonymous measurement.</p>
   <p data-i18n-html="privacy.cookies.p2"><strong>100% Ad-Free. Regional GA4 consent &amp; instant opt-out.</strong> Cloudflare Web Analytics is cookie-less and zero-PII everywhere. For Google Analytics 4, visitors in strict GDPR/UK/EEA regions are strictly opt-in (GA4 loads only after you explicitly select <em>Accept all</em>); visitors in other regions start under an opt-out notice and can reject or withdraw at any time using the banner or the <em>Manage Cookie Settings</em> button above. No advertising trackers or cross-site profiling cookies are ever set. All calculators, blog posts, and tools remain 100% functional regardless of your preference.</p>
   <p data-i18n-html="privacy.cookies.p3">You can change your mind at any time using the <a href="#" data-consent-open>Cookie settings</a> trigger here or via the footer link on any page. Switching from active or accepted to rejected reloads the page, which is what stops Google Analytics from continuing to run. Clearing site data in your browser also clears the stored choice, and the banner will ask again on your next visit.</p>
   <p data-i18n="privacy.cookies.p4">Blocking or deleting cookies through your browser settings still works as well, and will not affect any calculator.</p>
@@ -217,9 +217,9 @@
     </p>
   </div>
 </footer>
-<script defer src="/assets/js/consent.js?v=20261207"></script>
-<script defer src="/assets/js/translations.js?v=20261207"></script>
+<script defer src="/assets/js/consent.js?v=20261213"></script>
+<script defer src="/assets/js/translations.js?v=20261213"></script>
 <script defer src="/assets/js/i18n.js?v=20261207"></script>
-<script defer src="/assets/js/ux.js?v=20261207"></script>
+<script defer src="/assets/js/ux.js?v=20261213"></script>
 </body>
 </html>

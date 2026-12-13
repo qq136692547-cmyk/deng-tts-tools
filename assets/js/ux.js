@@ -323,6 +323,7 @@
   var CARRY_GROUPS = window.TTCALC_CARRY_GROUPS;
 
   function carrySearch() {
+    var fromHash = new URLSearchParams((location.hash || '').replace(/^#/, ''));
     var fromUrl = new URLSearchParams(location.search);
     var out = new URLSearchParams();
     CARRY_GROUPS.forEach(function (group) {
@@ -330,13 +331,14 @@
       for (var i = 0; i < group.length; i++) {
         var el = document.getElementById(group[i]);
         if (el && el.value !== '') { value = el.value; break; }
+        if (fromHash.get(group[i]) !== null) { value = fromHash.get(group[i]); break; }
         if (fromUrl.get(group[i]) !== null) { value = fromUrl.get(group[i]); break; }
       }
       if (value === null) return;
       group.forEach(function (name) { out.set(name, value); });
     });
     var qs = out.toString();
-    return qs ? '?' + qs : '';
+    return qs ? '#' + qs : '';
   }
 
   function syncNextstepLinks() {
@@ -344,7 +346,13 @@
     if (!nav) return;
     var suffix = carrySearch();
     nav.querySelectorAll('a.nextstep-card[href]').forEach(function (a) {
-      a.setAttribute('href', a.getAttribute('href').split('?')[0] + suffix);
+      var raw = a.getAttribute('href') || '';
+      var base = raw.split('#')[0].split('?')[0];
+      if (base.indexOf('/tools/') !== 0) {
+        a.setAttribute('href', base);
+        return;
+      }
+      a.setAttribute('href', base + suffix);
     });
   }
 

@@ -31,6 +31,24 @@
 
   function unloadAds() {}
 
+  var SAFE_ANALYTICS_QUERY = new Set([
+    'lang', 'embed', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'
+  ]);
+
+  function cleanPageLocation() {
+    try {
+      var u = new URL(window.location.href);
+      var clean = new URLSearchParams();
+      u.searchParams.forEach(function (val, key) {
+        if (SAFE_ANALYTICS_QUERY.has(key)) clean.set(key, val);
+      });
+      var qs = clean.toString();
+      return u.origin + u.pathname + (qs ? '?' + qs : '');
+    } catch (e) {
+      return window.location.origin + window.location.pathname;
+    }
+  }
+
   function loadAnalytics() {
     var id = window.__ttcalcGA;
     if (!id || window.__ttcalcGAReady) return;
@@ -42,7 +60,7 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', id, { anonymize_ip: true });
+    window.gtag('config', id, { anonymize_ip: true, page_location: cleanPageLocation() });
   }
 
   function apply(rec) {

@@ -223,8 +223,15 @@
 
   function copyLink(btn) {
     var p = new URLSearchParams();
-    fieldEls().forEach(function (el) { p.set(el.id, el.value); });
-    var url = location.origin + location.pathname + '?' + p.toString();
+    fieldEls().forEach(function (el) {
+      if (el.type === 'checkbox' || el.type === 'radio') p.set(el.id, el.checked ? '1' : '0');
+      else p.set(el.id, el.value);
+    });
+    var langQ = '';
+    try {
+      if (new URLSearchParams(location.search).get('lang') === 'zh') langQ = '?lang=zh';
+    } catch (e) {}
+    var url = location.origin + location.pathname + langQ + '#' + p.toString();
     var done = function () { flash(btn, T('ui.copied', 'Copied')); if (window.ttcalcTrackEvent) window.ttcalcTrackEvent('copy_share_link'); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url); done(); });
@@ -238,34 +245,85 @@
     var inputsArea = document.querySelector('.calc-inputs');
     if (!inputsArea) return; // not a tool page
 
-    var params = new URLSearchParams(location.search);
     var knownKeys = new Set();
     fieldEls().forEach(function (el) { knownKeys.add(el.id); });
     (window.TTCALC_CARRY_GROUPS || []).forEach(function (group) {
       group.forEach(function (k) { knownKeys.add(k); });
     });
 
-    var paramState = {};
-    var hasCalcParams = false;
-    params.forEach(function (val, key) {
-      if (knownKeys.has(key)) {
-        paramState[key] = val;
-        hasCalcParams = true;
-      }
-    });
+    function readUrlParams() {
+      var hashParams = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+      var searchParams = new URLSearchParams(location.search);
+      var paramState = {};
+      var hasCalcParams = false;
+      var hadLegacyQueryCalc = false;
+      var fromVal = hashParams.get('from') || searchParams.get('from') || '';
 
-    if (params.get('from') === 'landed_cost') {
-      var notice = getEl('cogsImportNotice');
-      if (notice) notice.style.display = 'block';
+      searchParams.forEach(function (val, key) {
+        if (knownKeys.has(key)) {
+          paramState[key] = val;
+          hasCalcParams = true;
+          hadLegacyQueryCalc = true;
+        } else if (key === 'from' && val === 'landed_cost') {
+          hadLegacyQueryCalc = true;
+        }
+      });
+
+      hashParams.forEach(function (val, key) {
+        if (knownKeys.has(key)) {
+          paramState[key] = val;
+          hasCalcParams = true;
+        }
+      });
+
+      return {
+        paramState: paramState,
+        hasCalcParams: hasCalcParams,
+        hadLegacyQueryCalc: hadLegacyQueryCalc,
+        fromVal: fromVal
+      };
     }
 
+    var parsed = readUrlParams();
+
+    if (parsed.hadLegacyQueryCalc && window.history && window.history.replaceState) {
+      try {
+        var cleanSearch = new URLSearchParams(location.search);
+        var cleanHash = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+        Object.keys(parsed.paramState).forEach(function (k) {
+          if (!cleanHash.has(k)) cleanHash.set(k, parsed.paramState[k]);
+        });
+        if (parsed.fromVal && !cleanHash.has('from')) cleanHash.set('from', parsed.fromVal);
+        knownKeys.forEach(function (k) { cleanSearch.delete(k); });
+        if (cleanSearch.get('from') === 'landed_cost') cleanSearch.delete('from');
+        var nextQs = cleanSearch.toString();
+        var nextHash = cleanHash.toString();
+        var cleanUrl = location.pathname + (nextQs ? '?' + nextQs : '') + (nextHash ? '#' + nextHash : '');
+        window.history.replaceState(null, '', cleanUrl);
+      } catch (e) {}
+    }
+
+    var notice = getEl('cogsImportNotice');
+    if (notice) notice.style.display = (parsed.fromVal === 'landed_cost') ? 'block' : 'none';
+
+    var hasCalcParams = parsed.hasCalcParams;
     if (hasCalcParams) {
-      applyState(paramState, true);
+      applyState(parsed.paramState, true);
     } else {
       var store = products();
       var last = store.last && store.last[PAGE];
       if (last) applyState(last, true);
     }
+
+    window.addEventListener('hashchange', function () {
+      var nextParsed = readUrlParams();
+      if (nextParsed.hasCalcParams) {
+        hasCalcParams = true;
+        applyState(nextParsed.paramState, true);
+      }
+      var noticeEl = getEl('cogsImportNotice');
+      if (noticeEl) noticeEl.style.display = (nextParsed.fromVal === 'landed_cost') ? 'block' : 'none';
+    });
 
     var hasWsList = !!getEl('wsList');
     if (hasWsList) {

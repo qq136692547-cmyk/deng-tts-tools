@@ -144,7 +144,7 @@
       var duty = goods * ratePct / 100;
       var total = goods + freight + insurance + duty + other;
       var unitLanded = (total / units).toFixed(2);
-      window.location.href = '/tools/tiktok-profit-calculator/?cogs=' + encodeURIComponent(unitLanded) + '&from=landed_cost';
+      window.location.href = '/tools/tiktok-profit-calculator/#cogs=' + encodeURIComponent(unitLanded) + '&from=landed_cost';
     });
   }
 

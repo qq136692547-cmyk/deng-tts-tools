@@ -595,10 +595,10 @@
   </p>
 </footer>
 
-<script defer src="/assets/js/consent.js?v=20261207"></script>
-<script defer src="/assets/js/translations.js?v=20261207"></script>
+<script defer src="/assets/js/consent.js?v=20261213"></script>
+<script defer src="/assets/js/translations.js?v=20261213"></script>
 <script defer src="/assets/js/i18n.js?v=20261207"></script>
-<script defer src="/assets/js/ux.js?v=20261207"></script>
+<script defer src="/assets/js/ux.js?v=20261213"></script>
 <script>
 (function () {
   var priceEl = document.getElementById('d1Price');
@@ -707,13 +707,13 @@
       ? selOpt.getAttribute('data-tier')
       : String(fbtEl.selectedIndex);
 
-    var qs = '?sale=' + encodeURIComponent(price.toFixed(2))
+    var hashParams = '#sale=' + encodeURIComponent(price.toFixed(2))
       + '&cogs=' + encodeURIComponent(cogs.toFixed(2))
       + '&category=' + encodeURIComponent(catPct)
       + '&fbtTier=' + encodeURIComponent(fbtTier)
       + '&creator=' + encodeURIComponent(crePct)
       + '&returnRate=' + encodeURIComponent(retPct);
-    var dest = '/tools/tiktok-profit-calculator/' + qs;
+    var dest = '/tools/tiktok-profit-calculator/' + hashParams;
     document.getElementById('d1CarryLink').href = dest;
     document.getElementById('ctaFullProfit').href = dest;
   }
