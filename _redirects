@@ -68,6 +68,8 @@
 /go/extension     https://chromewebstore.google.com/detail/kgjmleonecndbgdebgdfkjjdeacjncip  302
 /go/chrome        https://chromewebstore.google.com/detail/kgjmleonecndbgdebgdfkjjdeacjncip  302
 
+/assets/images/devto-cover.png/  /assets/images/devto-cover.png  301
+
 # 动态规则放最后（Pages 要求 static 在前、dynamic 在后）
 /tools/tiktok-product-photo/*                  /tools/                                         301
 /blog/free-ai-product-photos-2026/*            /tools/                                         301
