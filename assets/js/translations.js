@@ -64,6 +64,7 @@ window.TTCALC_I18N = {
     'batch.guide.li2': '<strong>FBT 150 磅大件费率：</strong> 依据单件重量自动匹配官方最新履约费（从 &le;4 oz 的 $4.28 到 150 lb 特大件梯队）。',
     'batch.guide.li3': '<strong>达人带货佣金与退货损耗：</strong> 精准计入达人分销佣金、退款管理费及无法二次销售的退货货损。',
     'batch.guide.li4': '<strong>GMV Max 保本底线：</strong> 逆向反解盈亏平衡 ROAS 红线，为投流手提供最直观的保本 ROI 依据。',
+    'batch.guide.singleSku': '上传完整 CSV 前想先对单个爆款 SKU 逐项压测目标利润率、退货损耗与达人佣金？打开<a href="/tools/tiktok-profit-calculator/">TikTok Shop 利润与毛利率计算器</a>逐行核算。',
     'nav.landedCost': '关税成本',
     'nav.rateUpdates': '费率更新',
     'footer.legal': '法律信息',
@@ -2920,7 +2921,7 @@ window.TTCALC_I18N = {
     'fesched.sourcesH': '来源',
     'fesched.use3': '官方政策页不写「含支付处理费」这句话——本站不把它当成 TikTok 的原话引用。',
     'fesched.use2': '费率是按 Seller Center 的政策算的，不是按任何一篇第三方费率文章。',
-    'fesched.use1': '先用上表算清「一件商品被拿走多少钱」，再用计算器算净利。',
+    'fesched.use1': '先用上表算清「一件商品被拿走多少钱」，再打开<a href="/tools/tiktok-profit-calculator/">TikTok Shop 利润与毛利率计算器</a>把 COGS、达人佣金、广告和退货全部代入，算出单件净利与有效利润率。',
     'fesched.useH': '怎么用这张表',
     'fesched.fbtNote': '履约费与仓储费的数字与本站<a href="/tools/tiktok-fbt-calculator/">FBT 计算器</a>完全一致——同一份数据，不存在两处不同的费率。',
     'fesched.free': '免费',
@@ -3067,7 +3068,12 @@ window.TTCALC_I18N = {
     'tools.fee.independent': '免费的 TikTok Shop 计算器与卖家工具。独立项目，与 TikTok 或字节跳动无关。',
 
     // Tool pages — Profit Calculator (batch 18)
-    'tools.profit.lede': '每件商品的真实净利润。扣掉每一笔 TikTok 费用、你的货成本和运费之后。',
+    'tools.profit.lede': '单件真实净利润与有效毛利率——按 2026 年 11 月 1 日美区费率与 24 档 FBT 费率卡核验（2026-12-16 复核）。',
+    'tools.profit.qa.label': '2026 TikTok Shop 利润与毛利率公式（2026-12-16 复核）',
+    'tools.profit.qa.summary': '<strong>TikTok Shop 利润率公式：</strong><code>有效毛利率 =（买家实付 − 6% 推荐费 − FBT [$4.28–$55.00] − 达人佣金 − COGS − 运费/仓储 − 广告 − 退货损耗）÷ 买家实付</code>。按已核验 2026-11-01 美区费率（无独立交易手续费、24 档 FBT、Q4 旺季附加费 $0），一件 <strong>$29.99（4–8 oz）</strong>商品在 COGS $6.50、运费 $3.00、入仓 $1.00、10% 广告与 5% 退货率下，未计达人佣金前单件净利 <strong>$9.81（有效毛利率 32.7%）</strong>。对比<a href="/blog/tiktok-shop-fees-2026/">2026 美区全部费用</a>或<a href="/blog/tiktok-shop-shipping-costs-2026/">FBT 与自发货运费</a>。',
+    'tools.profit.batchBanner': '<strong>正在筛选 20+ 个供应商 SKU？</strong>用多 SKU 批量模式通过 CSV 一次测算整份选品清单。',
+    'tools.profit.batchCta': '打开批量模式 →',
+    'tools.profit.sourceNote': '美区推荐费 2024-04-01 生效（6% / 5%，无独立交易手续费）· 24 档 FBT 费率卡 2026-11-01 生效（$4.28–$55.00）· 退货处理费 2026-06-01 生效（$0.70 / $1.00）· 2026-12-16 复核 · L.D. Studio',
     'tools.profit.sourceLine': '佣金生效日 2024-04-01 &middot; FBT 费率卡生效日 2026-11-01 &middot; 人工核对日 2026-11-21 &middot; 来源：<a href="https://seller.tiktokglobalshop.com/university/essay?knowledge_id=140687984494338&amp;role=1&amp;shop_region=US" target="_blank" rel="noopener">美国佣金政策</a>、<a href="https://seller-us.tiktok.com/university/essay?knowledge_id=3507056320268087" target="_blank" rel="noopener">FBT 费率卡</a>',
     'tools.profit.quickLabel': '快速答案',
     'tools.profit.quickAnswer': '2026 年在 TikTok Shop 上，一件 $29.99 的商品在 $6.50 货成本、$3.00 运费、$1.00 入仓运费和 10% 广告支出下，净赚 <strong>每件 $9.81 —— 32.7% 利润率</strong>。这已经扣掉了 6% 佣金（$1.80）、$4.52 的 FBT 履约费和退货成本。按月 100 件算大约是 <strong>$981</strong>。再加 15% 达人佣金，这 $9.81 里有 $4.50 就没了。本页所有数字都假设不向买家单独收取运费，所以佣金基数只是商品价格本身。',
@@ -3209,7 +3215,7 @@ window.TTCALC_I18N = {
 
     // Page titles — the <h1> is not in the extractor scope (batch 18)
     'tools.fee.h1': 'TikTok Shop 费用计算器',
-    'tools.profit.h1': 'TikTok Shop 利润计算器',
+    'tools.profit.h1': 'TikTok Shop 利润与毛利率计算器（2026）',
     'tools.roas.h1': 'TikTok Shop ROAS 计算器',
 
     // Calculator panels — shared chrome + fee/profit (batch 19)
@@ -3264,7 +3270,7 @@ window.TTCALC_I18N = {
     'calc.row.totalTake': 'TikTok 合计抽成',
     'calc.row.txnFee': '− 交易手续费',
     'calc.row.yourShipping': '− 你的运费',
-    'calc.shell.badge': '2026 费率',
+    'calc.shell.badge': '2026-11 费率 · 12-16 复核',
     'calc.shell.copyLink': '复制链接',
     'calc.shell.copyResults': '复制结果',
     'calc.shell.inputs': '输入',
@@ -4488,7 +4494,7 @@ window.TTCALC_I18N = {
     'lead.modal.error': '提交失败，请稍后重试或检查邮箱格式。',
     'lead.modal.success': '免费入门 CSV 已解锁！',
     'lead.modal.openCopy': '立即下载 10-SKU 入门模板 (.CSV)',
-    'print.watermark': 'TTCalc.shop 独立财务实证核算报告 · 费率核验生效日期：2026年11月1日 · 100% 纯本地浏览器隐私运算',
+    'print.watermark': 'TTCalc.shop 独立财务实证核算报告 · 2026年11月费率核验（2026-12-16 复核）· 100% 纯本地浏览器隐私运算',
 
     'meta.date.2026-11-20': '2026年11月20日',
     'bi.read10.spy': '2026-11-20 · 10 分钟阅读',
