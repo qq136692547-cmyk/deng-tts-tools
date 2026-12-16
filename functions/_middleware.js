@@ -50,6 +50,23 @@ export async function onRequest(context) {
     });
   }
 
+  // Eliminate 405 Method Not Allowed on static HTML routes when external link
+  // unfurlers, monitors, or form-redirected bots send OPTIONS or POST to "/".
+  if (!url.pathname.startsWith('/api/')) {
+    if (context.request.method === 'OPTIONS') {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          'Allow': 'GET, HEAD, OPTIONS',
+          'Access-Control-Max-Age': '86400',
+        },
+      });
+    }
+    if (context.request.method === 'POST') {
+      return Response.redirect(url.href, 303);
+    }
+  }
+
   const res = await context.next();
 
   // Only rewrite body-bearing 200/4xx/5xx HTML GET/non-HEAD responses.
