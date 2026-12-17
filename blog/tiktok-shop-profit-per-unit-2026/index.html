@@ -33,13 +33,53 @@
     "url": "https://ttcalc.shop"
   },
   "datePublished": "2026-07-07",
-  "dateModified": "2026-09-14",
+  "dateModified": "2026-12-17",
   "image": "https://ttcalc.shop/assets/images/og-default.jpg",
   "description": "Step-by-step guide to calculating your real TikTok Shop profit per unit. Real examples with $20, $40, and $80 products.",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://ttcalc.shop/blog/tiktok-shop-profit-per-unit-2026/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a separate TikTok Shop US transaction fee in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. TikTok Shop US charges a single 6% standard referral fee (5% on fine jewelry and listed pre-owned categories) on buyer payment plus platform discounts minus tax, with $0 separate payment processing or per-order transaction fee."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the minimum price point that stays profitable with creator commissions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Below $20, fixed FBT shipping ($4.28 to $4.52 under 8 oz) and the 6% referral fee take roughly 28-36% before COGS, leaving thin room for creator commissions. At RapidTok's Dec 2026 US all-category median ($26.26), 6% referral ($1.58) plus 4-8 oz FBT ($4.52) and a 13% creator payout ($3.41) leaves $16.75 (63.8%) for COGS, ads, returns, and profit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does FBT fulfillment weight change per-unit profit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Single-unit FBT fulfillment rises from $4.28 (<=4 oz) and $4.52 (4-8 oz) up to $12.67 (15-16 lb) and $55.00 (70-150 lb) under the Nov 1, 2026 24-tier schedule, billed on the greater of actual weight or length x width x height / 166 dimensional weight once packages exceed 2 lb or 332 cu in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much return reserve should sellers budget per unit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply your category return rate (5-10% in beauty, 20-40% in apparel) by your total loss per returned order: unrecovered outbound FBT, 20% refund admin fee (capped at $5/SKU), June 1 FBT return handling ($0.70 non-inspection or $1.00 inspection), return postage, and non-resellable COGS."
+      }
+    }
+  ]
 }
 </script>
 <meta name="twitter:card" content="summary_large_image">
@@ -103,14 +143,19 @@
       <span class="sep">&middot;</span>
       <time datetime="2026-07-07" data-i18n="meta.date.2026-07-07">July 7, 2026</time>
       <span class="sep">&middot;</span>
-      <span class="updated" data-i18n="ppu.meta.updated">Updated September 14, 2026</span>
+      <span class="updated" data-i18n="ppu.meta.updated">Updated December 17, 2026</span>
       <span class="sep">&middot;</span>
-      <span class="read-time" data-i18n="ppu.meta.readTime">10 min read</span>
+      <span class="read-time" data-i18n="ppu.meta.readTime">11 min read</span>
     </p>
 
     <h1 data-i18n="ppu.h1">How to Calculate TikTok Shop Profit Per Unit (Step-by-Step 2026 Guide)</h1>
 
     <p class="post-lede" data-i18n="ppu.lede">Most TikTok Shop sellers calculate profit by subtracting the 6% referral fee and their product cost, then calling it a day. The problem? That math ignores FBT fulfillment, creator commissions, ad spend, and returns — costs that can cut your actual profit in half.</p>
+
+    <div class="quick-answer">
+      <p class="quick-answer-label" data-i18n="ppu.qa.label">Quick answer</p>
+      <p data-i18n-html="ppu.qa.body"><strong>TikTok Shop 2026 Unit Profit Formula:</strong> Sale Price &minus; <strong>6% Referral Fee</strong> ($0 separate transaction fee) &minus; <strong>FBT Fulfillment</strong> ($4.28&ndash;$55.00/unit) &minus; <strong>Creator Commission</strong> (1%&ndash;80% allowable) &minus; <strong>COGS</strong> &minus; <strong>Ad Spend</strong> &minus; <strong>Return Reserve</strong>. Across all tracked US categories, the Dec 2026 90-day median selling price is <strong>$26.26</strong> (<a href="/blog/tiktok-shop-fees-statistics-2026/#category-benchmarks">RapidTok benchmark dataset</a>), where referral ($1.58) plus 4&ndash;8 oz FBT ($4.52) already equals $6.10 (23.2%) before COGS or creators. Run your exact numbers in the <a href="/tools/tiktok-profit-calculator/">TikTok Shop Profit Calculator</a>.</p>
+    </div>
 
     <p data-i18n="ppu.p.intro">This guide walks through the complete profit-per-unit formula for TikTok Shop in 2026, with real numbers at three different price points. By the end, you'll know exactly how to model a product's profitability before you source it.</p>
 
@@ -126,6 +171,7 @@
         <li><a href="#step-5-ads" data-i18n="ppu.toc.step5">Step 5: Add Ad Spend</a></li>
         <li><a href="#step-6-returns" data-i18n="ppu.toc.step6">Step 6: Account for Returns</a></li>
         <li><a href="#three-examples" data-i18n="ppu.toc.examples">Three Real Examples</a></li>
+        <li><a href="#category-medians" data-i18n="ppu.toc.catMedians">Margin Headroom at Real US Category Medians</a></li>
         <li><a href="#good-margin" data-i18n="ppu.toc.margin">What's a Good Profit Margin?</a></li>
         <li><a href="#calculator" data-i18n="ppu.toc.calc">Use the Profit Calculator</a></li>
       </ol>
@@ -137,7 +183,7 @@
     <p>The formula only works with numbers you supply: <a href="/tools/tiktok-profit-calculator/">carry the landed cost you calculated into a per-unit margin</a>, then <a href="/tools/tiktok-batch-calculator/">price a whole CSV of SKUs under both scenarios in one pass</a> when the same question spans your catalogue.</p>
 
     <div class="formula-box">
-      <p><strong data-i18n="ppu.formula.main">Profit Per Unit = Buyer&rsquo;s Total &minus; Referral Fee &minus; Transaction Fee &minus; FBT Fulfillment &minus; Creator Commission &minus; COGS &minus; Shipping &minus; Ad Spend Per Unit &minus; Return Reserve</strong></p>
+      <p><strong data-i18n="ppu.formula.main">Profit Per Unit = Buyer&rsquo;s Total &minus; Referral Fee (6%/5%) &minus; FBT Fulfillment &minus; Creator Commission &minus; COGS &minus; Shipping &minus; Ad Spend Per Unit &minus; Return Reserve</strong></p>
     </div>
 
     <p data-i18n-html="ppu.p.matters">Each component matters. Skip one, and you'll overestimate your margin by 5–15 percentage points — enough to turn a "profitable" product into a money loser at scale. According to <a href="https://greyjournal.net/hustle/tiktok-shop-seller-profit-margins-2026/" target="_blank" rel="noopener">Grey Journal's 2026 seller survey</a>, the average active US TikTok Shop seller generates about $3,750 per month in gross sales and takes home approximately $690 in net profit — an <strong>18.4% net margin</strong>. Many sellers believe they're doing better because they stop at the referral fee.</p>
@@ -152,7 +198,7 @@
 
     <p data-i18n="ppu.p.twoFees">TikTok Shop charges sellers a multi-layer fee on every transaction. Here are the two platform fees applied to every order:</p>
 
-    <h3 data-i18n="ppu.h3.referral">Referral Fee (6%)</h3>
+    <h3 data-i18n="ppu.h3.referral">Referral Fee (6%, with $0 Separate Transaction Fee)</h3>
     <p data-i18n-html="ppu.p.referral">For most US categories — Fashion, Beauty, Home, Food — TikTok charges a flat <strong>6% referral fee</strong> on the total order value. This is calculated on the customer payment amount including any platform-funded discounts, but excluding tax (<a href="https://www.dashboardly.io/post/tiktok-shop-fees-2026-the-complete-seller-fee-guide" target="_blank" rel="noopener">source: Dashboardly, Apr 2026</a>). TikTok also runs a platform commission promotion at 3%, calculated on that same base; new sellers already enrolled in a promotional programme stay on that rate until the promotion period ends (<a href="https://seller.tiktokglobalshop.com/university/essay?knowledge_id=140687984494338&amp;role=1&amp;shop_region=US" target="_blank" rel="noopener">source: TikTok US commission policy, last revised 2026/2/11</a>).</p>
     <p><em data-i18n="ppu.em.referral">Formula: Referral fee = Buyer&rsquo;s total &times; 6%</em></p>
 
@@ -283,6 +329,29 @@
 
     <p data-i18n="ppu.p.ex3">Higher-priced items maintain healthy margins even with creator commissions — one reason experienced sellers focus on the $50+ price range on TikTok Shop.</p>
 
+    <h2 id="category-medians" data-i18n="ppu.h2.catMedians">Margin Headroom at Real US Category Medians (Dec 2026)</h2>
+    <p data-i18n-html="ppu.p.catMedians">Instead of guessing average order values, apply the formula above to actual 90-day US TikTok Shop item selling-price medians from <a href="/blog/tiktok-shop-fees-statistics-2026/#category-benchmarks">TTCalc&rsquo;s Statistics Hub</a> (<a href="/data/tiktok-shop-category-prices-2026.json">RapidTok Dec 16, 2026 dataset</a>) to see how much dollar headroom remains for COGS, ads, returns, and net profit:</p>
+    <div class="table-scroll">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th data-i18n="ppu.th.cat">Category</th>
+            <th data-i18n="ppu.th.med90">90d Median</th>
+            <th data-i18n="ppu.th.ref6">Referral (6%)</th>
+            <th data-i18n="ppu.th.fbtTyp">Typical FBT</th>
+            <th data-i18n="ppu.th.creatorTyp">Creator Cut</th>
+            <th data-i18n="ppu.th.headroom">Remaining for COGS / Ads / Profit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td data-i18n="ppu.td.mCat1">Beauty &amp; Personal Care</td><td>$23.78</td><td>−$1.43</td><td>−$4.52 (4&ndash;8 oz)</td><td>−$3.57 (15%)</td><td><strong>$14.26 (60.0%)</strong></td></tr>
+          <tr><td data-i18n="ppu.td.mCat2">All-Category US Median</td><td>$26.26</td><td>−$1.58</td><td>−$4.52 (4&ndash;8 oz)</td><td>−$3.41 (13%)</td><td><strong>$16.75 (63.8%)</strong></td></tr>
+          <tr><td data-i18n="ppu.td.mCat3">Womenswear &amp; Underwear</td><td>$26.60</td><td>−$1.60</td><td>−$4.70 (8&ndash;12 oz)</td><td>−$3.19 (12%)</td><td><strong>$17.11 (64.3%)</strong></td></tr>
+          <tr><td data-i18n="ppu.td.mCat4">Household Appliances</td><td>$63.07</td><td>−$3.78</td><td>−$6.92 (3&ndash;4 lb)</td><td>−$6.31 (10%)</td><td><strong>$46.06 (73.0%)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h2 id="good-margin" data-i18n="ppu.h2.goodMargin">What's a Good Profit Margin on TikTok Shop?</h2>
 
     <p data-i18n="ppu.p.targets">Based on the examples above and industry data, here are target profit margins for TikTok Shop in 2026:</p>
@@ -302,6 +371,24 @@
 
     <p data-i18n-html="ppu.p.feeOnly">For a quick fee-only check, use the <a href="/tools/tiktok-fee-calculator/">TikTok Shop Fee Calculator</a> to see TikTok's cut before COGS. To compare against Amazon, use the <a href="/tools/tiktok-vs-amazon/">side-by-side calculator</a>.</p>
     <p style="margin-top:12px;" data-i18n-html="ppu.p.related">Related: <a href="/blog/tiktok-shop-return-rates-cost-2026/">TikTok Shop Return Rates 2026</a> — category-by-category return data and the true cost of one return.</p>
+
+    <h2 id="faq" data-i18n="ppu.h2.faq">Frequently Asked Questions</h2>
+    <details>
+      <summary data-i18n="ppu.faq.q1">Is there a separate TikTok Shop US transaction fee in 2026?</summary>
+      <p data-i18n="ppu.faq.a1">No. TikTok Shop US charges a single 6% standard referral fee (5% on fine jewelry and listed pre-owned categories) on buyer payment plus platform discounts minus tax, with $0 separate payment processing or per-order transaction fee.</p>
+    </details>
+    <details>
+      <summary data-i18n="ppu.faq.q2">What is the minimum price point that stays profitable with creator commissions?</summary>
+      <p data-i18n="ppu.faq.a2">Below $20, fixed FBT shipping ($4.28 to $4.52 under 8 oz) and the 6% referral fee take roughly 28-36% before COGS, leaving thin room for creator commissions. At RapidTok&rsquo;s Dec 2026 US all-category median ($26.26), 6% referral ($1.58) plus 4-8 oz FBT ($4.52) and a 13% creator payout ($3.41) leaves $16.75 (63.8%) for COGS, ads, returns, and profit.</p>
+    </details>
+    <details>
+      <summary data-i18n="ppu.faq.q3">How does FBT fulfillment weight change per-unit profit?</summary>
+      <p data-i18n="ppu.faq.a3">Single-unit FBT fulfillment rises from $4.28 (&le;4 oz) and $4.52 (4-8 oz) up to $12.67 (15-16 lb) and $55.00 (70-150 lb) under the Nov 1, 2026 24-tier schedule, billed on the greater of actual weight or length &times; width &times; height / 166 dimensional weight once packages exceed 2 lb or 332 cu in.</p>
+    </details>
+    <details>
+      <summary data-i18n="ppu.faq.q4">How much return reserve should sellers budget per unit?</summary>
+      <p data-i18n="ppu.faq.a4">Multiply your category return rate (5-10% in beauty, 20-40% in apparel) by your total loss per returned order: unrecovered outbound FBT, 20% refund admin fee (capped at $5/SKU), June 1 FBT return handling ($0.70 non-inspection or $1.00 inspection), return postage, and non-resellable COGS.</p>
+    </details>
 
     <div class="post-cta">
       <p><strong data-i18n="ppu.strong.cta">Calculate your real profit per unit in 30 seconds.</strong></p>
@@ -381,8 +468,8 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/consent.js?v=20261207"></script>
-<script defer src="/assets/js/translations.js?v=20261207"></script>
+<script defer src="/assets/js/consent.js?v=20261213"></script>
+<script defer src="/assets/js/translations.js?v=20261219"></script>
 <script defer src="/assets/js/i18n.js?v=20261207"></script>
 </body>
 </html>
