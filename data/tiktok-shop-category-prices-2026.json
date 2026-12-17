@@ -1,0 +1,288 @@
+{
+  "version": "2026-12-17",
+  "source": "RapidTok US TikTok Shop Benchmark Dataset (provided December 16, 2026)",
+  "lastUpdated": "2026-12-17",
+  "currency": "USD",
+  "methodology": "Item selling-price quartiles (p25, median, p75) and estimated category sales share across trailing 30-day and 90-day windows for tracked US TikTok Shop listings.",
+  "workbenchDefaults": [
+    {
+      "key": "fashion",
+      "label": "Fashion",
+      "window30d": { "p25": 17.75, "median": 29.13, "p75": 45.98 },
+      "window90d": { "p25": 16.23, "median": 26.73, "p75": 43.03 }
+    },
+    {
+      "key": "beauty",
+      "label": "Beauty",
+      "window30d": { "p25": 14.78, "median": 24.5, "p75": 41.4 },
+      "window90d": { "p25": 14.13, "median": 23.78, "p75": 40.03 }
+    },
+    {
+      "key": "jewellery",
+      "label": "Jewellery",
+      "window30d": { "p25": 20.22, "median": 27.43, "p75": 44.64 },
+      "window90d": { "p25": 18.89, "median": 25.99, "p75": 48.16 }
+    },
+    {
+      "key": "default",
+      "label": "Default (all categories)",
+      "note": "Pre-Owned has too few tracked items; use Default (all categories).",
+      "window30d": { "p25": 16.39, "median": 27.99, "p75": 49.83 },
+      "window90d": { "p25": 15.38, "median": 26.26, "p75": 47.47 }
+    }
+  ],
+  "categories": [
+    {
+      "rank": 1,
+      "name": "Beauty & Personal Care",
+      "salesSharePct30d": 22.4,
+      "salesSharePct90d": 21.6,
+      "salesShareLabel": "22.4% / 21.6%",
+      "window30d": { "p25": 14.78, "median": 24.5, "p75": 41.4 },
+      "window90d": { "p25": 14.13, "median": 23.78, "p75": 40.03 }
+    },
+    {
+      "rank": 2,
+      "name": "Womenswear & Underwear",
+      "salesSharePct30d": 13.4,
+      "salesSharePct90d": 15.0,
+      "salesShareLabel": "13.4% / 15.0%",
+      "window30d": { "p25": 19.5, "median": 28.9, "p75": 41.98 },
+      "window90d": { "p25": 17.82, "median": 26.6, "p75": 39.21 }
+    },
+    {
+      "rank": 3,
+      "name": "Sports & Outdoor",
+      "salesSharePct30d": 6.3,
+      "salesSharePct90d": 6.4,
+      "salesShareLabel": "6.3% / 6.4%",
+      "window30d": { "p25": 16.87, "median": 29.99, "p75": 58.05 },
+      "window90d": { "p25": 15.1, "median": 27.14, "p75": 52.95 }
+    },
+    {
+      "rank": 4,
+      "name": "Phones & Electronics",
+      "salesSharePct30d": 6.0,
+      "salesSharePct90d": 5.4,
+      "salesShareLabel": "6.0% / 5.4%",
+      "window30d": { "p25": 15.21, "median": 28.19, "p75": 57.35 },
+      "window90d": { "p25": 13.99, "median": 25.99, "p75": 53.32 }
+    },
+    {
+      "rank": 5,
+      "name": "Household Appliances",
+      "salesSharePct30d": 5.1,
+      "salesSharePct90d": 4.5,
+      "salesShareLabel": "5.1% / 4.5%",
+      "window30d": { "p25": 34.43, "median": 66.85, "p75": 131.35 },
+      "window90d": { "p25": 31.73, "median": 63.07, "p75": 124.76 }
+    },
+    {
+      "rank": 6,
+      "name": "Health",
+      "salesSharePct30d": 4.8,
+      "salesSharePct90d": 5.5,
+      "salesShareLabel": "4.8% / 5.5%",
+      "window30d": { "p25": 19.95, "median": 28.79, "p75": 42.97 },
+      "window90d": { "p25": 19.54, "median": 27.99, "p75": 42.31 }
+    },
+    {
+      "rank": 7,
+      "name": "Furniture",
+      "salesSharePct30d": 4.2,
+      "salesSharePct90d": 4.1,
+      "salesShareLabel": "4.2% / 4.1%",
+      "window30d": { "p25": 86.87, "median": 145.61, "p75": 222.42 },
+      "window90d": { "p25": 83.13, "median": 140.58, "p75": 215.36 }
+    },
+    {
+      "rank": 8,
+      "name": "Menswear & Underwear",
+      "salesSharePct30d": 3.9,
+      "salesSharePct90d": 3.9,
+      "salesShareLabel": "3.9% / 3.9%",
+      "window30d": { "p25": 21.36, "median": 30.98, "p75": 44.19 },
+      "window90d": { "p25": 19.17, "median": 27.82, "p75": 39.96 }
+    },
+    {
+      "rank": 9,
+      "name": "Shoes",
+      "salesSharePct30d": 3.7,
+      "salesSharePct90d": 3.8,
+      "salesShareLabel": "3.7% / 3.8%",
+      "window30d": { "p25": 27.98, "median": 49.0, "p75": 74.31 },
+      "window90d": { "p25": 24.41, "median": 44.64, "p75": 69.98 }
+    },
+    {
+      "rank": 10,
+      "name": "Home Supplies",
+      "salesSharePct30d": 3.5,
+      "salesSharePct90d": 3.7,
+      "salesShareLabel": "3.5% / 3.7%",
+      "window30d": { "p25": 12.75, "median": 20.46, "p75": 36.99 },
+      "window90d": { "p25": 11.94, "median": 19.5, "p75": 34.64 }
+    },
+    {
+      "rank": 11,
+      "name": "Toys & Hobbies",
+      "salesSharePct30d": 3.1,
+      "salesSharePct90d": 2.4,
+      "salesShareLabel": "3.1% / 2.4%",
+      "window30d": { "p25": 15.59, "median": 25.07, "p75": 41.72 },
+      "window90d": { "p25": 14.71, "median": 23.73, "p75": 39.49 }
+    },
+    {
+      "rank": 12,
+      "name": "Fashion Accessories",
+      "salesSharePct30d": 3.0,
+      "salesSharePct90d": 3.5,
+      "salesShareLabel": "3.0% / 3.5%",
+      "window30d": { "p25": 10.21, "median": 16.5, "p75": 45.24 },
+      "window90d": { "p25": 9.94, "median": 15.18, "p75": 44.0 }
+    },
+    {
+      "rank": 13,
+      "name": "Textiles & Soft Furnishings",
+      "salesSharePct30d": 2.8,
+      "salesSharePct90d": 2.6,
+      "salesShareLabel": "2.8% / 2.6%",
+      "window30d": { "p25": 18.17, "median": 28.1, "p75": 44.43 },
+      "window90d": { "p25": 16.53, "median": 26.56, "p75": 42.11 }
+    },
+    {
+      "rank": 14,
+      "name": "Home Improvement",
+      "salesSharePct30d": 2.8,
+      "salesSharePct90d": 2.6,
+      "salesShareLabel": "2.8% / 2.6%",
+      "window30d": { "p25": 17.99, "median": 31.33, "p75": 62.91 },
+      "window90d": { "p25": 17.19, "median": 30.25, "p75": 66.52 }
+    },
+    {
+      "rank": 15,
+      "name": "Tools & Hardware",
+      "salesSharePct30d": 2.6,
+      "salesSharePct90d": 2.6,
+      "salesShareLabel": "2.6% / 2.6%",
+      "window30d": { "p25": 18.88, "median": 35.77, "p75": 74.31 },
+      "window90d": { "p25": 18.28, "median": 35.37, "p75": 73.38 }
+    },
+    {
+      "rank": 16,
+      "name": "Automotive & Motorcycle",
+      "salesSharePct30d": 2.2,
+      "salesSharePct90d": 2.3,
+      "salesShareLabel": "2.2% / 2.3%",
+      "window30d": { "p25": 14.82, "median": 27.26, "p75": 66.89 },
+      "window90d": { "p25": 14.01, "median": 26.03, "p75": 65.28 }
+    },
+    {
+      "rank": 17,
+      "name": "Kitchenware",
+      "salesSharePct30d": 1.9,
+      "salesSharePct90d": 1.8,
+      "salesShareLabel": "1.9% / 1.8%",
+      "window30d": { "p25": 15.43, "median": 24.65, "p75": 43.27 },
+      "window90d": { "p25": 14.49, "median": 22.99, "p75": 39.86 }
+    },
+    {
+      "rank": 18,
+      "name": "Computers & Office Equipment",
+      "salesSharePct30d": 1.6,
+      "salesSharePct90d": 1.4,
+      "salesShareLabel": "1.6% / 1.4%",
+      "window30d": { "p25": 12.3, "median": 20.87, "p75": 46.42 },
+      "window90d": { "p25": 11.33, "median": 19.7, "p75": 43.92 }
+    },
+    {
+      "rank": 19,
+      "name": "Luggage & Bags",
+      "salesSharePct30d": 1.5,
+      "salesSharePct90d": 1.4,
+      "salesShareLabel": "1.5% / 1.4%",
+      "window30d": { "p25": 16.71, "median": 26.99, "p75": 44.02 },
+      "window90d": { "p25": 15.49, "median": 25.17, "p75": 42.16 }
+    },
+    {
+      "rank": 20,
+      "name": "Food & Beverages",
+      "salesSharePct30d": 1.2,
+      "salesSharePct90d": 1.5,
+      "salesShareLabel": "1.2% / 1.5%",
+      "window30d": { "p25": 11.12, "median": 18.99, "p75": 30.05 },
+      "window90d": { "p25": 10.86, "median": 18.11, "p75": 29.15 }
+    },
+    {
+      "rank": 21,
+      "name": "Pet Supplies",
+      "salesSharePct30d": 1.1,
+      "salesSharePct90d": 1.3,
+      "salesShareLabel": "1.1% / 1.3%",
+      "window30d": { "p25": 16.62, "median": 25.8, "p75": 50.61 },
+      "window90d": { "p25": 15.72, "median": 24.1, "p75": 48.04 }
+    },
+    {
+      "rank": 22,
+      "name": "Baby & Maternity",
+      "salesSharePct30d": 1.1,
+      "salesSharePct90d": 1.0,
+      "salesShareLabel": "1.1% / 1.0%",
+      "window30d": { "p25": 15.95, "median": 23.82, "p75": 54.0 },
+      "window90d": { "p25": 14.99, "median": 21.08, "p75": 46.81 }
+    },
+    {
+      "rank": 23,
+      "name": "Jewelry Accessories & Derivatives",
+      "salesSharePct30d": null,
+      "salesSharePct90d": null,
+      "salesShareLabel": "<1% / <1%",
+      "window30d": { "p25": 20.22, "median": 27.43, "p75": 44.64 },
+      "window90d": { "p25": 18.89, "median": 25.99, "p75": 48.16 }
+    },
+    {
+      "rank": 24,
+      "name": "Books, Magazines & Audio",
+      "salesSharePct30d": null,
+      "salesSharePct90d": null,
+      "salesShareLabel": "<1% / <1%",
+      "window30d": { "p25": 12.98, "median": 18.69, "p75": 28.49 },
+      "window90d": { "p25": 12.92, "median": 18.0, "p75": 27.23 }
+    },
+    {
+      "rank": 25,
+      "name": "Virtual Products",
+      "salesSharePct30d": null,
+      "salesSharePct90d": null,
+      "salesShareLabel": "<1% / <1%",
+      "window30d": { "p25": 12.89, "median": 22.49, "p75": 32.5 },
+      "window90d": { "p25": 11.71, "median": 22.5, "p75": 32.5 }
+    },
+    {
+      "rank": 26,
+      "name": "Kids' Fashion",
+      "salesSharePct30d": null,
+      "salesSharePct90d": null,
+      "salesShareLabel": "<1% / <1%",
+      "window30d": { "p25": 17.96, "median": 26.98, "p75": 39.98 },
+      "window90d": { "p25": 15.68, "median": 24.12, "p75": 36.49 }
+    },
+    {
+      "rank": 27,
+      "name": "Collectibles",
+      "salesSharePct30d": null,
+      "salesSharePct90d": null,
+      "salesShareLabel": "<1% / <1%",
+      "window30d": { "p25": 16.23, "median": 26.02, "p75": 42.96 },
+      "window90d": { "p25": 15.78, "median": 23.92, "p75": 41.04 }
+    },
+    {
+      "rank": 28,
+      "name": "Muslim Fashion",
+      "salesSharePct30d": null,
+      "salesSharePct90d": null,
+      "salesShareLabel": "<1% / <1%",
+      "window30d": { "p25": 11.86, "median": 23.43, "p75": 35.45 },
+      "window90d": { "p25": 14.01, "median": 23.8, "p75": 32.0 }
+    }
+  ]
+}

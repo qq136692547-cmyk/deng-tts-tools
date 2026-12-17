@@ -59,6 +59,7 @@
 # Affiliate & Partner Forwarding (TTCalc 2.0 Centralized Routes)
 /go/fastmoss   https://www.fastmoss.com/dashboard?refCode=PC0491  302
 /go/kalodata   https://www.kalodata.com/                          302
+/go/rapidtok   https://rapidtok.com/products/?aff=ttcalc          302
 /go/discount   /fastmoss-discount/                                301
 /go/wise       https://wise.prf.hn/click/camref:1100l6zHVV      302
 /go/payoneer   https://www.payoneer.com/                          302
