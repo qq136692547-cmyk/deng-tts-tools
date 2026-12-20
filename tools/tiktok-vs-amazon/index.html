@@ -110,6 +110,14 @@
         "@type": "Answer",
         "text": "Both channels are charged the lost COGS on returns that cannot be resold - here $0.16 per unit at a 5% return rate with 50% resellable. TikTok adds an FBT return handling fee on top, and both keep 20% of the referral fee on a refund, capped at $5 per SKU."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Walmart Marketplace with WFS compare with TikTok Shop and Amazon FBA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Walmart Marketplace has no monthly or setup fees. On a $29.99 Home, Kitchen, Decor & Garden item with $0 buyer-paid shipping and no ads, inbound shipping, or returns, its 15% referral fee ($4.50) plus optional WFS standard fulfillment for units up to 1 lb ($3.45; WFS adds 0.25 lb packaging and rounds up to the next pound) totals $7.95 in platform fees, versus $6.32 on TikTok Shop and $9.46 on Amazon FBA in this example. Limitations: Walmart rates vary by category and price tier, and WFS storage, oversize, apparel, hazardous-material, and sub-$10 fees are extra; the calculator above still models TikTok Shop and Amazon FBA only."
+      }
     }
   ]
 }
@@ -495,6 +503,35 @@
 
     <section>
       <div class="section-header">
+        <h2 data-i18n="tools.va.h.walmart">Walmart Marketplace &amp; WFS (2026): third-channel fee check</h2>
+        <span class="section-tag" data-i18n="seclabel.05bWalmart">05b / walmart check</span>
+      </div>
+      <div class="tool-prose">
+        <p data-i18n-html="tools.va.p.walmart">Walmart Marketplace states it charges zero monthly or setup fees. On the same $29.99 Home, Kitchen, Decor &amp; Garden product, Walmart's 15% referral fee is $4.50 and WFS standard fulfillment for units up to 1 lb is $3.45 (WFS adds 0.25 lb packaging and rounds up to the nearest pound, so a 4&ndash;8 oz item stays in the &le;1 lb tier) &mdash; $7.95 in platform fees versus $6.32 on TikTok Shop and $9.46 on Amazon FBA in the simplified fee-line example above. Referral rates vary by category and price tier (for example, 5% Apparel &amp; Accessories up to $15, 6% Personal Computers, 15% Home, Kitchen, Decor &amp; Garden, 20% on the first $250 of Jewelry and Precious Metals [5% above], and 3% on the portion of Watches above $1,500 [15% up to $1,500]). Source: <a href="https://marketplace.walmart.com/pricing/" target="_blank" rel="noopener">Walmart Marketplace Pricing</a>, accessed December 20, 2026.</p>
+      </div>
+      <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th data-i18n="tools.va.thFeeLine">Fee line</th><th class="num" data-i18n="va.chan.tts">TikTok Shop</th><th class="num" data-i18n="va.chan.amz">Amazon FBA</th><th class="num" data-i18n="tools.va.thWalmart">Walmart + WFS</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-i18n="tools.va.row.referral">Referral / commission</td><td class="num">$1.80 (6%)</td><td class="num">$4.50 (15%)</td><td class="num">$4.50 (15%)</td></tr>
+          <tr><td data-i18n="tools.va.row.fulfillment">Fulfillment</td><td class="num" data-i18n="tools.va.cell.fulfillTts">$4.52 (FBT, 4&ndash;8 oz)</td><td class="num" data-i18n="tools.va.cell.fulfillAmz">$4.10 (FBA)</td><td class="num" data-i18n="tools.va.cell.fulfillWm">$3.45 (WFS, &le;1 lb)</td></tr>
+          <tr><td data-i18n="tools.va.row.fuel">Fuel surcharge</td><td class="num">&mdash;</td><td class="num" data-i18n="tools.va.cell.fuel">$0.14 (3.5% of fulfillment)</td><td class="num">&mdash;</td></tr>
+          <tr><td data-i18n="tools.va.row.placement">Inbound placement</td><td class="num">&mdash;</td><td class="num">$0.36</td><td class="num">&mdash;</td></tr>
+          <tr><td data-i18n="tools.va.row.lowInv">Low-inventory fee</td><td class="num">&mdash;</td><td class="num" data-i18n="tools.va.cell.lowInv">$0.36 (&lt;28 days of cover)</td><td class="num">&mdash;</td></tr>
+          <tr><td data-i18n="calc.row.creatorCommission">Creator commission</td><td class="num">$0.00 (0%)</td><td class="num">&mdash;</td><td class="num" data-i18n="tools.va.cell.wmCreator">External, not modeled</td></tr>
+          <tr class="total"><td data-i18n="tbl.roas.totalPlatform">Total platform fees</td><td class="num">$6.32</td><td class="num">$9.46</td><td class="num">$7.95</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="tool-prose">
+        <p data-i18n="tools.va.p.walmartNote">Limitations: this static table is not a live Walmart calculator and does not replace the TikTok Shop vs Amazon FBA calculator above. It compares platform fee lines only, assuming a $29.99 item, $0 buyer-paid shipping, and no ads, inbound shipping, or returns; Amazon's $9.46 includes conditional $0.36 minimal-split inbound placement and $0.36 low-inventory fees plus $4.24 FBA including 3.5% fuel. WFS is optional; storage, oversize (+$3/$20), apparel/hazmat (+$0.50), retail under $10 (+$1), and external creator commissions are excluded. Walmart rates vary by category and price tier (for example, 5% Apparel &amp; Accessories up to $15, 6% Personal Computers, 15% Home, Kitchen, Decor &amp; Garden, 20% on the first $250 of Jewelry and Precious Metals [5% above], and 3% on the portion of Watches above $1,500 [15% up to $1,500]).</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
         <h2 data-i18n="section.faq">FAQ</h2>
         <span class="section-tag" data-i18n="seclabel.06questions">06 / questions</span>
       </div>
@@ -533,6 +570,12 @@
           <summary data-i18n-html="tools.va.faq6q">How do returns affect the comparison?<span class="sign"></span></summary>
           <div class="answer">
             <p data-i18n="tools.va.faq6a">Both channels are charged the lost COGS on returns that cannot be resold &mdash; here $0.16 per unit at a 5% return rate with 50% resellable. TikTok adds an FBT return handling fee on top, and both keep 20% of the referral fee on a refund, capped at $5 per SKU.</p>
+          </div>
+        </details>
+        <details>
+          <summary data-i18n-html="tools.va.faq7q">How does Walmart Marketplace with WFS compare with TikTok Shop and Amazon FBA?<span class="sign"></span></summary>
+          <div class="answer">
+            <p data-i18n="tools.va.faq7a">Walmart Marketplace has no monthly or setup fees. On a $29.99 Home, Kitchen, Decor &amp; Garden item with $0 buyer-paid shipping and no ads, inbound shipping, or returns, its 15% referral fee ($4.50) plus optional WFS standard fulfillment for units up to 1 lb ($3.45; WFS adds 0.25 lb packaging and rounds up to the next pound) totals $7.95 in platform fees, versus $6.32 on TikTok Shop and $9.46 on Amazon FBA in this example. Limitations: Walmart rates vary by category and price tier, and WFS storage, oversize, apparel, hazardous-material, and sub-$10 fees are extra; the calculator above still models TikTok Shop and Amazon FBA only.</p>
           </div>
         </details>
       </div>
@@ -628,7 +671,7 @@
 <script defer src="/assets/js/rates.js?v=20261207"></script>
 <script defer src="/assets/js/tiktok-vs-amazon.js?v=20261207"></script>
 <script defer src="/assets/js/consent.js?v=20261213"></script>
-<script defer src="/assets/js/translations.js?v=20261213"></script>
+<script defer src="/assets/js/translations.js?v=20261220"></script>
 <script defer src="/assets/js/i18n.js?v=20261207"></script>
 <script defer src="/assets/js/ux.js?v=20261213"></script>
 <script defer src="/assets/js/workspace.js?v=20261213"></script>
