@@ -202,15 +202,26 @@
           </div>
 
           <div class="calc-field">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <label for="otherFees" data-i18n="lnd.otherFees" style="margin-bottom:0;">Other import fees, total (USD)</label>
-              <label style="font-size:0.75rem; color:var(--accent); cursor:pointer; display:inline-flex; align-items:center; gap:4px; font-weight:600;">
-                <input type="checkbox" id="autoCbpFees" checked style="accent-color:var(--accent); cursor:pointer;" />
-                <span data-i18n="lnd.cbp.auto">Auto CBP Entry Fees (MPF+HMF)</span>
-              </label>
-            </div>
-            <input type="number" id="otherFees" value="160.14" step="0.01" min="0" />
-            <div class="hint" id="cbpFeesHint" data-i18n-html="lnd.otherHint">Includes CBP MPF (0.3464%, min $33.58, max $651.50) + Ocean HMF (0.125%) + customs broker formal entry ($125).</div>
+            <label style="display:flex; align-items:center; gap:6px;">
+              <input type="checkbox" id="autoCbpFees" aria-describedby="cbpFeeRules" />
+              <span data-i18n="lnd.cbp.auto">Estimate US formal-entry fees (MPF / HMF)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:6px;">
+              <input type="checkbox" id="applyHmf" aria-describedby="cbpFeeRules" disabled />
+              <span data-i18n="lnd.cbp.ocean">Add HMF for qualifying vessel / port use</span>
+            </label>
+            <div class="hint" id="cbpFeeRules" data-i18n-html="lnd.cbp.rules">For covered US formal entries, <a href="https://www.federalregister.gov/d/2026-15530">MPF is 0.3464%, min $34.58 and max $670.86</a> (effective October 1, 2026). <a href="https://www.ecfr.gov/current/title-19/chapter-I/part-24/section-24.24">HMF is 0.125%</a> for qualifying vessel / port use, not air. The estimate uses goods value as the customs value. For exemptions, other entry types or an actual fee quote, leave the estimate off and enter the applicable amount manually.</div>
+          </div>
+          <div class="calc-field">
+            <label for="brokerFee" data-i18n="lnd.cbp.broker">Customs broker fee (USD)</label>
+            <input type="number" id="brokerFee" value="0" step="0.01" min="0" aria-describedby="brokerFeeHint" />
+            <div class="hint" id="brokerFeeHint" data-i18n="lnd.cbp.brokerHint">Enter your broker’s quote for this shipment. This is not a government fee.</div>
+          </div>
+          <div class="calc-field">
+            <label for="otherFees" data-i18n="lnd.otherFees">Other import fees (USD)</label>
+            <input type="number" id="otherFees" value="0" step="0.01" min="0" aria-describedby="manualFeeHint" />
+            <div class="hint" id="manualFeeHint" data-i18n="lnd.otherHint">Enter fees not already included above. With the estimate off, you can enter actual customs fees here.</div>
+            <div class="hint" id="cbpFeesHint"></div>
           </div>
         </section>
 
@@ -403,12 +414,12 @@
   </div>
 </footer>
 
-<script defer src="/assets/js/landed-cost.js?v=20261213"></script>
+<script defer src="/assets/js/landed-cost.js?v=20261223"></script>
 <script defer src="/assets/js/consent.js?v=20261213"></script>
-<script defer src="/assets/js/translations.js?v=20261213"></script>
+<script defer src="/assets/js/translations.js?v=20261223"></script>
 <script defer src="/assets/js/i18n.js?v=20261207"></script>
 <script defer src="/assets/js/ux.js?v=20261213"></script>
-<script defer src="/assets/js/workspace.js?v=20261213"></script>
+<script defer src="/assets/js/workspace.js?v=20261223"></script>
 
 <div class="print-watermark" style="display:none;">
   TTCalc.shop DDP Landed Cost Report &middot; Verified Post-De Minimis 2026 Tariff Stack &middot; 100% In-Browser Privacy Computation

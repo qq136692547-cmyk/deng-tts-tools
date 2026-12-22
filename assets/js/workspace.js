@@ -34,6 +34,7 @@
     // expand each synonym group before filling inputs. Groups live in ux.js.
     var merged = {};
     Object.keys(s || {}).forEach(function (k) { merged[k] = s[k]; });
+    if (window.ttcalcNormalizeLandedCostState) window.ttcalcNormalizeLandedCostState(merged);
     var groups = window.TTCALC_CARRY_GROUPS || [];
     groups.forEach(function (group) {
       for (var i = 0; i < group.length; i++) {
