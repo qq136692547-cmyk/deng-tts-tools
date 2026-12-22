@@ -30,11 +30,19 @@
   // FY 2027 MPF limits effective 2026-10-01 (91 FR 48398).
   // HMF applies only when the user confirms qualifying vessel/port use.
   function calcImportFees(goods) {
-    var auto = $('autoCbpFees').checked;
+    var autoEl = $('autoCbpFees');
+    var auto = !!(autoEl && autoEl.checked);
     var ocean = $('applyHmf');
-    ocean.disabled = !auto;
+    if (ocean) {
+      ocean.disabled = !auto;
+      if (!auto) ocean.checked = false;
+      if (ocean.parentElement) {
+        ocean.parentElement.style.opacity = auto ? '' : '0.55';
+        ocean.parentElement.style.cursor = auto ? 'pointer' : 'not-allowed';
+      }
+    }
     var mpf = auto && goods > 0 ? Math.min(Math.max(goods * 0.003464, 34.58), 670.86) : 0;
-    var hmf = auto && ocean.checked ? goods * 0.00125 : 0;
+    var hmf = auto && ocean && ocean.checked ? goods * 0.00125 : 0;
     var broker = num('brokerFee');
     var other = num('otherFees');
     // Round each modeled line item to cents before adding it to the total.
@@ -46,7 +54,7 @@
   // Older workspace states/links stored a generated fee total in otherFees.
   // Do not restore that subtotal as a manual fee on top of the new estimate.
   window.ttcalcNormalizeLandedCostState = function (state) {
-    if (state.applyHmf !== undefined || state.autoCbpFees === undefined) return;
+    if (state.applyHmf !== undefined || state.brokerFee !== undefined || state.autoCbpFees === undefined || state.otherFees === undefined) return;
     var auto = state.autoCbpFees;
     if (auto === true || auto === 'true' || auto === '1') state.otherFees = '0';
     state.autoCbpFees = '0';
@@ -60,12 +68,15 @@
     var freight = num('freight');
     var insurance = num('insurance');
     var fees = calcImportFees(goods);
-    $('cbpFeesHint').textContent = T('lnd.cbp.hint', 'MPF {0} + HMF {1} + broker {2} + other {3} = {4}')
-      .replace('{0}', money(fees.mpf))
-      .replace('{1}', money(fees.hmf))
-      .replace('{2}', money(fees.broker))
-      .replace('{3}', money(fees.other))
-      .replace('{4}', money(fees.total));
+    var hint = $('cbpFeesHint');
+    if (hint) {
+      hint.textContent = T('lnd.cbp.hint', 'MPF {0} + HMF {1} + broker {2} + other {3} = {4}')
+        .replace('{0}', money(fees.mpf))
+        .replace('{1}', money(fees.hmf))
+        .replace('{2}', money(fees.broker))
+        .replace('{3}', money(fees.other))
+        .replace('{4}', money(fees.total));
+    }
     var other = fees.total;
     var ratePct = num('mfn') + num('s301') + num('s232');
     var duty = goods * ratePct / 100;
@@ -143,7 +154,14 @@
       var duty = goods * ratePct / 100;
       var total = goods + freight + insurance + duty + other;
       var unitLanded = (total / units).toFixed(2);
-      window.location.href = '/tools/tiktok-profit-calculator/#cogs=' + encodeURIComponent(unitLanded) + '&from=landed_cost';
+      var qs = new URLSearchParams();
+      try {
+        var cur = new URLSearchParams(window.location.search);
+        if (cur.get('embed') === '1') qs.set('embed', '1');
+        if (cur.get('lang') === 'zh' || document.documentElement.lang === 'zh') qs.set('lang', 'zh');
+      } catch (e) {}
+      var qStr = qs.toString();
+      window.location.href = '/tools/tiktok-profit-calculator/' + (qStr ? '?' + qStr : '') + '#cogs=' + encodeURIComponent(unitLanded) + '&from=landed_cost';
     });
   }
 
@@ -154,7 +172,8 @@
         if (el) el.addEventListener('input', compute);
       });
     ['autoCbpFees', 'applyHmf'].forEach(function (id) {
-      $(id).addEventListener('change', compute);
+      var el = $(id);
+      if (el) el.addEventListener('change', compute);
     });
 
     wireOrigin();
