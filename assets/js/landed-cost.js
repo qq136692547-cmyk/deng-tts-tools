@@ -27,47 +27,57 @@
     toys: { mfn: 0, s301: 25 }
   };
 
-  // Calculates US CBP Formal Entry fees (19 CFR 24.23 & 24.24)
-  function calcCbpFormalFees(goods) {
-    // MPF: 0.3464% of FOB value (min $33.58, max $651.50)
-    var mpf = Math.min(Math.max(goods * 0.003464, 33.58), 651.50);
-    // HMF: 0.125% of FOB value
-    var hmf = goods * 0.00125;
-    // Standard customs broker entry preparation fee
-    var broker = 125.00;
-    return {
-      mpf: mpf,
-      hmf: hmf,
-      broker: broker,
-      total: mpf + hmf + broker
-    };
+  // FY 2027 MPF limits effective 2026-10-01 (91 FR 48398).
+  // HMF applies only when the user confirms qualifying vessel/port use.
+  function calcImportFees(goods) {
+    var autoEl = $('autoCbpFees');
+    var auto = !!(autoEl && autoEl.checked);
+    var ocean = $('applyHmf');
+    if (ocean) {
+      ocean.disabled = !auto;
+      if (!auto) ocean.checked = false;
+      if (ocean.parentElement) {
+        ocean.parentElement.style.opacity = auto ? '' : '0.55';
+        ocean.parentElement.style.cursor = auto ? 'pointer' : 'not-allowed';
+      }
+    }
+    var mpf = auto && goods > 0 ? Math.min(Math.max(goods * 0.003464, 34.58), 670.86) : 0;
+    var hmf = auto && ocean && ocean.checked ? goods * 0.00125 : 0;
+    var broker = num('brokerFee');
+    var other = num('otherFees');
+    // Round each modeled line item to cents before adding it to the total.
+    mpf = Math.round(mpf * 100) / 100;
+    hmf = Math.round(hmf * 100) / 100;
+    return { mpf: mpf, hmf: hmf, broker: broker, other: other, total: mpf + hmf + broker + other };
   }
+
+  // Older workspace states/links stored a generated fee total in otherFees.
+  // Do not restore that subtotal as a manual fee on top of the new estimate.
+  window.ttcalcNormalizeLandedCostState = function (state) {
+    if (state.applyHmf !== undefined || state.brokerFee !== undefined || state.autoCbpFees === undefined || state.otherFees === undefined) return;
+    var auto = state.autoCbpFees;
+    if (auto === true || auto === 'true' || auto === '1') state.otherFees = '0';
+    state.autoCbpFees = '0';
+    state.applyHmf = '0';
+    state.brokerFee = '0';
+  };
 
   function compute() {
     var goods = num('goods');
     var units = Math.max(1, Math.round(num('units')) || 1);
     var freight = num('freight');
     var insurance = num('insurance');
-
-    // Auto CBP formal entry fees
-    var autoCbp = $('autoCbpFees');
-    var otherInput = $('otherFees');
-    if (autoCbp && autoCbp.checked) {
-      var cbp = calcCbpFormalFees(goods);
-      if (otherInput) {
-        otherInput.value = cbp.total.toFixed(2);
-      }
-      var hint = $('cbpFeesHint');
-      if (hint) {
-        hint.innerHTML = T('lnd.cbp.hint', '<strong>CBP Formal Entry:</strong> MPF {0} + HMF {1} + Broker filing {2} = <strong>{3}</strong>')
-          .replace('{0}', money(cbp.mpf))
-          .replace('{1}', money(cbp.hmf))
-          .replace('{2}', money(cbp.broker))
-          .replace('{3}', money(cbp.total));
-      }
+    var fees = calcImportFees(goods);
+    var hint = $('cbpFeesHint');
+    if (hint) {
+      hint.textContent = T('lnd.cbp.hint', 'MPF {0} + HMF {1} + broker {2} + other {3} = {4}')
+        .replace('{0}', money(fees.mpf))
+        .replace('{1}', money(fees.hmf))
+        .replace('{2}', money(fees.broker))
+        .replace('{3}', money(fees.other))
+        .replace('{4}', money(fees.total));
     }
-
-    var other = num('otherFees');
+    var other = fees.total;
     var ratePct = num('mfn') + num('s301') + num('s232');
     var duty = goods * ratePct / 100;
     var total = goods + freight + insurance + duty + other;
@@ -139,31 +149,32 @@
       var units = Math.max(1, Math.round(num('units')) || 1);
       var freight = num('freight');
       var insurance = num('insurance');
-      var other = num('otherFees');
+      var other = calcImportFees(goods).total;
       var ratePct = num('mfn') + num('s301') + num('s232');
       var duty = goods * ratePct / 100;
       var total = goods + freight + insurance + duty + other;
       var unitLanded = (total / units).toFixed(2);
-      window.location.href = '/tools/tiktok-profit-calculator/#cogs=' + encodeURIComponent(unitLanded) + '&from=landed_cost';
+      var qs = new URLSearchParams();
+      try {
+        var cur = new URLSearchParams(window.location.search);
+        if (cur.get('embed') === '1') qs.set('embed', '1');
+        if (cur.get('lang') === 'zh' || document.documentElement.lang === 'zh') qs.set('lang', 'zh');
+      } catch (e) {}
+      var qStr = qs.toString();
+      window.location.href = '/tools/tiktok-profit-calculator/' + (qStr ? '?' + qStr : '') + '#cogs=' + encodeURIComponent(unitLanded) + '&from=landed_cost';
     });
   }
 
   function init() {
-    ['goods', 'units', 'freight', 'insurance', 'mfn', 's301', 's232', 'otherFees']
+    ['goods', 'units', 'freight', 'insurance', 'mfn', 's301', 's232', 'brokerFee', 'otherFees']
       .forEach(function (id) {
         var el = $(id);
-        if (el) {
-          el.addEventListener('input', function () {
-            if (id === 'otherFees') {
-              var autoCbpEl = $('autoCbpFees');
-              if (autoCbpEl && autoCbpEl.checked) autoCbpEl.checked = false;
-            }
-            compute();
-          });
-        }
+        if (el) el.addEventListener('input', compute);
       });
-    var autoCbp = $('autoCbpFees');
-    if (autoCbp) autoCbp.addEventListener('change', compute);
+    ['autoCbpFees', 'applyHmf'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener('change', compute);
+    });
 
     wireOrigin();
     wirePresets();
